@@ -1,0 +1,3 @@
+* text=auto eol=lf
+matt-pocock/** -text
+lt-pstack/** -text

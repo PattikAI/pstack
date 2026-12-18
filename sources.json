@@ -1,0 +1,26 @@
+{
+  "lt-pstack": {
+    "repo": "cursor/plugins",
+    "commit": "6ddd43568b1b1629fa4a51a7e834324e8fae88eb"
+  },
+  "matt-pocock": {
+    "repo": "mattpocock/skills",
+    "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
+    "engineering": [
+      "grill-with-docs",
+      "domain-modeling",
+      "codebase-design",
+      "diagnosing-bugs",
+      "improve-codebase-architecture",
+      "prototype",
+      "research",
+      "tdd",
+      "to-spec",
+      "to-tickets",
+      "code-review",
+      "setup-matt-pocock-skills",
+      "triage"
+    ],
+    "productivity": ["grill-me", "grilling", "handoff", "writing-for-agents"]
+  }
+}
