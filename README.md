@@ -2,7 +2,7 @@
 
 We use these skills at Pattik Labs to spend less time repeating instructions, diagnosing the same problems, and getting agents back up to speed.
 
-Our [nine Pattik Labs skills](pattik-labs/README.md) are a small starting point you can adapt to your workflow. We also rely on two collections from the agent development community.
+Our [ten Pattik Labs skills](pattik-labs/README.md) are a small starting point you can adapt to your workflow. We also rely on two collections from the agent development community.
 
 - **[Lauren Tan’s pstack](lt-pstack/README.md)** started as a Cursor plugin. We use its engineering playbooks, review practices, and verification techniques. It also includes tools for working with Grok Bot. Our copy adds guidance for agents that lack Cursor-specific features.
 - **[Matt Pocock’s skills](matt-pocock/)** cover tasks we return to often, from stress-testing a plan to diagnosing a difficult regression. We selected 17 skills and kept their contents unchanged.
@@ -11,11 +11,11 @@ Anyone can use these skills free of charge and adapt them to their workflow. The
 
 ## Call table
 
-| Prefix | Collection  | Example                                                                     |
-| ------ | ----------- | --------------------------------------------------------------------------- |
-| `ps`   | Lauren Tan  | `Use ps Pattik skills for this project.`                                    |
-| `mp`   | Matt Pocock | `Use the mp grilling skill to stress-test this plan.`                       |
-| `ml`   | Pattik Labs | `Use the ml novel approach skill to find a cheaper way to run these tests.` |
+| Prefix | Collection  | Example                                                       |
+| ------ | ----------- | ------------------------------------------------------------- |
+| `ps`   | Lauren Tan  | `Use ps Pattik skills for this project.`                      |
+| `mp`   | Matt Pocock | `Use the mp grilling skill to stress-test this plan.`         |
+| `ml`   | Pattik Labs | `Use ml technical romanticism to refine this research cover.` |
 
 These are repository conventions. If your agent does not read [AGENTS.md](AGENTS.md) automatically, ask it to read that file first. A project-wide `ps` call makes all 60 regular pstack skills available and selects relevant ones as work proceeds. The three Benny automation skills stay inactive unless explicitly requested.
 
