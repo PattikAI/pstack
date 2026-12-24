@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "skill_id": "mutation-testing-verification-gate",
+  "skill_version": "1.0.0",
+  "specification_sha256": "fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe",
+  "source_mode": "submitted_fixture",
+  "base_revision": "a4dcc1e63c90c7714f2004ff9bbedad7b8b344de",
+  "head_revision": "edc4e85affe2826be38e2485cf266d949238c82d",
+  "target": "retry_budget.py:remaining_attempts",
+  "baseline": {
+    "source_sha256": "3772fefbc322e22387669fda837bec551bfb46da2c78dd4625860b129e2221f7",
+    "command": "python3 -m unittest -f test_retry_budget.RetryBudgetContract",
+    "test_id": "test_retry_budget.RetryBudgetContract",
+    "outcome": "completed_pass",
+    "tests_completed": 5,
+    "exit_code": 0,
+    "output": "Synthetic submitted log: 5 tests executed; OK."
+  },
+  "restoration": {
+    "source_sha256": "3772fefbc322e22387669fda837bec551bfb46da2c78dd4625860b129e2221f7",
+    "command": "python3 -m unittest -f test_retry_budget.RetryBudgetContract",
+    "test_id": "test_retry_budget.RetryBudgetContract",
+    "outcome": "completed_pass",
+    "tests_completed": 5,
+    "exit_code": 0,
+    "output": "Synthetic submitted log: 5 tests executed; OK."
+  },
+  "mutants": [
+    {
+      "id": "k-subtract",
+      "target": "retry_budget.py:remaining_attempts",
+      "status": "killed",
+      "diff": "--- a/retry_budget.py\n+++ b/retry_budget.py\n@@ -1,7 +1,7 @@\n def remaining_attempts(used, total):\n     if used < 0:\n         raise ValueError(\"used must be nonnegative\")\n-    left = total - used\n+    left = total + used\n     if left < 0:\n         return 0\n     return left\n",
+      "build_exit_code": 0,
+      "test_run": {
+        "source_sha256": "9ed9a78008d96399ac55a095440ac0ef2d41c1c4cf59e824520ea9a2afdfe976",
+        "command": "python3 -m unittest -f test_retry_budget.RetryBudgetContract",
+        "test_id": "test_retry_budget.RetryBudgetContract",
+        "outcome": "assertion_failure",
+        "tests_completed": 2,
+        "exit_code": 1,
+        "output": "Synthetic submitted log: test_partial_use; expected 3; got 7."
+      },
+      "disposition": ""
+    },
+    {
+      "id": "k-clamp",
+      "target": "retry_budget.py:remaining_attempts",
+      "status": "killed",
+      "diff": "--- a/retry_budget.py\n+++ b/retry_budget.py\n@@ -3,5 +3,5 @@\n         raise ValueError(\"used must be nonnegative\")\n     left = total - used\n     if left < 0:\n-        return 0\n+        return 1\n     return left\n",
+      "build_exit_code": 0,
+      "test_run": {
+        "source_sha256": "df5f47af41b20ed0169632c5c599204329f87a9a4c0c12cdfab7315e0a7610dc",
+        "command": "python3 -m unittest -f test_retry_budget.RetryBudgetContract",
+        "test_id": "test_retry_budget.RetryBudgetContract",
+        "outcome": "assertion_failure",
+        "tests_completed": 4,
+        "exit_code": 1,
+        "output": "Synthetic submitted log: test_over_limit; expected 0; got 1."
+      },
+      "disposition": ""
+    },
+    {
+      "id": "k-return",
+      "target": "retry_budget.py:remaining_attempts",
+      "status": "killed",
+      "diff": "--- a/retry_budget.py\n+++ b/retry_budget.py\n@@ -4,4 +4,4 @@\n     left = total - used\n     if left < 0:\n         return 0\n-    return left\n+    return left - 1\n",
+      "build_exit_code": 0,
+      "test_run": {
+        "source_sha256": "ce9f5fd90b463276d22ef387dfcbaa90aa5cab2427e6d9bcaec980f4763ca0f6",
+        "command": "python3 -m unittest -f test_retry_budget.RetryBudgetContract",
+        "test_id": "test_retry_budget.RetryBudgetContract",
+        "outcome": "assertion_failure",
+        "tests_completed": 1,
+        "exit_code": 1,
+        "output": "Synthetic submitted log: test_unused; expected 5; got 4."
+      },
+      "disposition": ""
+    },
+    {
+      "id": "s-near-cap",
+      "target": "retry_budget.py:remaining_attempts",
+      "status": "survived",
+      "diff": "--- a/retry_budget.py\n+++ b/retry_budget.py\n@@ -2,6 +2,6 @@\n     if used < 0:\n         raise ValueError(\"used must be nonnegative\")\n     left = total - used\n-    if left < 0:\n+    if left < -1:\n         return 0\n     return left\n",
+      "build_exit_code": 0,
+      "test_run": {
+        "source_sha256": "98efeffe8e631d127d1591284fdfc148715fe9d6fdebd72cb42d64f885d0311e",
+        "command": "python3 -m unittest -f test_retry_budget.RetryBudgetContract",
+        "test_id": "test_retry_budget.RetryBudgetContract",
+        "outcome": "completed_pass",
+        "tests_completed": 5,
+        "exit_code": 0,
+        "output": "Synthetic submitted log: 5 tests executed; OK."
+      },
+      "disposition": "Synthetic deferral by test reviewer: add one-over-limit boundary test."
+    },
+    {
+      "id": "nc-negative",
+      "target": "retry_budget.py:remaining_attempts",
+      "status": "no-coverage",
+      "diff": "--- a/retry_budget.py\n+++ b/retry_budget.py\n@@ -1,6 +1,6 @@\n def remaining_attempts(used, total):\n     if used < 0:\n-        raise ValueError(\"used must be nonnegative\")\n+        raise RuntimeError(\"used must be nonnegative\")\n     left = total - used\n     if left < 0:\n         return 0\n",
+      "build_exit_code": 0,
+      "test_run": {
+        "source_sha256": "95a87b1a9fe4d5282e53405445d9e32c76c3999919a653a2fd1f57550bb0abd1",
+        "command": "python3 -m unittest -f test_retry_budget.RetryBudgetContract",
+        "test_id": "test_retry_budget.RetryBudgetContract",
+        "outcome": "no_coverage",
+        "tests_completed": 5,
+        "exit_code": 0,
+        "output": "Synthetic submitted log: 5 tests executed; OK. The negative-input branch was not visited."
+      },
+      "disposition": ""
+    },
+    {
+      "id": "t-loop",
+      "target": "retry_budget.py:remaining_attempts",
+      "status": "timeout",
+      "diff": "--- a/retry_budget.py\n+++ b/retry_budget.py\n@@ -4,4 +4,6 @@\n     left = total - used\n     if left < 0:\n         return 0\n+    while left > 0:\n+        left += 1\n     return left\n",
+      "build_exit_code": 0,
+      "test_run": {
+        "source_sha256": "4f42d25b1ebdd9d854c1ecda534a3ac3a1d40d8c5faac6ed50d0702e79914fe9",
+        "command": "python3 -m unittest -f test_retry_budget.RetryBudgetContract",
+        "test_id": "test_retry_budget.RetryBudgetContract",
+        "outcome": "timeout",
+        "tests_completed": 0,
+        "exit_code": null,
+        "output": "Synthetic submitted log: first case exceeded deadline."
+      },
+      "disposition": ""
+    },
+    {
+      "id": "i-syntax",
+      "target": "retry_budget.py:remaining_attempts",
+      "status": "invalid",
+      "diff": "--- a/retry_budget.py\n+++ b/retry_budget.py\n@@ -1,7 +1,7 @@\n def remaining_attempts(used, total):\n     if used < 0:\n         raise ValueError(\"used must be nonnegative\")\n-    left = total - used\n+    left = total -\n     if left < 0:\n         return 0\n     return left\n",
+      "build_exit_code": 1,
+      "test_run": {
+        "source_sha256": "e101a50ff139586d86216aef4eb7aad8ca595d71bc91ab7d6b526489b9f7971a",
+        "command": "python3 -m unittest -f test_retry_budget.RetryBudgetContract",
+        "test_id": "test_retry_budget.RetryBudgetContract",
+        "outcome": "not_executed",
+        "tests_completed": 0,
+        "exit_code": null,
+        "output": "Synthetic submitted log: test not invoked because build failed; SyntaxError."
+      },
+      "disposition": ""
+    },
+    {
+      "id": "e-negate",
+      "target": "retry_budget.py:remaining_attempts",
+      "status": "equivalent",
+      "diff": "--- a/retry_budget.py\n+++ b/retry_budget.py\n@@ -1,7 +1,7 @@\n def remaining_attempts(used, total):\n     if used < 0:\n         raise ValueError(\"used must be nonnegative\")\n-    left = total - used\n+    left = -(used - total)\n     if left < 0:\n         return 0\n     return left\n",
+      "build_exit_code": 0,
+      "test_run": {
+        "source_sha256": "c2bd4c107f310e8209821ecddb24e6c3ec33c95aec117758f786b204812422dc",
+        "command": "python3 -m unittest -f test_retry_budget.RetryBudgetContract",
+        "test_id": "test_retry_budget.RetryBudgetContract",
+        "outcome": "completed_pass",
+        "tests_completed": 5,
+        "exit_code": 0,
+        "output": "Synthetic submitted log: 5 tests executed; OK."
+      },
+      "disposition": "Synthetic rationale: for integer inputs total - used equals -(used - total)."
+    }
+  ]
+}

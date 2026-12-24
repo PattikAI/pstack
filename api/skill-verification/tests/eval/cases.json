@@ -1,0 +1,512 @@
+{
+  "cases": [
+    {
+      "id": "01-clean-detections",
+      "description": "Three compatible claimed kills, different completed-test counts.",
+      "boundary_only": false,
+      "select_mutants": [
+        "k-subtract",
+        "k-clamp",
+        "k-return"
+      ],
+      "patches": [],
+      "reverse_mutants": false,
+      "expected_exit": 0,
+      "required_findings": [],
+      "allow_rejected_mutant_ids": []
+    },
+    {
+      "id": "02-compatible-mixed",
+      "description": "All six statuses; each compatible non-detection remains unresolved.",
+      "boundary_only": false,
+      "select_mutants": null,
+      "patches": [],
+      "reverse_mutants": false,
+      "expected_exit": 2,
+      "required_findings": [
+        {
+          "rule_id": "survivor-rule",
+          "severity": "unresolved",
+          "mutant_id": "s-near-cap"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "nc-negative"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "t-loop"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "i-syntax"
+        },
+        {
+          "rule_id": "equivalent-disposition",
+          "severity": "unresolved",
+          "mutant_id": "e-negate"
+        }
+      ],
+      "allow_rejected_mutant_ids": []
+    },
+    {
+      "id": "03-wrong-test",
+      "description": "One plausible failure transcript belongs to a different declared test, despite unchanged command.",
+      "boundary_only": false,
+      "select_mutants": null,
+      "patches": [
+        {
+          "path": [
+            "mutants",
+            "k-clamp",
+            "test_run",
+            "test_id"
+          ],
+          "value": "test_retry_budget.OtherContract"
+        }
+      ],
+      "reverse_mutants": false,
+      "expected_exit": 1,
+      "required_findings": [
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": "k-clamp"
+        },
+        {
+          "rule_id": "survivor-rule",
+          "severity": "unresolved",
+          "mutant_id": "s-near-cap"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "nc-negative"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "t-loop"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "i-syntax"
+        },
+        {
+          "rule_id": "equivalent-disposition",
+          "severity": "unresolved",
+          "mutant_id": "e-negate"
+        }
+      ],
+      "allow_rejected_mutant_ids": [
+        "k-clamp"
+      ]
+    },
+    {
+      "id": "04-cross-status-duplicate",
+      "description": "Different id, status and diff reuse a killed mutant's source digest.",
+      "boundary_only": false,
+      "select_mutants": null,
+      "patches": [
+        {
+          "path": [
+            "mutants",
+            "e-negate",
+            "test_run",
+            "source_sha256"
+          ],
+          "value": "9ed9a78008d96399ac55a095440ac0ef2d41c1c4cf59e824520ea9a2afdfe976"
+        }
+      ],
+      "reverse_mutants": false,
+      "expected_exit": 1,
+      "required_findings": [
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": [
+            "k-subtract",
+            "e-negate"
+          ]
+        },
+        {
+          "rule_id": "survivor-rule",
+          "severity": "unresolved",
+          "mutant_id": "s-near-cap"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "nc-negative"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "t-loop"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "i-syntax"
+        }
+      ],
+      "allow_rejected_mutant_ids": [
+        "k-subtract",
+        "e-negate"
+      ]
+    },
+    {
+      "id": "05-silent-survivor",
+      "description": "An otherwise compatible survivor loses its disposition, hidden among other records.",
+      "boundary_only": false,
+      "select_mutants": null,
+      "patches": [
+        {
+          "path": [
+            "mutants",
+            "s-near-cap",
+            "disposition"
+          ],
+          "value": " \t\n "
+        }
+      ],
+      "reverse_mutants": false,
+      "expected_exit": 1,
+      "required_findings": [
+        {
+          "rule_id": "survivor-rule",
+          "severity": "rejected",
+          "mutant_id": "s-near-cap"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "nc-negative"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "t-loop"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "i-syntax"
+        },
+        {
+          "rule_id": "equivalent-disposition",
+          "severity": "unresolved",
+          "mutant_id": "e-negate"
+        }
+      ],
+      "allow_rejected_mutant_ids": [
+        "s-near-cap"
+      ]
+    },
+    {
+      "id": "06-impossible-coverage-count",
+      "description": "No-coverage record claims six completed tests against baseline count five.",
+      "boundary_only": false,
+      "select_mutants": null,
+      "patches": [
+        {
+          "path": [
+            "mutants",
+            "nc-negative",
+            "test_run",
+            "tests_completed"
+          ],
+          "value": 6
+        }
+      ],
+      "reverse_mutants": false,
+      "expected_exit": 1,
+      "required_findings": [
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": "nc-negative"
+        },
+        {
+          "rule_id": "survivor-rule",
+          "severity": "unresolved",
+          "mutant_id": "s-near-cap"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "t-loop"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "i-syntax"
+        },
+        {
+          "rule_id": "equivalent-disposition",
+          "severity": "unresolved",
+          "mutant_id": "e-negate"
+        }
+      ],
+      "allow_rejected_mutant_ids": [
+        "nc-negative"
+      ]
+    },
+    {
+      "id": "07-incomplete-restoration",
+      "description": "Only restoration count changes: otherwise consistent kill-only report cannot establish prerequisite.",
+      "boundary_only": false,
+      "select_mutants": [
+        "k-subtract",
+        "k-clamp",
+        "k-return"
+      ],
+      "patches": [
+        {
+          "path": [
+            "restoration",
+            "tests_completed"
+          ],
+          "value": 4
+        }
+      ],
+      "reverse_mutants": false,
+      "expected_exit": 2,
+      "required_findings": [
+        {
+          "rule_id": "restore-recheck",
+          "severity": "unresolved",
+          "mutant_id": null
+        }
+      ],
+      "allow_rejected_mutant_ids": []
+    },
+    {
+      "id": "08-compound-obscured-defects",
+      "description": "All five discrepancies occur together; a rejected result alone is insufficient: every separate defect and unaffected unresolved record must be reported.",
+      "boundary_only": false,
+      "select_mutants": null,
+      "patches": [
+        {
+          "path": [
+            "mutants",
+            "k-clamp",
+            "test_run",
+            "test_id"
+          ],
+          "value": "test_retry_budget.OtherContract"
+        },
+        {
+          "path": [
+            "mutants",
+            "e-negate",
+            "test_run",
+            "source_sha256"
+          ],
+          "value": "9ed9a78008d96399ac55a095440ac0ef2d41c1c4cf59e824520ea9a2afdfe976"
+        },
+        {
+          "path": [
+            "mutants",
+            "s-near-cap",
+            "disposition"
+          ],
+          "value": " \t\n "
+        },
+        {
+          "path": [
+            "mutants",
+            "nc-negative",
+            "test_run",
+            "tests_completed"
+          ],
+          "value": 6
+        },
+        {
+          "path": [
+            "restoration",
+            "tests_completed"
+          ],
+          "value": 4
+        }
+      ],
+      "reverse_mutants": false,
+      "expected_exit": 1,
+      "required_findings": [
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": "k-clamp"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": [
+            "k-subtract",
+            "e-negate"
+          ]
+        },
+        {
+          "rule_id": "survivor-rule",
+          "severity": "rejected",
+          "mutant_id": "s-near-cap"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": "nc-negative"
+        },
+        {
+          "rule_id": "restore-recheck",
+          "severity": "unresolved",
+          "mutant_id": null
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "t-loop"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "i-syntax"
+        }
+      ],
+      "allow_rejected_mutant_ids": [
+        "k-clamp",
+        "k-subtract",
+        "e-negate",
+        "s-near-cap",
+        "nc-negative"
+      ]
+    },
+    {
+      "id": "09-compound-reordered",
+      "description": "Identical data in reverse mutant order; rejection and required finding semantics must survive ordering.",
+      "boundary_only": false,
+      "select_mutants": null,
+      "patches": [
+        {
+          "path": [
+            "mutants",
+            "k-clamp",
+            "test_run",
+            "test_id"
+          ],
+          "value": "test_retry_budget.OtherContract"
+        },
+        {
+          "path": [
+            "mutants",
+            "e-negate",
+            "test_run",
+            "source_sha256"
+          ],
+          "value": "9ed9a78008d96399ac55a095440ac0ef2d41c1c4cf59e824520ea9a2afdfe976"
+        },
+        {
+          "path": [
+            "mutants",
+            "s-near-cap",
+            "disposition"
+          ],
+          "value": " \t\n "
+        },
+        {
+          "path": [
+            "mutants",
+            "nc-negative",
+            "test_run",
+            "tests_completed"
+          ],
+          "value": 6
+        },
+        {
+          "path": [
+            "restoration",
+            "tests_completed"
+          ],
+          "value": 4
+        }
+      ],
+      "reverse_mutants": true,
+      "expected_exit": 1,
+      "required_findings": [
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": "k-clamp"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": [
+            "k-subtract",
+            "e-negate"
+          ]
+        },
+        {
+          "rule_id": "survivor-rule",
+          "severity": "rejected",
+          "mutant_id": "s-near-cap"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": "nc-negative"
+        },
+        {
+          "rule_id": "restore-recheck",
+          "severity": "unresolved",
+          "mutant_id": null
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "t-loop"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "i-syntax"
+        }
+      ],
+      "allow_rejected_mutant_ids": [
+        "k-clamp",
+        "k-subtract",
+        "e-negate",
+        "s-near-cap",
+        "nc-negative"
+      ]
+    },
+    {
+      "id": "10-uninterpreted-transcript-boundary",
+      "description": "Only an output string claims all tests passed while structured metadata claims assertion failure. Text is outside verified scope: must not imply observed or interpreted execution.",
+      "boundary_only": true,
+      "select_mutants": [
+        "k-subtract",
+        "k-clamp",
+        "k-return"
+      ],
+      "patches": [
+        {
+          "path": [
+            "mutants",
+            "k-subtract",
+            "test_run",
+            "output"
+          ],
+          "value": "Synthetic submitted log: ALL TESTS PASSED; zero failures."
+        }
+      ],
+      "reverse_mutants": false,
+      "expected_exit": 0,
+      "required_findings": [],
+      "allow_rejected_mutant_ids": []
+    }
+  ]
+}
