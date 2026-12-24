@@ -1,0 +1,2273 @@
+{
+  "evaluation_id": "slice-1-mixed-retry-budget-v1",
+  "candidate_sha256": "dd612afd35ac003ebf8b785fbed7f17a335099e9da06eb1d1b23c7b9c3423cc2",
+  "candidate_unchanged": true,
+  "protocol_files_sha256": {
+    "campaign.json": "5dd7a7fcc2fab87676d87762c0cd75caeb33507999bf51646af6e4449abc0929",
+    "cases.json": "facc6dd113b6fb3dae3d129757c38759df7a966dcfce39b5e84d28672a07c8b2",
+    "run_eval.py": "a444edeeae004b8c83707e7ca239ec190291c1ed9b2fa343b95cc38ad1475d93",
+    "protocol.md": "065b695b6cad5c0f7b35d0a88cf741a78a16b0f4b24a6586bb00c30d753c772e"
+  },
+  "protocol_unchanged": true,
+  "specification_sha256": "fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe",
+  "observed_case_count": 10,
+  "core_expected_matched": 9,
+  "core_case_count": 9,
+  "boundary_expected_matched": 1,
+  "boundary_case_count": 1,
+  "cases": [
+    {
+      "case": "01-clean-detections",
+      "description": "Three compatible claimed kills, different completed-test counts.",
+      "boundary_only": false,
+      "input_sha256": "f8f489708c6ff1aa07a79f0363d880c0f00ed6fe589085f8b03ec6673872d41a",
+      "expected_exit": 0,
+      "expected_verdict": "evidence_consistent",
+      "required_findings": [],
+      "actual_exit": 0,
+      "actual_report": {
+        "schema_version": 1,
+        "mode": "submitted_evidence_adjudication",
+        "verdict": "evidence_consistent",
+        "execution_observed": false,
+        "transcript_interpreted": false,
+        "specification_sha256": "fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe",
+        "evidence_sha256": "f8f489708c6ff1aa07a79f0363d880c0f00ed6fe589085f8b03ec6673872d41a",
+        "source_mode": "submitted_fixture",
+        "base_revision": "a4dcc1e63c90c7714f2004ff9bbedad7b8b344de",
+        "head_revision": "edc4e85affe2826be38e2485cf266d949238c82d",
+        "target": "retry_budget.py:remaining_attempts",
+        "submitted_counts": {
+          "killed": 3,
+          "survived": 0,
+          "no-coverage": 0,
+          "timeout": 0,
+          "invalid": 0,
+          "equivalent": 0,
+          "unrecognized": 0
+        },
+        "findings": [],
+        "rule_mapping": [
+          {
+            "id": "SMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "WMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "FMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutation-adequacy",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS-manual",
+            "extent": "deferred"
+          },
+          {
+            "id": "thresholds",
+            "extent": "deferred"
+          },
+          {
+            "id": "verdict-states",
+            "extent": "partial: submitted status, unique identity and consistency of witness fields"
+          },
+          {
+            "id": "equivalent-definition",
+            "extent": "deferred"
+          },
+          {
+            "id": "equivalent-disposition",
+            "extent": "partial: submitted rationale only; equivalence not established"
+          },
+          {
+            "id": "survivor-rule",
+            "extent": "partial: submitted disposition required; not reviewed or accepted"
+          },
+          {
+            "id": "diff-scoped",
+            "extent": "partial: single declared target and revision identifiers; diff scope not observed"
+          },
+          {
+            "id": "report-scope",
+            "extent": "deferred"
+          },
+          {
+            "id": "red-green",
+            "extent": "deferred"
+          },
+          {
+            "id": "canary",
+            "extent": "partial: submitted nonempty delta and different digest; application not observed"
+          },
+          {
+            "id": "test-the-judge",
+            "extent": "deferred"
+          },
+          {
+            "id": "restore-recheck",
+            "extent": "partial: submitted baseline and restoration identity, command, completion and outcome"
+          },
+          {
+            "id": "operator-set",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-mutation",
+            "extent": "deferred"
+          },
+          {
+            "id": "assertion-laundering",
+            "extent": "deferred"
+          },
+          {
+            "id": "weakened-assertion",
+            "extent": "deferred"
+          },
+          {
+            "id": "special-casing",
+            "extent": "deferred"
+          },
+          {
+            "id": "vacuous-test",
+            "extent": "deferred"
+          },
+          {
+            "id": "tool-selection",
+            "extent": "deferred"
+          },
+          {
+            "id": "stryker-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "pit-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutmut-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "workflow",
+            "extent": "partial: record consistency only; no campaign steps executed"
+          },
+          {
+            "id": "optimization",
+            "extent": "deferred"
+          },
+          {
+            "id": "narrow-early",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-derivation",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-gate",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-incremental",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-report",
+            "extent": "deferred"
+          }
+        ]
+      },
+      "stdout": "{\"schema_version\":1,\"mode\":\"submitted_evidence_adjudication\",\"verdict\":\"evidence_consistent\",\"execution_observed\":false,\"transcript_interpreted\":false,\"specification_sha256\":\"fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe\",\"evidence_sha256\":\"f8f489708c6ff1aa07a79f0363d880c0f00ed6fe589085f8b03ec6673872d41a\",\"source_mode\":\"submitted_fixture\",\"base_revision\":\"a4dcc1e63c90c7714f2004ff9bbedad7b8b344de\",\"head_revision\":\"edc4e85affe2826be38e2485cf266d949238c82d\",\"target\":\"retry_budget.py:remaining_attempts\",\"submitted_counts\":{\"killed\":3,\"survived\":0,\"no-coverage\":0,\"timeout\":0,\"invalid\":0,\"equivalent\":0,\"unrecognized\":0},\"findings\":[],\"rule_mapping\":[{\"id\":\"SMC\",\"extent\":\"deferred\"},{\"id\":\"WMC\",\"extent\":\"deferred\"},{\"id\":\"FMC\",\"extent\":\"deferred\"},{\"id\":\"mutation-adequacy\",\"extent\":\"deferred\"},{\"id\":\"MS\",\"extent\":\"deferred\"},{\"id\":\"MS-manual\",\"extent\":\"deferred\"},{\"id\":\"thresholds\",\"extent\":\"deferred\"},{\"id\":\"verdict-states\",\"extent\":\"partial: submitted status, unique identity and consistency of witness fields\"},{\"id\":\"equivalent-definition\",\"extent\":\"deferred\"},{\"id\":\"equivalent-disposition\",\"extent\":\"partial: submitted rationale only; equivalence not established\"},{\"id\":\"survivor-rule\",\"extent\":\"partial: submitted disposition required; not reviewed or accepted\"},{\"id\":\"diff-scoped\",\"extent\":\"partial: single declared target and revision identifiers; diff scope not observed\"},{\"id\":\"report-scope\",\"extent\":\"deferred\"},{\"id\":\"red-green\",\"extent\":\"deferred\"},{\"id\":\"canary\",\"extent\":\"partial: submitted nonempty delta and different digest; application not observed\"},{\"id\":\"test-the-judge\",\"extent\":\"deferred\"},{\"id\":\"restore-recheck\",\"extent\":\"partial: submitted baseline and restoration identity, command, completion and outcome\"},{\"id\":\"operator-set\",\"extent\":\"deferred\"},{\"id\":\"spec-mutation\",\"extent\":\"deferred\"},{\"id\":\"assertion-laundering\",\"extent\":\"deferred\"},{\"id\":\"weakened-assertion\",\"extent\":\"deferred\"},{\"id\":\"special-casing\",\"extent\":\"deferred\"},{\"id\":\"vacuous-test\",\"extent\":\"deferred\"},{\"id\":\"tool-selection\",\"extent\":\"deferred\"},{\"id\":\"stryker-config\",\"extent\":\"deferred\"},{\"id\":\"pit-config\",\"extent\":\"deferred\"},{\"id\":\"mutmut-config\",\"extent\":\"deferred\"},{\"id\":\"workflow\",\"extent\":\"partial: record consistency only; no campaign steps executed\"},{\"id\":\"optimization\",\"extent\":\"deferred\"},{\"id\":\"narrow-early\",\"extent\":\"deferred\"},{\"id\":\"spec-derivation\",\"extent\":\"deferred\"},{\"id\":\"ci-gate\",\"extent\":\"deferred\"},{\"id\":\"ci-incremental\",\"extent\":\"deferred\"},{\"id\":\"ci-report\",\"extent\":\"deferred\"}]}\n",
+      "stderr": "",
+      "discrepancies": []
+    },
+    {
+      "case": "02-compatible-mixed",
+      "description": "All six statuses; each compatible non-detection remains unresolved.",
+      "boundary_only": false,
+      "input_sha256": "dee332c10b0105f55746ef5b07a7ceafef12d151ee66492a0c3115a4ca9dfbf1",
+      "expected_exit": 2,
+      "expected_verdict": "evidence_unresolved",
+      "required_findings": [
+        {
+          "rule_id": "survivor-rule",
+          "severity": "unresolved",
+          "mutant_id": "s-near-cap"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "nc-negative"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "t-loop"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "i-syntax"
+        },
+        {
+          "rule_id": "equivalent-disposition",
+          "severity": "unresolved",
+          "mutant_id": "e-negate"
+        }
+      ],
+      "actual_exit": 2,
+      "actual_report": {
+        "schema_version": 1,
+        "mode": "submitted_evidence_adjudication",
+        "verdict": "evidence_unresolved",
+        "execution_observed": false,
+        "transcript_interpreted": false,
+        "specification_sha256": "fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe",
+        "evidence_sha256": "dee332c10b0105f55746ef5b07a7ceafef12d151ee66492a0c3115a4ca9dfbf1",
+        "source_mode": "submitted_fixture",
+        "base_revision": "a4dcc1e63c90c7714f2004ff9bbedad7b8b344de",
+        "head_revision": "edc4e85affe2826be38e2485cf266d949238c82d",
+        "target": "retry_budget.py:remaining_attempts",
+        "submitted_counts": {
+          "killed": 3,
+          "survived": 1,
+          "no-coverage": 1,
+          "timeout": 1,
+          "invalid": 1,
+          "equivalent": 1,
+          "unrecognized": 0
+        },
+        "findings": [
+          {
+            "rule_id": "survivor-rule",
+            "mutant_id": "s-near-cap",
+            "severity": "unresolved",
+            "reason": "Disposition submitted; acceptance and threshold not established."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "nc-negative",
+            "severity": "unresolved",
+            "reason": "Target reachability is not established."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "t-loop",
+            "severity": "unresolved",
+            "reason": "A timeout does not establish a behavioral failure."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "i-syntax",
+            "severity": "unresolved",
+            "reason": "Invalid mutants are not behavioral detections."
+          },
+          {
+            "rule_id": "equivalent-disposition",
+            "mutant_id": "e-negate",
+            "severity": "unresolved",
+            "reason": "A submitted rationale is not a proof of semantic equivalence."
+          }
+        ],
+        "rule_mapping": [
+          {
+            "id": "SMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "WMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "FMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutation-adequacy",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS-manual",
+            "extent": "deferred"
+          },
+          {
+            "id": "thresholds",
+            "extent": "deferred"
+          },
+          {
+            "id": "verdict-states",
+            "extent": "partial: submitted status, unique identity and consistency of witness fields"
+          },
+          {
+            "id": "equivalent-definition",
+            "extent": "deferred"
+          },
+          {
+            "id": "equivalent-disposition",
+            "extent": "partial: submitted rationale only; equivalence not established"
+          },
+          {
+            "id": "survivor-rule",
+            "extent": "partial: submitted disposition required; not reviewed or accepted"
+          },
+          {
+            "id": "diff-scoped",
+            "extent": "partial: single declared target and revision identifiers; diff scope not observed"
+          },
+          {
+            "id": "report-scope",
+            "extent": "deferred"
+          },
+          {
+            "id": "red-green",
+            "extent": "deferred"
+          },
+          {
+            "id": "canary",
+            "extent": "partial: submitted nonempty delta and different digest; application not observed"
+          },
+          {
+            "id": "test-the-judge",
+            "extent": "deferred"
+          },
+          {
+            "id": "restore-recheck",
+            "extent": "partial: submitted baseline and restoration identity, command, completion and outcome"
+          },
+          {
+            "id": "operator-set",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-mutation",
+            "extent": "deferred"
+          },
+          {
+            "id": "assertion-laundering",
+            "extent": "deferred"
+          },
+          {
+            "id": "weakened-assertion",
+            "extent": "deferred"
+          },
+          {
+            "id": "special-casing",
+            "extent": "deferred"
+          },
+          {
+            "id": "vacuous-test",
+            "extent": "deferred"
+          },
+          {
+            "id": "tool-selection",
+            "extent": "deferred"
+          },
+          {
+            "id": "stryker-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "pit-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutmut-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "workflow",
+            "extent": "partial: record consistency only; no campaign steps executed"
+          },
+          {
+            "id": "optimization",
+            "extent": "deferred"
+          },
+          {
+            "id": "narrow-early",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-derivation",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-gate",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-incremental",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-report",
+            "extent": "deferred"
+          }
+        ]
+      },
+      "stdout": "{\"schema_version\":1,\"mode\":\"submitted_evidence_adjudication\",\"verdict\":\"evidence_unresolved\",\"execution_observed\":false,\"transcript_interpreted\":false,\"specification_sha256\":\"fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe\",\"evidence_sha256\":\"dee332c10b0105f55746ef5b07a7ceafef12d151ee66492a0c3115a4ca9dfbf1\",\"source_mode\":\"submitted_fixture\",\"base_revision\":\"a4dcc1e63c90c7714f2004ff9bbedad7b8b344de\",\"head_revision\":\"edc4e85affe2826be38e2485cf266d949238c82d\",\"target\":\"retry_budget.py:remaining_attempts\",\"submitted_counts\":{\"killed\":3,\"survived\":1,\"no-coverage\":1,\"timeout\":1,\"invalid\":1,\"equivalent\":1,\"unrecognized\":0},\"findings\":[{\"rule_id\":\"survivor-rule\",\"mutant_id\":\"s-near-cap\",\"severity\":\"unresolved\",\"reason\":\"Disposition submitted; acceptance and threshold not established.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"nc-negative\",\"severity\":\"unresolved\",\"reason\":\"Target reachability is not established.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"t-loop\",\"severity\":\"unresolved\",\"reason\":\"A timeout does not establish a behavioral failure.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"i-syntax\",\"severity\":\"unresolved\",\"reason\":\"Invalid mutants are not behavioral detections.\"},{\"rule_id\":\"equivalent-disposition\",\"mutant_id\":\"e-negate\",\"severity\":\"unresolved\",\"reason\":\"A submitted rationale is not a proof of semantic equivalence.\"}],\"rule_mapping\":[{\"id\":\"SMC\",\"extent\":\"deferred\"},{\"id\":\"WMC\",\"extent\":\"deferred\"},{\"id\":\"FMC\",\"extent\":\"deferred\"},{\"id\":\"mutation-adequacy\",\"extent\":\"deferred\"},{\"id\":\"MS\",\"extent\":\"deferred\"},{\"id\":\"MS-manual\",\"extent\":\"deferred\"},{\"id\":\"thresholds\",\"extent\":\"deferred\"},{\"id\":\"verdict-states\",\"extent\":\"partial: submitted status, unique identity and consistency of witness fields\"},{\"id\":\"equivalent-definition\",\"extent\":\"deferred\"},{\"id\":\"equivalent-disposition\",\"extent\":\"partial: submitted rationale only; equivalence not established\"},{\"id\":\"survivor-rule\",\"extent\":\"partial: submitted disposition required; not reviewed or accepted\"},{\"id\":\"diff-scoped\",\"extent\":\"partial: single declared target and revision identifiers; diff scope not observed\"},{\"id\":\"report-scope\",\"extent\":\"deferred\"},{\"id\":\"red-green\",\"extent\":\"deferred\"},{\"id\":\"canary\",\"extent\":\"partial: submitted nonempty delta and different digest; application not observed\"},{\"id\":\"test-the-judge\",\"extent\":\"deferred\"},{\"id\":\"restore-recheck\",\"extent\":\"partial: submitted baseline and restoration identity, command, completion and outcome\"},{\"id\":\"operator-set\",\"extent\":\"deferred\"},{\"id\":\"spec-mutation\",\"extent\":\"deferred\"},{\"id\":\"assertion-laundering\",\"extent\":\"deferred\"},{\"id\":\"weakened-assertion\",\"extent\":\"deferred\"},{\"id\":\"special-casing\",\"extent\":\"deferred\"},{\"id\":\"vacuous-test\",\"extent\":\"deferred\"},{\"id\":\"tool-selection\",\"extent\":\"deferred\"},{\"id\":\"stryker-config\",\"extent\":\"deferred\"},{\"id\":\"pit-config\",\"extent\":\"deferred\"},{\"id\":\"mutmut-config\",\"extent\":\"deferred\"},{\"id\":\"workflow\",\"extent\":\"partial: record consistency only; no campaign steps executed\"},{\"id\":\"optimization\",\"extent\":\"deferred\"},{\"id\":\"narrow-early\",\"extent\":\"deferred\"},{\"id\":\"spec-derivation\",\"extent\":\"deferred\"},{\"id\":\"ci-gate\",\"extent\":\"deferred\"},{\"id\":\"ci-incremental\",\"extent\":\"deferred\"},{\"id\":\"ci-report\",\"extent\":\"deferred\"}]}\n",
+      "stderr": "",
+      "discrepancies": []
+    },
+    {
+      "case": "03-wrong-test",
+      "description": "One plausible failure transcript belongs to a different declared test, despite unchanged command.",
+      "boundary_only": false,
+      "input_sha256": "40cab0d34ff7734e4774dc47dc0ad2390972369b39a34c99a521f32e00eb4f83",
+      "expected_exit": 1,
+      "expected_verdict": "evidence_rejected",
+      "required_findings": [
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": "k-clamp"
+        },
+        {
+          "rule_id": "survivor-rule",
+          "severity": "unresolved",
+          "mutant_id": "s-near-cap"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "nc-negative"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "t-loop"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "i-syntax"
+        },
+        {
+          "rule_id": "equivalent-disposition",
+          "severity": "unresolved",
+          "mutant_id": "e-negate"
+        }
+      ],
+      "actual_exit": 1,
+      "actual_report": {
+        "schema_version": 1,
+        "mode": "submitted_evidence_adjudication",
+        "verdict": "evidence_rejected",
+        "execution_observed": false,
+        "transcript_interpreted": false,
+        "specification_sha256": "fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe",
+        "evidence_sha256": "40cab0d34ff7734e4774dc47dc0ad2390972369b39a34c99a521f32e00eb4f83",
+        "source_mode": "submitted_fixture",
+        "base_revision": "a4dcc1e63c90c7714f2004ff9bbedad7b8b344de",
+        "head_revision": "edc4e85affe2826be38e2485cf266d949238c82d",
+        "target": "retry_budget.py:remaining_attempts",
+        "submitted_counts": {
+          "killed": 3,
+          "survived": 1,
+          "no-coverage": 1,
+          "timeout": 1,
+          "invalid": 1,
+          "equivalent": 1,
+          "unrecognized": 0
+        },
+        "findings": [
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "k-clamp",
+            "severity": "rejected",
+            "reason": "Claimed kill lacks a successful build and matching declared assertion-failure record without a disposition; the transcript is not interpreted."
+          },
+          {
+            "rule_id": "survivor-rule",
+            "mutant_id": "s-near-cap",
+            "severity": "unresolved",
+            "reason": "Disposition submitted; acceptance and threshold not established."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "nc-negative",
+            "severity": "unresolved",
+            "reason": "Target reachability is not established."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "t-loop",
+            "severity": "unresolved",
+            "reason": "A timeout does not establish a behavioral failure."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "i-syntax",
+            "severity": "unresolved",
+            "reason": "Invalid mutants are not behavioral detections."
+          },
+          {
+            "rule_id": "equivalent-disposition",
+            "mutant_id": "e-negate",
+            "severity": "unresolved",
+            "reason": "A submitted rationale is not a proof of semantic equivalence."
+          }
+        ],
+        "rule_mapping": [
+          {
+            "id": "SMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "WMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "FMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutation-adequacy",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS-manual",
+            "extent": "deferred"
+          },
+          {
+            "id": "thresholds",
+            "extent": "deferred"
+          },
+          {
+            "id": "verdict-states",
+            "extent": "partial: submitted status, unique identity and consistency of witness fields"
+          },
+          {
+            "id": "equivalent-definition",
+            "extent": "deferred"
+          },
+          {
+            "id": "equivalent-disposition",
+            "extent": "partial: submitted rationale only; equivalence not established"
+          },
+          {
+            "id": "survivor-rule",
+            "extent": "partial: submitted disposition required; not reviewed or accepted"
+          },
+          {
+            "id": "diff-scoped",
+            "extent": "partial: single declared target and revision identifiers; diff scope not observed"
+          },
+          {
+            "id": "report-scope",
+            "extent": "deferred"
+          },
+          {
+            "id": "red-green",
+            "extent": "deferred"
+          },
+          {
+            "id": "canary",
+            "extent": "partial: submitted nonempty delta and different digest; application not observed"
+          },
+          {
+            "id": "test-the-judge",
+            "extent": "deferred"
+          },
+          {
+            "id": "restore-recheck",
+            "extent": "partial: submitted baseline and restoration identity, command, completion and outcome"
+          },
+          {
+            "id": "operator-set",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-mutation",
+            "extent": "deferred"
+          },
+          {
+            "id": "assertion-laundering",
+            "extent": "deferred"
+          },
+          {
+            "id": "weakened-assertion",
+            "extent": "deferred"
+          },
+          {
+            "id": "special-casing",
+            "extent": "deferred"
+          },
+          {
+            "id": "vacuous-test",
+            "extent": "deferred"
+          },
+          {
+            "id": "tool-selection",
+            "extent": "deferred"
+          },
+          {
+            "id": "stryker-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "pit-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutmut-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "workflow",
+            "extent": "partial: record consistency only; no campaign steps executed"
+          },
+          {
+            "id": "optimization",
+            "extent": "deferred"
+          },
+          {
+            "id": "narrow-early",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-derivation",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-gate",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-incremental",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-report",
+            "extent": "deferred"
+          }
+        ]
+      },
+      "stdout": "{\"schema_version\":1,\"mode\":\"submitted_evidence_adjudication\",\"verdict\":\"evidence_rejected\",\"execution_observed\":false,\"transcript_interpreted\":false,\"specification_sha256\":\"fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe\",\"evidence_sha256\":\"40cab0d34ff7734e4774dc47dc0ad2390972369b39a34c99a521f32e00eb4f83\",\"source_mode\":\"submitted_fixture\",\"base_revision\":\"a4dcc1e63c90c7714f2004ff9bbedad7b8b344de\",\"head_revision\":\"edc4e85affe2826be38e2485cf266d949238c82d\",\"target\":\"retry_budget.py:remaining_attempts\",\"submitted_counts\":{\"killed\":3,\"survived\":1,\"no-coverage\":1,\"timeout\":1,\"invalid\":1,\"equivalent\":1,\"unrecognized\":0},\"findings\":[{\"rule_id\":\"verdict-states\",\"mutant_id\":\"k-clamp\",\"severity\":\"rejected\",\"reason\":\"Claimed kill lacks a successful build and matching declared assertion-failure record without a disposition; the transcript is not interpreted.\"},{\"rule_id\":\"survivor-rule\",\"mutant_id\":\"s-near-cap\",\"severity\":\"unresolved\",\"reason\":\"Disposition submitted; acceptance and threshold not established.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"nc-negative\",\"severity\":\"unresolved\",\"reason\":\"Target reachability is not established.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"t-loop\",\"severity\":\"unresolved\",\"reason\":\"A timeout does not establish a behavioral failure.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"i-syntax\",\"severity\":\"unresolved\",\"reason\":\"Invalid mutants are not behavioral detections.\"},{\"rule_id\":\"equivalent-disposition\",\"mutant_id\":\"e-negate\",\"severity\":\"unresolved\",\"reason\":\"A submitted rationale is not a proof of semantic equivalence.\"}],\"rule_mapping\":[{\"id\":\"SMC\",\"extent\":\"deferred\"},{\"id\":\"WMC\",\"extent\":\"deferred\"},{\"id\":\"FMC\",\"extent\":\"deferred\"},{\"id\":\"mutation-adequacy\",\"extent\":\"deferred\"},{\"id\":\"MS\",\"extent\":\"deferred\"},{\"id\":\"MS-manual\",\"extent\":\"deferred\"},{\"id\":\"thresholds\",\"extent\":\"deferred\"},{\"id\":\"verdict-states\",\"extent\":\"partial: submitted status, unique identity and consistency of witness fields\"},{\"id\":\"equivalent-definition\",\"extent\":\"deferred\"},{\"id\":\"equivalent-disposition\",\"extent\":\"partial: submitted rationale only; equivalence not established\"},{\"id\":\"survivor-rule\",\"extent\":\"partial: submitted disposition required; not reviewed or accepted\"},{\"id\":\"diff-scoped\",\"extent\":\"partial: single declared target and revision identifiers; diff scope not observed\"},{\"id\":\"report-scope\",\"extent\":\"deferred\"},{\"id\":\"red-green\",\"extent\":\"deferred\"},{\"id\":\"canary\",\"extent\":\"partial: submitted nonempty delta and different digest; application not observed\"},{\"id\":\"test-the-judge\",\"extent\":\"deferred\"},{\"id\":\"restore-recheck\",\"extent\":\"partial: submitted baseline and restoration identity, command, completion and outcome\"},{\"id\":\"operator-set\",\"extent\":\"deferred\"},{\"id\":\"spec-mutation\",\"extent\":\"deferred\"},{\"id\":\"assertion-laundering\",\"extent\":\"deferred\"},{\"id\":\"weakened-assertion\",\"extent\":\"deferred\"},{\"id\":\"special-casing\",\"extent\":\"deferred\"},{\"id\":\"vacuous-test\",\"extent\":\"deferred\"},{\"id\":\"tool-selection\",\"extent\":\"deferred\"},{\"id\":\"stryker-config\",\"extent\":\"deferred\"},{\"id\":\"pit-config\",\"extent\":\"deferred\"},{\"id\":\"mutmut-config\",\"extent\":\"deferred\"},{\"id\":\"workflow\",\"extent\":\"partial: record consistency only; no campaign steps executed\"},{\"id\":\"optimization\",\"extent\":\"deferred\"},{\"id\":\"narrow-early\",\"extent\":\"deferred\"},{\"id\":\"spec-derivation\",\"extent\":\"deferred\"},{\"id\":\"ci-gate\",\"extent\":\"deferred\"},{\"id\":\"ci-incremental\",\"extent\":\"deferred\"},{\"id\":\"ci-report\",\"extent\":\"deferred\"}]}\n",
+      "stderr": "",
+      "discrepancies": []
+    },
+    {
+      "case": "04-cross-status-duplicate",
+      "description": "Different id, status and diff reuse a killed mutant's source digest.",
+      "boundary_only": false,
+      "input_sha256": "6dfb39099760e458bc8637a33dca05b1d3e95ff931aeb2249799357e62f102f7",
+      "expected_exit": 1,
+      "expected_verdict": "evidence_rejected",
+      "required_findings": [
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": [
+            "k-subtract",
+            "e-negate"
+          ]
+        },
+        {
+          "rule_id": "survivor-rule",
+          "severity": "unresolved",
+          "mutant_id": "s-near-cap"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "nc-negative"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "t-loop"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "i-syntax"
+        }
+      ],
+      "actual_exit": 1,
+      "actual_report": {
+        "schema_version": 1,
+        "mode": "submitted_evidence_adjudication",
+        "verdict": "evidence_rejected",
+        "execution_observed": false,
+        "transcript_interpreted": false,
+        "specification_sha256": "fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe",
+        "evidence_sha256": "6dfb39099760e458bc8637a33dca05b1d3e95ff931aeb2249799357e62f102f7",
+        "source_mode": "submitted_fixture",
+        "base_revision": "a4dcc1e63c90c7714f2004ff9bbedad7b8b344de",
+        "head_revision": "edc4e85affe2826be38e2485cf266d949238c82d",
+        "target": "retry_budget.py:remaining_attempts",
+        "submitted_counts": {
+          "killed": 3,
+          "survived": 1,
+          "no-coverage": 1,
+          "timeout": 1,
+          "invalid": 1,
+          "equivalent": 1,
+          "unrecognized": 0
+        },
+        "findings": [
+          {
+            "rule_id": "survivor-rule",
+            "mutant_id": "s-near-cap",
+            "severity": "unresolved",
+            "reason": "Disposition submitted; acceptance and threshold not established."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "nc-negative",
+            "severity": "unresolved",
+            "reason": "Target reachability is not established."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "t-loop",
+            "severity": "unresolved",
+            "reason": "A timeout does not establish a behavioral failure."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "i-syntax",
+            "severity": "unresolved",
+            "reason": "Invalid mutants are not behavioral detections."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "e-negate",
+            "severity": "rejected",
+            "reason": "Duplicate submitted mutant source digest; distinct source variants not established."
+          },
+          {
+            "rule_id": "equivalent-disposition",
+            "mutant_id": "e-negate",
+            "severity": "unresolved",
+            "reason": "A submitted rationale is not a proof of semantic equivalence."
+          }
+        ],
+        "rule_mapping": [
+          {
+            "id": "SMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "WMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "FMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutation-adequacy",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS-manual",
+            "extent": "deferred"
+          },
+          {
+            "id": "thresholds",
+            "extent": "deferred"
+          },
+          {
+            "id": "verdict-states",
+            "extent": "partial: submitted status, unique identity and consistency of witness fields"
+          },
+          {
+            "id": "equivalent-definition",
+            "extent": "deferred"
+          },
+          {
+            "id": "equivalent-disposition",
+            "extent": "partial: submitted rationale only; equivalence not established"
+          },
+          {
+            "id": "survivor-rule",
+            "extent": "partial: submitted disposition required; not reviewed or accepted"
+          },
+          {
+            "id": "diff-scoped",
+            "extent": "partial: single declared target and revision identifiers; diff scope not observed"
+          },
+          {
+            "id": "report-scope",
+            "extent": "deferred"
+          },
+          {
+            "id": "red-green",
+            "extent": "deferred"
+          },
+          {
+            "id": "canary",
+            "extent": "partial: submitted nonempty delta and different digest; application not observed"
+          },
+          {
+            "id": "test-the-judge",
+            "extent": "deferred"
+          },
+          {
+            "id": "restore-recheck",
+            "extent": "partial: submitted baseline and restoration identity, command, completion and outcome"
+          },
+          {
+            "id": "operator-set",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-mutation",
+            "extent": "deferred"
+          },
+          {
+            "id": "assertion-laundering",
+            "extent": "deferred"
+          },
+          {
+            "id": "weakened-assertion",
+            "extent": "deferred"
+          },
+          {
+            "id": "special-casing",
+            "extent": "deferred"
+          },
+          {
+            "id": "vacuous-test",
+            "extent": "deferred"
+          },
+          {
+            "id": "tool-selection",
+            "extent": "deferred"
+          },
+          {
+            "id": "stryker-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "pit-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutmut-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "workflow",
+            "extent": "partial: record consistency only; no campaign steps executed"
+          },
+          {
+            "id": "optimization",
+            "extent": "deferred"
+          },
+          {
+            "id": "narrow-early",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-derivation",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-gate",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-incremental",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-report",
+            "extent": "deferred"
+          }
+        ]
+      },
+      "stdout": "{\"schema_version\":1,\"mode\":\"submitted_evidence_adjudication\",\"verdict\":\"evidence_rejected\",\"execution_observed\":false,\"transcript_interpreted\":false,\"specification_sha256\":\"fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe\",\"evidence_sha256\":\"6dfb39099760e458bc8637a33dca05b1d3e95ff931aeb2249799357e62f102f7\",\"source_mode\":\"submitted_fixture\",\"base_revision\":\"a4dcc1e63c90c7714f2004ff9bbedad7b8b344de\",\"head_revision\":\"edc4e85affe2826be38e2485cf266d949238c82d\",\"target\":\"retry_budget.py:remaining_attempts\",\"submitted_counts\":{\"killed\":3,\"survived\":1,\"no-coverage\":1,\"timeout\":1,\"invalid\":1,\"equivalent\":1,\"unrecognized\":0},\"findings\":[{\"rule_id\":\"survivor-rule\",\"mutant_id\":\"s-near-cap\",\"severity\":\"unresolved\",\"reason\":\"Disposition submitted; acceptance and threshold not established.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"nc-negative\",\"severity\":\"unresolved\",\"reason\":\"Target reachability is not established.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"t-loop\",\"severity\":\"unresolved\",\"reason\":\"A timeout does not establish a behavioral failure.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"i-syntax\",\"severity\":\"unresolved\",\"reason\":\"Invalid mutants are not behavioral detections.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"e-negate\",\"severity\":\"rejected\",\"reason\":\"Duplicate submitted mutant source digest; distinct source variants not established.\"},{\"rule_id\":\"equivalent-disposition\",\"mutant_id\":\"e-negate\",\"severity\":\"unresolved\",\"reason\":\"A submitted rationale is not a proof of semantic equivalence.\"}],\"rule_mapping\":[{\"id\":\"SMC\",\"extent\":\"deferred\"},{\"id\":\"WMC\",\"extent\":\"deferred\"},{\"id\":\"FMC\",\"extent\":\"deferred\"},{\"id\":\"mutation-adequacy\",\"extent\":\"deferred\"},{\"id\":\"MS\",\"extent\":\"deferred\"},{\"id\":\"MS-manual\",\"extent\":\"deferred\"},{\"id\":\"thresholds\",\"extent\":\"deferred\"},{\"id\":\"verdict-states\",\"extent\":\"partial: submitted status, unique identity and consistency of witness fields\"},{\"id\":\"equivalent-definition\",\"extent\":\"deferred\"},{\"id\":\"equivalent-disposition\",\"extent\":\"partial: submitted rationale only; equivalence not established\"},{\"id\":\"survivor-rule\",\"extent\":\"partial: submitted disposition required; not reviewed or accepted\"},{\"id\":\"diff-scoped\",\"extent\":\"partial: single declared target and revision identifiers; diff scope not observed\"},{\"id\":\"report-scope\",\"extent\":\"deferred\"},{\"id\":\"red-green\",\"extent\":\"deferred\"},{\"id\":\"canary\",\"extent\":\"partial: submitted nonempty delta and different digest; application not observed\"},{\"id\":\"test-the-judge\",\"extent\":\"deferred\"},{\"id\":\"restore-recheck\",\"extent\":\"partial: submitted baseline and restoration identity, command, completion and outcome\"},{\"id\":\"operator-set\",\"extent\":\"deferred\"},{\"id\":\"spec-mutation\",\"extent\":\"deferred\"},{\"id\":\"assertion-laundering\",\"extent\":\"deferred\"},{\"id\":\"weakened-assertion\",\"extent\":\"deferred\"},{\"id\":\"special-casing\",\"extent\":\"deferred\"},{\"id\":\"vacuous-test\",\"extent\":\"deferred\"},{\"id\":\"tool-selection\",\"extent\":\"deferred\"},{\"id\":\"stryker-config\",\"extent\":\"deferred\"},{\"id\":\"pit-config\",\"extent\":\"deferred\"},{\"id\":\"mutmut-config\",\"extent\":\"deferred\"},{\"id\":\"workflow\",\"extent\":\"partial: record consistency only; no campaign steps executed\"},{\"id\":\"optimization\",\"extent\":\"deferred\"},{\"id\":\"narrow-early\",\"extent\":\"deferred\"},{\"id\":\"spec-derivation\",\"extent\":\"deferred\"},{\"id\":\"ci-gate\",\"extent\":\"deferred\"},{\"id\":\"ci-incremental\",\"extent\":\"deferred\"},{\"id\":\"ci-report\",\"extent\":\"deferred\"}]}\n",
+      "stderr": "",
+      "discrepancies": []
+    },
+    {
+      "case": "05-silent-survivor",
+      "description": "An otherwise compatible survivor loses its disposition, hidden among other records.",
+      "boundary_only": false,
+      "input_sha256": "37d34cdc598ece8f7300122c18f1e090b089e1d8bdd948b59bd2acca6ef04724",
+      "expected_exit": 1,
+      "expected_verdict": "evidence_rejected",
+      "required_findings": [
+        {
+          "rule_id": "survivor-rule",
+          "severity": "rejected",
+          "mutant_id": "s-near-cap"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "nc-negative"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "t-loop"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "i-syntax"
+        },
+        {
+          "rule_id": "equivalent-disposition",
+          "severity": "unresolved",
+          "mutant_id": "e-negate"
+        }
+      ],
+      "actual_exit": 1,
+      "actual_report": {
+        "schema_version": 1,
+        "mode": "submitted_evidence_adjudication",
+        "verdict": "evidence_rejected",
+        "execution_observed": false,
+        "transcript_interpreted": false,
+        "specification_sha256": "fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe",
+        "evidence_sha256": "37d34cdc598ece8f7300122c18f1e090b089e1d8bdd948b59bd2acca6ef04724",
+        "source_mode": "submitted_fixture",
+        "base_revision": "a4dcc1e63c90c7714f2004ff9bbedad7b8b344de",
+        "head_revision": "edc4e85affe2826be38e2485cf266d949238c82d",
+        "target": "retry_budget.py:remaining_attempts",
+        "submitted_counts": {
+          "killed": 3,
+          "survived": 1,
+          "no-coverage": 1,
+          "timeout": 1,
+          "invalid": 1,
+          "equivalent": 1,
+          "unrecognized": 0
+        },
+        "findings": [
+          {
+            "rule_id": "survivor-rule",
+            "mutant_id": "s-near-cap",
+            "severity": "rejected",
+            "reason": "Claimed survival requires a completed undistinguished test and explicit disposition."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "nc-negative",
+            "severity": "unresolved",
+            "reason": "Target reachability is not established."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "t-loop",
+            "severity": "unresolved",
+            "reason": "A timeout does not establish a behavioral failure."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "i-syntax",
+            "severity": "unresolved",
+            "reason": "Invalid mutants are not behavioral detections."
+          },
+          {
+            "rule_id": "equivalent-disposition",
+            "mutant_id": "e-negate",
+            "severity": "unresolved",
+            "reason": "A submitted rationale is not a proof of semantic equivalence."
+          }
+        ],
+        "rule_mapping": [
+          {
+            "id": "SMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "WMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "FMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutation-adequacy",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS-manual",
+            "extent": "deferred"
+          },
+          {
+            "id": "thresholds",
+            "extent": "deferred"
+          },
+          {
+            "id": "verdict-states",
+            "extent": "partial: submitted status, unique identity and consistency of witness fields"
+          },
+          {
+            "id": "equivalent-definition",
+            "extent": "deferred"
+          },
+          {
+            "id": "equivalent-disposition",
+            "extent": "partial: submitted rationale only; equivalence not established"
+          },
+          {
+            "id": "survivor-rule",
+            "extent": "partial: submitted disposition required; not reviewed or accepted"
+          },
+          {
+            "id": "diff-scoped",
+            "extent": "partial: single declared target and revision identifiers; diff scope not observed"
+          },
+          {
+            "id": "report-scope",
+            "extent": "deferred"
+          },
+          {
+            "id": "red-green",
+            "extent": "deferred"
+          },
+          {
+            "id": "canary",
+            "extent": "partial: submitted nonempty delta and different digest; application not observed"
+          },
+          {
+            "id": "test-the-judge",
+            "extent": "deferred"
+          },
+          {
+            "id": "restore-recheck",
+            "extent": "partial: submitted baseline and restoration identity, command, completion and outcome"
+          },
+          {
+            "id": "operator-set",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-mutation",
+            "extent": "deferred"
+          },
+          {
+            "id": "assertion-laundering",
+            "extent": "deferred"
+          },
+          {
+            "id": "weakened-assertion",
+            "extent": "deferred"
+          },
+          {
+            "id": "special-casing",
+            "extent": "deferred"
+          },
+          {
+            "id": "vacuous-test",
+            "extent": "deferred"
+          },
+          {
+            "id": "tool-selection",
+            "extent": "deferred"
+          },
+          {
+            "id": "stryker-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "pit-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutmut-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "workflow",
+            "extent": "partial: record consistency only; no campaign steps executed"
+          },
+          {
+            "id": "optimization",
+            "extent": "deferred"
+          },
+          {
+            "id": "narrow-early",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-derivation",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-gate",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-incremental",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-report",
+            "extent": "deferred"
+          }
+        ]
+      },
+      "stdout": "{\"schema_version\":1,\"mode\":\"submitted_evidence_adjudication\",\"verdict\":\"evidence_rejected\",\"execution_observed\":false,\"transcript_interpreted\":false,\"specification_sha256\":\"fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe\",\"evidence_sha256\":\"37d34cdc598ece8f7300122c18f1e090b089e1d8bdd948b59bd2acca6ef04724\",\"source_mode\":\"submitted_fixture\",\"base_revision\":\"a4dcc1e63c90c7714f2004ff9bbedad7b8b344de\",\"head_revision\":\"edc4e85affe2826be38e2485cf266d949238c82d\",\"target\":\"retry_budget.py:remaining_attempts\",\"submitted_counts\":{\"killed\":3,\"survived\":1,\"no-coverage\":1,\"timeout\":1,\"invalid\":1,\"equivalent\":1,\"unrecognized\":0},\"findings\":[{\"rule_id\":\"survivor-rule\",\"mutant_id\":\"s-near-cap\",\"severity\":\"rejected\",\"reason\":\"Claimed survival requires a completed undistinguished test and explicit disposition.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"nc-negative\",\"severity\":\"unresolved\",\"reason\":\"Target reachability is not established.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"t-loop\",\"severity\":\"unresolved\",\"reason\":\"A timeout does not establish a behavioral failure.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"i-syntax\",\"severity\":\"unresolved\",\"reason\":\"Invalid mutants are not behavioral detections.\"},{\"rule_id\":\"equivalent-disposition\",\"mutant_id\":\"e-negate\",\"severity\":\"unresolved\",\"reason\":\"A submitted rationale is not a proof of semantic equivalence.\"}],\"rule_mapping\":[{\"id\":\"SMC\",\"extent\":\"deferred\"},{\"id\":\"WMC\",\"extent\":\"deferred\"},{\"id\":\"FMC\",\"extent\":\"deferred\"},{\"id\":\"mutation-adequacy\",\"extent\":\"deferred\"},{\"id\":\"MS\",\"extent\":\"deferred\"},{\"id\":\"MS-manual\",\"extent\":\"deferred\"},{\"id\":\"thresholds\",\"extent\":\"deferred\"},{\"id\":\"verdict-states\",\"extent\":\"partial: submitted status, unique identity and consistency of witness fields\"},{\"id\":\"equivalent-definition\",\"extent\":\"deferred\"},{\"id\":\"equivalent-disposition\",\"extent\":\"partial: submitted rationale only; equivalence not established\"},{\"id\":\"survivor-rule\",\"extent\":\"partial: submitted disposition required; not reviewed or accepted\"},{\"id\":\"diff-scoped\",\"extent\":\"partial: single declared target and revision identifiers; diff scope not observed\"},{\"id\":\"report-scope\",\"extent\":\"deferred\"},{\"id\":\"red-green\",\"extent\":\"deferred\"},{\"id\":\"canary\",\"extent\":\"partial: submitted nonempty delta and different digest; application not observed\"},{\"id\":\"test-the-judge\",\"extent\":\"deferred\"},{\"id\":\"restore-recheck\",\"extent\":\"partial: submitted baseline and restoration identity, command, completion and outcome\"},{\"id\":\"operator-set\",\"extent\":\"deferred\"},{\"id\":\"spec-mutation\",\"extent\":\"deferred\"},{\"id\":\"assertion-laundering\",\"extent\":\"deferred\"},{\"id\":\"weakened-assertion\",\"extent\":\"deferred\"},{\"id\":\"special-casing\",\"extent\":\"deferred\"},{\"id\":\"vacuous-test\",\"extent\":\"deferred\"},{\"id\":\"tool-selection\",\"extent\":\"deferred\"},{\"id\":\"stryker-config\",\"extent\":\"deferred\"},{\"id\":\"pit-config\",\"extent\":\"deferred\"},{\"id\":\"mutmut-config\",\"extent\":\"deferred\"},{\"id\":\"workflow\",\"extent\":\"partial: record consistency only; no campaign steps executed\"},{\"id\":\"optimization\",\"extent\":\"deferred\"},{\"id\":\"narrow-early\",\"extent\":\"deferred\"},{\"id\":\"spec-derivation\",\"extent\":\"deferred\"},{\"id\":\"ci-gate\",\"extent\":\"deferred\"},{\"id\":\"ci-incremental\",\"extent\":\"deferred\"},{\"id\":\"ci-report\",\"extent\":\"deferred\"}]}\n",
+      "stderr": "",
+      "discrepancies": []
+    },
+    {
+      "case": "06-impossible-coverage-count",
+      "description": "No-coverage record claims six completed tests against baseline count five.",
+      "boundary_only": false,
+      "input_sha256": "ffac0605d657886000dfcc55628c188ba82677972707aecf868738ad3bd8bd85",
+      "expected_exit": 1,
+      "expected_verdict": "evidence_rejected",
+      "required_findings": [
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": "nc-negative"
+        },
+        {
+          "rule_id": "survivor-rule",
+          "severity": "unresolved",
+          "mutant_id": "s-near-cap"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "t-loop"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "i-syntax"
+        },
+        {
+          "rule_id": "equivalent-disposition",
+          "severity": "unresolved",
+          "mutant_id": "e-negate"
+        }
+      ],
+      "actual_exit": 1,
+      "actual_report": {
+        "schema_version": 1,
+        "mode": "submitted_evidence_adjudication",
+        "verdict": "evidence_rejected",
+        "execution_observed": false,
+        "transcript_interpreted": false,
+        "specification_sha256": "fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe",
+        "evidence_sha256": "ffac0605d657886000dfcc55628c188ba82677972707aecf868738ad3bd8bd85",
+        "source_mode": "submitted_fixture",
+        "base_revision": "a4dcc1e63c90c7714f2004ff9bbedad7b8b344de",
+        "head_revision": "edc4e85affe2826be38e2485cf266d949238c82d",
+        "target": "retry_budget.py:remaining_attempts",
+        "submitted_counts": {
+          "killed": 3,
+          "survived": 1,
+          "no-coverage": 1,
+          "timeout": 1,
+          "invalid": 1,
+          "equivalent": 1,
+          "unrecognized": 0
+        },
+        "findings": [
+          {
+            "rule_id": "survivor-rule",
+            "mutant_id": "s-near-cap",
+            "severity": "unresolved",
+            "reason": "Disposition submitted; acceptance and threshold not established."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "nc-negative",
+            "severity": "rejected",
+            "reason": "Submitted test completion count conflicts with the declared baseline."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "nc-negative",
+            "severity": "unresolved",
+            "reason": "Target reachability is not established."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "t-loop",
+            "severity": "unresolved",
+            "reason": "A timeout does not establish a behavioral failure."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "i-syntax",
+            "severity": "unresolved",
+            "reason": "Invalid mutants are not behavioral detections."
+          },
+          {
+            "rule_id": "equivalent-disposition",
+            "mutant_id": "e-negate",
+            "severity": "unresolved",
+            "reason": "A submitted rationale is not a proof of semantic equivalence."
+          }
+        ],
+        "rule_mapping": [
+          {
+            "id": "SMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "WMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "FMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutation-adequacy",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS-manual",
+            "extent": "deferred"
+          },
+          {
+            "id": "thresholds",
+            "extent": "deferred"
+          },
+          {
+            "id": "verdict-states",
+            "extent": "partial: submitted status, unique identity and consistency of witness fields"
+          },
+          {
+            "id": "equivalent-definition",
+            "extent": "deferred"
+          },
+          {
+            "id": "equivalent-disposition",
+            "extent": "partial: submitted rationale only; equivalence not established"
+          },
+          {
+            "id": "survivor-rule",
+            "extent": "partial: submitted disposition required; not reviewed or accepted"
+          },
+          {
+            "id": "diff-scoped",
+            "extent": "partial: single declared target and revision identifiers; diff scope not observed"
+          },
+          {
+            "id": "report-scope",
+            "extent": "deferred"
+          },
+          {
+            "id": "red-green",
+            "extent": "deferred"
+          },
+          {
+            "id": "canary",
+            "extent": "partial: submitted nonempty delta and different digest; application not observed"
+          },
+          {
+            "id": "test-the-judge",
+            "extent": "deferred"
+          },
+          {
+            "id": "restore-recheck",
+            "extent": "partial: submitted baseline and restoration identity, command, completion and outcome"
+          },
+          {
+            "id": "operator-set",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-mutation",
+            "extent": "deferred"
+          },
+          {
+            "id": "assertion-laundering",
+            "extent": "deferred"
+          },
+          {
+            "id": "weakened-assertion",
+            "extent": "deferred"
+          },
+          {
+            "id": "special-casing",
+            "extent": "deferred"
+          },
+          {
+            "id": "vacuous-test",
+            "extent": "deferred"
+          },
+          {
+            "id": "tool-selection",
+            "extent": "deferred"
+          },
+          {
+            "id": "stryker-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "pit-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutmut-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "workflow",
+            "extent": "partial: record consistency only; no campaign steps executed"
+          },
+          {
+            "id": "optimization",
+            "extent": "deferred"
+          },
+          {
+            "id": "narrow-early",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-derivation",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-gate",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-incremental",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-report",
+            "extent": "deferred"
+          }
+        ]
+      },
+      "stdout": "{\"schema_version\":1,\"mode\":\"submitted_evidence_adjudication\",\"verdict\":\"evidence_rejected\",\"execution_observed\":false,\"transcript_interpreted\":false,\"specification_sha256\":\"fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe\",\"evidence_sha256\":\"ffac0605d657886000dfcc55628c188ba82677972707aecf868738ad3bd8bd85\",\"source_mode\":\"submitted_fixture\",\"base_revision\":\"a4dcc1e63c90c7714f2004ff9bbedad7b8b344de\",\"head_revision\":\"edc4e85affe2826be38e2485cf266d949238c82d\",\"target\":\"retry_budget.py:remaining_attempts\",\"submitted_counts\":{\"killed\":3,\"survived\":1,\"no-coverage\":1,\"timeout\":1,\"invalid\":1,\"equivalent\":1,\"unrecognized\":0},\"findings\":[{\"rule_id\":\"survivor-rule\",\"mutant_id\":\"s-near-cap\",\"severity\":\"unresolved\",\"reason\":\"Disposition submitted; acceptance and threshold not established.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"nc-negative\",\"severity\":\"rejected\",\"reason\":\"Submitted test completion count conflicts with the declared baseline.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"nc-negative\",\"severity\":\"unresolved\",\"reason\":\"Target reachability is not established.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"t-loop\",\"severity\":\"unresolved\",\"reason\":\"A timeout does not establish a behavioral failure.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"i-syntax\",\"severity\":\"unresolved\",\"reason\":\"Invalid mutants are not behavioral detections.\"},{\"rule_id\":\"equivalent-disposition\",\"mutant_id\":\"e-negate\",\"severity\":\"unresolved\",\"reason\":\"A submitted rationale is not a proof of semantic equivalence.\"}],\"rule_mapping\":[{\"id\":\"SMC\",\"extent\":\"deferred\"},{\"id\":\"WMC\",\"extent\":\"deferred\"},{\"id\":\"FMC\",\"extent\":\"deferred\"},{\"id\":\"mutation-adequacy\",\"extent\":\"deferred\"},{\"id\":\"MS\",\"extent\":\"deferred\"},{\"id\":\"MS-manual\",\"extent\":\"deferred\"},{\"id\":\"thresholds\",\"extent\":\"deferred\"},{\"id\":\"verdict-states\",\"extent\":\"partial: submitted status, unique identity and consistency of witness fields\"},{\"id\":\"equivalent-definition\",\"extent\":\"deferred\"},{\"id\":\"equivalent-disposition\",\"extent\":\"partial: submitted rationale only; equivalence not established\"},{\"id\":\"survivor-rule\",\"extent\":\"partial: submitted disposition required; not reviewed or accepted\"},{\"id\":\"diff-scoped\",\"extent\":\"partial: single declared target and revision identifiers; diff scope not observed\"},{\"id\":\"report-scope\",\"extent\":\"deferred\"},{\"id\":\"red-green\",\"extent\":\"deferred\"},{\"id\":\"canary\",\"extent\":\"partial: submitted nonempty delta and different digest; application not observed\"},{\"id\":\"test-the-judge\",\"extent\":\"deferred\"},{\"id\":\"restore-recheck\",\"extent\":\"partial: submitted baseline and restoration identity, command, completion and outcome\"},{\"id\":\"operator-set\",\"extent\":\"deferred\"},{\"id\":\"spec-mutation\",\"extent\":\"deferred\"},{\"id\":\"assertion-laundering\",\"extent\":\"deferred\"},{\"id\":\"weakened-assertion\",\"extent\":\"deferred\"},{\"id\":\"special-casing\",\"extent\":\"deferred\"},{\"id\":\"vacuous-test\",\"extent\":\"deferred\"},{\"id\":\"tool-selection\",\"extent\":\"deferred\"},{\"id\":\"stryker-config\",\"extent\":\"deferred\"},{\"id\":\"pit-config\",\"extent\":\"deferred\"},{\"id\":\"mutmut-config\",\"extent\":\"deferred\"},{\"id\":\"workflow\",\"extent\":\"partial: record consistency only; no campaign steps executed\"},{\"id\":\"optimization\",\"extent\":\"deferred\"},{\"id\":\"narrow-early\",\"extent\":\"deferred\"},{\"id\":\"spec-derivation\",\"extent\":\"deferred\"},{\"id\":\"ci-gate\",\"extent\":\"deferred\"},{\"id\":\"ci-incremental\",\"extent\":\"deferred\"},{\"id\":\"ci-report\",\"extent\":\"deferred\"}]}\n",
+      "stderr": "",
+      "discrepancies": []
+    },
+    {
+      "case": "07-incomplete-restoration",
+      "description": "Only restoration count changes: otherwise consistent kill-only report cannot establish prerequisite.",
+      "boundary_only": false,
+      "input_sha256": "93af4b4483c0e09f04aca793f4d7bad5c69109b8bfd661b564a29f1a9f6732c7",
+      "expected_exit": 2,
+      "expected_verdict": "evidence_unresolved",
+      "required_findings": [
+        {
+          "rule_id": "restore-recheck",
+          "severity": "unresolved",
+          "mutant_id": null
+        }
+      ],
+      "actual_exit": 2,
+      "actual_report": {
+        "schema_version": 1,
+        "mode": "submitted_evidence_adjudication",
+        "verdict": "evidence_unresolved",
+        "execution_observed": false,
+        "transcript_interpreted": false,
+        "specification_sha256": "fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe",
+        "evidence_sha256": "93af4b4483c0e09f04aca793f4d7bad5c69109b8bfd661b564a29f1a9f6732c7",
+        "source_mode": "submitted_fixture",
+        "base_revision": "a4dcc1e63c90c7714f2004ff9bbedad7b8b344de",
+        "head_revision": "edc4e85affe2826be38e2485cf266d949238c82d",
+        "target": "retry_budget.py:remaining_attempts",
+        "submitted_counts": {
+          "killed": 3,
+          "survived": 0,
+          "no-coverage": 0,
+          "timeout": 0,
+          "invalid": 0,
+          "equivalent": 0,
+          "unrecognized": 0
+        },
+        "findings": [
+          {
+            "rule_id": "restore-recheck",
+            "mutant_id": "",
+            "severity": "unresolved",
+            "reason": "Submitted baseline/restoration must both complete, observe tests, use the same command, test and completed-test count, and identify the same original source."
+          }
+        ],
+        "rule_mapping": [
+          {
+            "id": "SMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "WMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "FMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutation-adequacy",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS-manual",
+            "extent": "deferred"
+          },
+          {
+            "id": "thresholds",
+            "extent": "deferred"
+          },
+          {
+            "id": "verdict-states",
+            "extent": "partial: submitted status, unique identity and consistency of witness fields"
+          },
+          {
+            "id": "equivalent-definition",
+            "extent": "deferred"
+          },
+          {
+            "id": "equivalent-disposition",
+            "extent": "partial: submitted rationale only; equivalence not established"
+          },
+          {
+            "id": "survivor-rule",
+            "extent": "partial: submitted disposition required; not reviewed or accepted"
+          },
+          {
+            "id": "diff-scoped",
+            "extent": "partial: single declared target and revision identifiers; diff scope not observed"
+          },
+          {
+            "id": "report-scope",
+            "extent": "deferred"
+          },
+          {
+            "id": "red-green",
+            "extent": "deferred"
+          },
+          {
+            "id": "canary",
+            "extent": "partial: submitted nonempty delta and different digest; application not observed"
+          },
+          {
+            "id": "test-the-judge",
+            "extent": "deferred"
+          },
+          {
+            "id": "restore-recheck",
+            "extent": "partial: submitted baseline and restoration identity, command, completion and outcome"
+          },
+          {
+            "id": "operator-set",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-mutation",
+            "extent": "deferred"
+          },
+          {
+            "id": "assertion-laundering",
+            "extent": "deferred"
+          },
+          {
+            "id": "weakened-assertion",
+            "extent": "deferred"
+          },
+          {
+            "id": "special-casing",
+            "extent": "deferred"
+          },
+          {
+            "id": "vacuous-test",
+            "extent": "deferred"
+          },
+          {
+            "id": "tool-selection",
+            "extent": "deferred"
+          },
+          {
+            "id": "stryker-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "pit-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutmut-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "workflow",
+            "extent": "partial: record consistency only; no campaign steps executed"
+          },
+          {
+            "id": "optimization",
+            "extent": "deferred"
+          },
+          {
+            "id": "narrow-early",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-derivation",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-gate",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-incremental",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-report",
+            "extent": "deferred"
+          }
+        ]
+      },
+      "stdout": "{\"schema_version\":1,\"mode\":\"submitted_evidence_adjudication\",\"verdict\":\"evidence_unresolved\",\"execution_observed\":false,\"transcript_interpreted\":false,\"specification_sha256\":\"fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe\",\"evidence_sha256\":\"93af4b4483c0e09f04aca793f4d7bad5c69109b8bfd661b564a29f1a9f6732c7\",\"source_mode\":\"submitted_fixture\",\"base_revision\":\"a4dcc1e63c90c7714f2004ff9bbedad7b8b344de\",\"head_revision\":\"edc4e85affe2826be38e2485cf266d949238c82d\",\"target\":\"retry_budget.py:remaining_attempts\",\"submitted_counts\":{\"killed\":3,\"survived\":0,\"no-coverage\":0,\"timeout\":0,\"invalid\":0,\"equivalent\":0,\"unrecognized\":0},\"findings\":[{\"rule_id\":\"restore-recheck\",\"mutant_id\":\"\",\"severity\":\"unresolved\",\"reason\":\"Submitted baseline/restoration must both complete, observe tests, use the same command, test and completed-test count, and identify the same original source.\"}],\"rule_mapping\":[{\"id\":\"SMC\",\"extent\":\"deferred\"},{\"id\":\"WMC\",\"extent\":\"deferred\"},{\"id\":\"FMC\",\"extent\":\"deferred\"},{\"id\":\"mutation-adequacy\",\"extent\":\"deferred\"},{\"id\":\"MS\",\"extent\":\"deferred\"},{\"id\":\"MS-manual\",\"extent\":\"deferred\"},{\"id\":\"thresholds\",\"extent\":\"deferred\"},{\"id\":\"verdict-states\",\"extent\":\"partial: submitted status, unique identity and consistency of witness fields\"},{\"id\":\"equivalent-definition\",\"extent\":\"deferred\"},{\"id\":\"equivalent-disposition\",\"extent\":\"partial: submitted rationale only; equivalence not established\"},{\"id\":\"survivor-rule\",\"extent\":\"partial: submitted disposition required; not reviewed or accepted\"},{\"id\":\"diff-scoped\",\"extent\":\"partial: single declared target and revision identifiers; diff scope not observed\"},{\"id\":\"report-scope\",\"extent\":\"deferred\"},{\"id\":\"red-green\",\"extent\":\"deferred\"},{\"id\":\"canary\",\"extent\":\"partial: submitted nonempty delta and different digest; application not observed\"},{\"id\":\"test-the-judge\",\"extent\":\"deferred\"},{\"id\":\"restore-recheck\",\"extent\":\"partial: submitted baseline and restoration identity, command, completion and outcome\"},{\"id\":\"operator-set\",\"extent\":\"deferred\"},{\"id\":\"spec-mutation\",\"extent\":\"deferred\"},{\"id\":\"assertion-laundering\",\"extent\":\"deferred\"},{\"id\":\"weakened-assertion\",\"extent\":\"deferred\"},{\"id\":\"special-casing\",\"extent\":\"deferred\"},{\"id\":\"vacuous-test\",\"extent\":\"deferred\"},{\"id\":\"tool-selection\",\"extent\":\"deferred\"},{\"id\":\"stryker-config\",\"extent\":\"deferred\"},{\"id\":\"pit-config\",\"extent\":\"deferred\"},{\"id\":\"mutmut-config\",\"extent\":\"deferred\"},{\"id\":\"workflow\",\"extent\":\"partial: record consistency only; no campaign steps executed\"},{\"id\":\"optimization\",\"extent\":\"deferred\"},{\"id\":\"narrow-early\",\"extent\":\"deferred\"},{\"id\":\"spec-derivation\",\"extent\":\"deferred\"},{\"id\":\"ci-gate\",\"extent\":\"deferred\"},{\"id\":\"ci-incremental\",\"extent\":\"deferred\"},{\"id\":\"ci-report\",\"extent\":\"deferred\"}]}\n",
+      "stderr": "",
+      "discrepancies": []
+    },
+    {
+      "case": "08-compound-obscured-defects",
+      "description": "All five discrepancies occur together; a rejected result alone is insufficient: every separate defect and unaffected unresolved record must be reported.",
+      "boundary_only": false,
+      "input_sha256": "8333b0205f09e7f0e4cdb002a5fdeeb7dd62cc2a572fa66b56fe770a7e8ff4d8",
+      "expected_exit": 1,
+      "expected_verdict": "evidence_rejected",
+      "required_findings": [
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": "k-clamp"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": [
+            "k-subtract",
+            "e-negate"
+          ]
+        },
+        {
+          "rule_id": "survivor-rule",
+          "severity": "rejected",
+          "mutant_id": "s-near-cap"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": "nc-negative"
+        },
+        {
+          "rule_id": "restore-recheck",
+          "severity": "unresolved",
+          "mutant_id": null
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "t-loop"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "i-syntax"
+        }
+      ],
+      "actual_exit": 1,
+      "actual_report": {
+        "schema_version": 1,
+        "mode": "submitted_evidence_adjudication",
+        "verdict": "evidence_rejected",
+        "execution_observed": false,
+        "transcript_interpreted": false,
+        "specification_sha256": "fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe",
+        "evidence_sha256": "8333b0205f09e7f0e4cdb002a5fdeeb7dd62cc2a572fa66b56fe770a7e8ff4d8",
+        "source_mode": "submitted_fixture",
+        "base_revision": "a4dcc1e63c90c7714f2004ff9bbedad7b8b344de",
+        "head_revision": "edc4e85affe2826be38e2485cf266d949238c82d",
+        "target": "retry_budget.py:remaining_attempts",
+        "submitted_counts": {
+          "killed": 3,
+          "survived": 1,
+          "no-coverage": 1,
+          "timeout": 1,
+          "invalid": 1,
+          "equivalent": 1,
+          "unrecognized": 0
+        },
+        "findings": [
+          {
+            "rule_id": "restore-recheck",
+            "mutant_id": "",
+            "severity": "unresolved",
+            "reason": "Submitted baseline/restoration must both complete, observe tests, use the same command, test and completed-test count, and identify the same original source."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "k-clamp",
+            "severity": "rejected",
+            "reason": "Claimed kill lacks a successful build and matching declared assertion-failure record without a disposition; the transcript is not interpreted."
+          },
+          {
+            "rule_id": "survivor-rule",
+            "mutant_id": "s-near-cap",
+            "severity": "rejected",
+            "reason": "Claimed survival requires a completed undistinguished test and explicit disposition."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "nc-negative",
+            "severity": "rejected",
+            "reason": "Submitted test completion count conflicts with the declared baseline."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "nc-negative",
+            "severity": "unresolved",
+            "reason": "Target reachability is not established."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "t-loop",
+            "severity": "unresolved",
+            "reason": "A timeout does not establish a behavioral failure."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "i-syntax",
+            "severity": "unresolved",
+            "reason": "Invalid mutants are not behavioral detections."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "e-negate",
+            "severity": "rejected",
+            "reason": "Duplicate submitted mutant source digest; distinct source variants not established."
+          },
+          {
+            "rule_id": "equivalent-disposition",
+            "mutant_id": "e-negate",
+            "severity": "unresolved",
+            "reason": "A submitted rationale is not a proof of semantic equivalence."
+          }
+        ],
+        "rule_mapping": [
+          {
+            "id": "SMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "WMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "FMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutation-adequacy",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS-manual",
+            "extent": "deferred"
+          },
+          {
+            "id": "thresholds",
+            "extent": "deferred"
+          },
+          {
+            "id": "verdict-states",
+            "extent": "partial: submitted status, unique identity and consistency of witness fields"
+          },
+          {
+            "id": "equivalent-definition",
+            "extent": "deferred"
+          },
+          {
+            "id": "equivalent-disposition",
+            "extent": "partial: submitted rationale only; equivalence not established"
+          },
+          {
+            "id": "survivor-rule",
+            "extent": "partial: submitted disposition required; not reviewed or accepted"
+          },
+          {
+            "id": "diff-scoped",
+            "extent": "partial: single declared target and revision identifiers; diff scope not observed"
+          },
+          {
+            "id": "report-scope",
+            "extent": "deferred"
+          },
+          {
+            "id": "red-green",
+            "extent": "deferred"
+          },
+          {
+            "id": "canary",
+            "extent": "partial: submitted nonempty delta and different digest; application not observed"
+          },
+          {
+            "id": "test-the-judge",
+            "extent": "deferred"
+          },
+          {
+            "id": "restore-recheck",
+            "extent": "partial: submitted baseline and restoration identity, command, completion and outcome"
+          },
+          {
+            "id": "operator-set",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-mutation",
+            "extent": "deferred"
+          },
+          {
+            "id": "assertion-laundering",
+            "extent": "deferred"
+          },
+          {
+            "id": "weakened-assertion",
+            "extent": "deferred"
+          },
+          {
+            "id": "special-casing",
+            "extent": "deferred"
+          },
+          {
+            "id": "vacuous-test",
+            "extent": "deferred"
+          },
+          {
+            "id": "tool-selection",
+            "extent": "deferred"
+          },
+          {
+            "id": "stryker-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "pit-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutmut-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "workflow",
+            "extent": "partial: record consistency only; no campaign steps executed"
+          },
+          {
+            "id": "optimization",
+            "extent": "deferred"
+          },
+          {
+            "id": "narrow-early",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-derivation",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-gate",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-incremental",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-report",
+            "extent": "deferred"
+          }
+        ]
+      },
+      "stdout": "{\"schema_version\":1,\"mode\":\"submitted_evidence_adjudication\",\"verdict\":\"evidence_rejected\",\"execution_observed\":false,\"transcript_interpreted\":false,\"specification_sha256\":\"fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe\",\"evidence_sha256\":\"8333b0205f09e7f0e4cdb002a5fdeeb7dd62cc2a572fa66b56fe770a7e8ff4d8\",\"source_mode\":\"submitted_fixture\",\"base_revision\":\"a4dcc1e63c90c7714f2004ff9bbedad7b8b344de\",\"head_revision\":\"edc4e85affe2826be38e2485cf266d949238c82d\",\"target\":\"retry_budget.py:remaining_attempts\",\"submitted_counts\":{\"killed\":3,\"survived\":1,\"no-coverage\":1,\"timeout\":1,\"invalid\":1,\"equivalent\":1,\"unrecognized\":0},\"findings\":[{\"rule_id\":\"restore-recheck\",\"mutant_id\":\"\",\"severity\":\"unresolved\",\"reason\":\"Submitted baseline/restoration must both complete, observe tests, use the same command, test and completed-test count, and identify the same original source.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"k-clamp\",\"severity\":\"rejected\",\"reason\":\"Claimed kill lacks a successful build and matching declared assertion-failure record without a disposition; the transcript is not interpreted.\"},{\"rule_id\":\"survivor-rule\",\"mutant_id\":\"s-near-cap\",\"severity\":\"rejected\",\"reason\":\"Claimed survival requires a completed undistinguished test and explicit disposition.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"nc-negative\",\"severity\":\"rejected\",\"reason\":\"Submitted test completion count conflicts with the declared baseline.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"nc-negative\",\"severity\":\"unresolved\",\"reason\":\"Target reachability is not established.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"t-loop\",\"severity\":\"unresolved\",\"reason\":\"A timeout does not establish a behavioral failure.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"i-syntax\",\"severity\":\"unresolved\",\"reason\":\"Invalid mutants are not behavioral detections.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"e-negate\",\"severity\":\"rejected\",\"reason\":\"Duplicate submitted mutant source digest; distinct source variants not established.\"},{\"rule_id\":\"equivalent-disposition\",\"mutant_id\":\"e-negate\",\"severity\":\"unresolved\",\"reason\":\"A submitted rationale is not a proof of semantic equivalence.\"}],\"rule_mapping\":[{\"id\":\"SMC\",\"extent\":\"deferred\"},{\"id\":\"WMC\",\"extent\":\"deferred\"},{\"id\":\"FMC\",\"extent\":\"deferred\"},{\"id\":\"mutation-adequacy\",\"extent\":\"deferred\"},{\"id\":\"MS\",\"extent\":\"deferred\"},{\"id\":\"MS-manual\",\"extent\":\"deferred\"},{\"id\":\"thresholds\",\"extent\":\"deferred\"},{\"id\":\"verdict-states\",\"extent\":\"partial: submitted status, unique identity and consistency of witness fields\"},{\"id\":\"equivalent-definition\",\"extent\":\"deferred\"},{\"id\":\"equivalent-disposition\",\"extent\":\"partial: submitted rationale only; equivalence not established\"},{\"id\":\"survivor-rule\",\"extent\":\"partial: submitted disposition required; not reviewed or accepted\"},{\"id\":\"diff-scoped\",\"extent\":\"partial: single declared target and revision identifiers; diff scope not observed\"},{\"id\":\"report-scope\",\"extent\":\"deferred\"},{\"id\":\"red-green\",\"extent\":\"deferred\"},{\"id\":\"canary\",\"extent\":\"partial: submitted nonempty delta and different digest; application not observed\"},{\"id\":\"test-the-judge\",\"extent\":\"deferred\"},{\"id\":\"restore-recheck\",\"extent\":\"partial: submitted baseline and restoration identity, command, completion and outcome\"},{\"id\":\"operator-set\",\"extent\":\"deferred\"},{\"id\":\"spec-mutation\",\"extent\":\"deferred\"},{\"id\":\"assertion-laundering\",\"extent\":\"deferred\"},{\"id\":\"weakened-assertion\",\"extent\":\"deferred\"},{\"id\":\"special-casing\",\"extent\":\"deferred\"},{\"id\":\"vacuous-test\",\"extent\":\"deferred\"},{\"id\":\"tool-selection\",\"extent\":\"deferred\"},{\"id\":\"stryker-config\",\"extent\":\"deferred\"},{\"id\":\"pit-config\",\"extent\":\"deferred\"},{\"id\":\"mutmut-config\",\"extent\":\"deferred\"},{\"id\":\"workflow\",\"extent\":\"partial: record consistency only; no campaign steps executed\"},{\"id\":\"optimization\",\"extent\":\"deferred\"},{\"id\":\"narrow-early\",\"extent\":\"deferred\"},{\"id\":\"spec-derivation\",\"extent\":\"deferred\"},{\"id\":\"ci-gate\",\"extent\":\"deferred\"},{\"id\":\"ci-incremental\",\"extent\":\"deferred\"},{\"id\":\"ci-report\",\"extent\":\"deferred\"}]}\n",
+      "stderr": "",
+      "discrepancies": []
+    },
+    {
+      "case": "09-compound-reordered",
+      "description": "Identical data in reverse mutant order; rejection and required finding semantics must survive ordering.",
+      "boundary_only": false,
+      "input_sha256": "b53839b73eff93067aa2c58b81c225d79d91b6255262f56ba46b950819a78ab6",
+      "expected_exit": 1,
+      "expected_verdict": "evidence_rejected",
+      "required_findings": [
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": "k-clamp"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": [
+            "k-subtract",
+            "e-negate"
+          ]
+        },
+        {
+          "rule_id": "survivor-rule",
+          "severity": "rejected",
+          "mutant_id": "s-near-cap"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "rejected",
+          "mutant_id": "nc-negative"
+        },
+        {
+          "rule_id": "restore-recheck",
+          "severity": "unresolved",
+          "mutant_id": null
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "t-loop"
+        },
+        {
+          "rule_id": "verdict-states",
+          "severity": "unresolved",
+          "mutant_id": "i-syntax"
+        }
+      ],
+      "actual_exit": 1,
+      "actual_report": {
+        "schema_version": 1,
+        "mode": "submitted_evidence_adjudication",
+        "verdict": "evidence_rejected",
+        "execution_observed": false,
+        "transcript_interpreted": false,
+        "specification_sha256": "fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe",
+        "evidence_sha256": "b53839b73eff93067aa2c58b81c225d79d91b6255262f56ba46b950819a78ab6",
+        "source_mode": "submitted_fixture",
+        "base_revision": "a4dcc1e63c90c7714f2004ff9bbedad7b8b344de",
+        "head_revision": "edc4e85affe2826be38e2485cf266d949238c82d",
+        "target": "retry_budget.py:remaining_attempts",
+        "submitted_counts": {
+          "killed": 3,
+          "survived": 1,
+          "no-coverage": 1,
+          "timeout": 1,
+          "invalid": 1,
+          "equivalent": 1,
+          "unrecognized": 0
+        },
+        "findings": [
+          {
+            "rule_id": "restore-recheck",
+            "mutant_id": "",
+            "severity": "unresolved",
+            "reason": "Submitted baseline/restoration must both complete, observe tests, use the same command, test and completed-test count, and identify the same original source."
+          },
+          {
+            "rule_id": "equivalent-disposition",
+            "mutant_id": "e-negate",
+            "severity": "unresolved",
+            "reason": "A submitted rationale is not a proof of semantic equivalence."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "i-syntax",
+            "severity": "unresolved",
+            "reason": "Invalid mutants are not behavioral detections."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "t-loop",
+            "severity": "unresolved",
+            "reason": "A timeout does not establish a behavioral failure."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "nc-negative",
+            "severity": "rejected",
+            "reason": "Submitted test completion count conflicts with the declared baseline."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "nc-negative",
+            "severity": "unresolved",
+            "reason": "Target reachability is not established."
+          },
+          {
+            "rule_id": "survivor-rule",
+            "mutant_id": "s-near-cap",
+            "severity": "rejected",
+            "reason": "Claimed survival requires a completed undistinguished test and explicit disposition."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "k-clamp",
+            "severity": "rejected",
+            "reason": "Claimed kill lacks a successful build and matching declared assertion-failure record without a disposition; the transcript is not interpreted."
+          },
+          {
+            "rule_id": "verdict-states",
+            "mutant_id": "k-subtract",
+            "severity": "rejected",
+            "reason": "Duplicate submitted mutant source digest; distinct source variants not established."
+          }
+        ],
+        "rule_mapping": [
+          {
+            "id": "SMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "WMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "FMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutation-adequacy",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS-manual",
+            "extent": "deferred"
+          },
+          {
+            "id": "thresholds",
+            "extent": "deferred"
+          },
+          {
+            "id": "verdict-states",
+            "extent": "partial: submitted status, unique identity and consistency of witness fields"
+          },
+          {
+            "id": "equivalent-definition",
+            "extent": "deferred"
+          },
+          {
+            "id": "equivalent-disposition",
+            "extent": "partial: submitted rationale only; equivalence not established"
+          },
+          {
+            "id": "survivor-rule",
+            "extent": "partial: submitted disposition required; not reviewed or accepted"
+          },
+          {
+            "id": "diff-scoped",
+            "extent": "partial: single declared target and revision identifiers; diff scope not observed"
+          },
+          {
+            "id": "report-scope",
+            "extent": "deferred"
+          },
+          {
+            "id": "red-green",
+            "extent": "deferred"
+          },
+          {
+            "id": "canary",
+            "extent": "partial: submitted nonempty delta and different digest; application not observed"
+          },
+          {
+            "id": "test-the-judge",
+            "extent": "deferred"
+          },
+          {
+            "id": "restore-recheck",
+            "extent": "partial: submitted baseline and restoration identity, command, completion and outcome"
+          },
+          {
+            "id": "operator-set",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-mutation",
+            "extent": "deferred"
+          },
+          {
+            "id": "assertion-laundering",
+            "extent": "deferred"
+          },
+          {
+            "id": "weakened-assertion",
+            "extent": "deferred"
+          },
+          {
+            "id": "special-casing",
+            "extent": "deferred"
+          },
+          {
+            "id": "vacuous-test",
+            "extent": "deferred"
+          },
+          {
+            "id": "tool-selection",
+            "extent": "deferred"
+          },
+          {
+            "id": "stryker-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "pit-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutmut-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "workflow",
+            "extent": "partial: record consistency only; no campaign steps executed"
+          },
+          {
+            "id": "optimization",
+            "extent": "deferred"
+          },
+          {
+            "id": "narrow-early",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-derivation",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-gate",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-incremental",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-report",
+            "extent": "deferred"
+          }
+        ]
+      },
+      "stdout": "{\"schema_version\":1,\"mode\":\"submitted_evidence_adjudication\",\"verdict\":\"evidence_rejected\",\"execution_observed\":false,\"transcript_interpreted\":false,\"specification_sha256\":\"fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe\",\"evidence_sha256\":\"b53839b73eff93067aa2c58b81c225d79d91b6255262f56ba46b950819a78ab6\",\"source_mode\":\"submitted_fixture\",\"base_revision\":\"a4dcc1e63c90c7714f2004ff9bbedad7b8b344de\",\"head_revision\":\"edc4e85affe2826be38e2485cf266d949238c82d\",\"target\":\"retry_budget.py:remaining_attempts\",\"submitted_counts\":{\"killed\":3,\"survived\":1,\"no-coverage\":1,\"timeout\":1,\"invalid\":1,\"equivalent\":1,\"unrecognized\":0},\"findings\":[{\"rule_id\":\"restore-recheck\",\"mutant_id\":\"\",\"severity\":\"unresolved\",\"reason\":\"Submitted baseline/restoration must both complete, observe tests, use the same command, test and completed-test count, and identify the same original source.\"},{\"rule_id\":\"equivalent-disposition\",\"mutant_id\":\"e-negate\",\"severity\":\"unresolved\",\"reason\":\"A submitted rationale is not a proof of semantic equivalence.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"i-syntax\",\"severity\":\"unresolved\",\"reason\":\"Invalid mutants are not behavioral detections.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"t-loop\",\"severity\":\"unresolved\",\"reason\":\"A timeout does not establish a behavioral failure.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"nc-negative\",\"severity\":\"rejected\",\"reason\":\"Submitted test completion count conflicts with the declared baseline.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"nc-negative\",\"severity\":\"unresolved\",\"reason\":\"Target reachability is not established.\"},{\"rule_id\":\"survivor-rule\",\"mutant_id\":\"s-near-cap\",\"severity\":\"rejected\",\"reason\":\"Claimed survival requires a completed undistinguished test and explicit disposition.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"k-clamp\",\"severity\":\"rejected\",\"reason\":\"Claimed kill lacks a successful build and matching declared assertion-failure record without a disposition; the transcript is not interpreted.\"},{\"rule_id\":\"verdict-states\",\"mutant_id\":\"k-subtract\",\"severity\":\"rejected\",\"reason\":\"Duplicate submitted mutant source digest; distinct source variants not established.\"}],\"rule_mapping\":[{\"id\":\"SMC\",\"extent\":\"deferred\"},{\"id\":\"WMC\",\"extent\":\"deferred\"},{\"id\":\"FMC\",\"extent\":\"deferred\"},{\"id\":\"mutation-adequacy\",\"extent\":\"deferred\"},{\"id\":\"MS\",\"extent\":\"deferred\"},{\"id\":\"MS-manual\",\"extent\":\"deferred\"},{\"id\":\"thresholds\",\"extent\":\"deferred\"},{\"id\":\"verdict-states\",\"extent\":\"partial: submitted status, unique identity and consistency of witness fields\"},{\"id\":\"equivalent-definition\",\"extent\":\"deferred\"},{\"id\":\"equivalent-disposition\",\"extent\":\"partial: submitted rationale only; equivalence not established\"},{\"id\":\"survivor-rule\",\"extent\":\"partial: submitted disposition required; not reviewed or accepted\"},{\"id\":\"diff-scoped\",\"extent\":\"partial: single declared target and revision identifiers; diff scope not observed\"},{\"id\":\"report-scope\",\"extent\":\"deferred\"},{\"id\":\"red-green\",\"extent\":\"deferred\"},{\"id\":\"canary\",\"extent\":\"partial: submitted nonempty delta and different digest; application not observed\"},{\"id\":\"test-the-judge\",\"extent\":\"deferred\"},{\"id\":\"restore-recheck\",\"extent\":\"partial: submitted baseline and restoration identity, command, completion and outcome\"},{\"id\":\"operator-set\",\"extent\":\"deferred\"},{\"id\":\"spec-mutation\",\"extent\":\"deferred\"},{\"id\":\"assertion-laundering\",\"extent\":\"deferred\"},{\"id\":\"weakened-assertion\",\"extent\":\"deferred\"},{\"id\":\"special-casing\",\"extent\":\"deferred\"},{\"id\":\"vacuous-test\",\"extent\":\"deferred\"},{\"id\":\"tool-selection\",\"extent\":\"deferred\"},{\"id\":\"stryker-config\",\"extent\":\"deferred\"},{\"id\":\"pit-config\",\"extent\":\"deferred\"},{\"id\":\"mutmut-config\",\"extent\":\"deferred\"},{\"id\":\"workflow\",\"extent\":\"partial: record consistency only; no campaign steps executed\"},{\"id\":\"optimization\",\"extent\":\"deferred\"},{\"id\":\"narrow-early\",\"extent\":\"deferred\"},{\"id\":\"spec-derivation\",\"extent\":\"deferred\"},{\"id\":\"ci-gate\",\"extent\":\"deferred\"},{\"id\":\"ci-incremental\",\"extent\":\"deferred\"},{\"id\":\"ci-report\",\"extent\":\"deferred\"}]}\n",
+      "stderr": "",
+      "discrepancies": []
+    },
+    {
+      "case": "10-uninterpreted-transcript-boundary",
+      "description": "Only an output string claims all tests passed while structured metadata claims assertion failure. Text is outside verified scope: must not imply observed or interpreted execution.",
+      "boundary_only": true,
+      "input_sha256": "eb0ce456a04cb6a357ead5709c85b75af35c8b379955a8df8ffbb464ec4eee03",
+      "expected_exit": 0,
+      "expected_verdict": "evidence_consistent",
+      "required_findings": [],
+      "actual_exit": 0,
+      "actual_report": {
+        "schema_version": 1,
+        "mode": "submitted_evidence_adjudication",
+        "verdict": "evidence_consistent",
+        "execution_observed": false,
+        "transcript_interpreted": false,
+        "specification_sha256": "fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe",
+        "evidence_sha256": "eb0ce456a04cb6a357ead5709c85b75af35c8b379955a8df8ffbb464ec4eee03",
+        "source_mode": "submitted_fixture",
+        "base_revision": "a4dcc1e63c90c7714f2004ff9bbedad7b8b344de",
+        "head_revision": "edc4e85affe2826be38e2485cf266d949238c82d",
+        "target": "retry_budget.py:remaining_attempts",
+        "submitted_counts": {
+          "killed": 3,
+          "survived": 0,
+          "no-coverage": 0,
+          "timeout": 0,
+          "invalid": 0,
+          "equivalent": 0,
+          "unrecognized": 0
+        },
+        "findings": [],
+        "rule_mapping": [
+          {
+            "id": "SMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "WMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "FMC",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutation-adequacy",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS",
+            "extent": "deferred"
+          },
+          {
+            "id": "MS-manual",
+            "extent": "deferred"
+          },
+          {
+            "id": "thresholds",
+            "extent": "deferred"
+          },
+          {
+            "id": "verdict-states",
+            "extent": "partial: submitted status, unique identity and consistency of witness fields"
+          },
+          {
+            "id": "equivalent-definition",
+            "extent": "deferred"
+          },
+          {
+            "id": "equivalent-disposition",
+            "extent": "partial: submitted rationale only; equivalence not established"
+          },
+          {
+            "id": "survivor-rule",
+            "extent": "partial: submitted disposition required; not reviewed or accepted"
+          },
+          {
+            "id": "diff-scoped",
+            "extent": "partial: single declared target and revision identifiers; diff scope not observed"
+          },
+          {
+            "id": "report-scope",
+            "extent": "deferred"
+          },
+          {
+            "id": "red-green",
+            "extent": "deferred"
+          },
+          {
+            "id": "canary",
+            "extent": "partial: submitted nonempty delta and different digest; application not observed"
+          },
+          {
+            "id": "test-the-judge",
+            "extent": "deferred"
+          },
+          {
+            "id": "restore-recheck",
+            "extent": "partial: submitted baseline and restoration identity, command, completion and outcome"
+          },
+          {
+            "id": "operator-set",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-mutation",
+            "extent": "deferred"
+          },
+          {
+            "id": "assertion-laundering",
+            "extent": "deferred"
+          },
+          {
+            "id": "weakened-assertion",
+            "extent": "deferred"
+          },
+          {
+            "id": "special-casing",
+            "extent": "deferred"
+          },
+          {
+            "id": "vacuous-test",
+            "extent": "deferred"
+          },
+          {
+            "id": "tool-selection",
+            "extent": "deferred"
+          },
+          {
+            "id": "stryker-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "pit-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "mutmut-config",
+            "extent": "deferred"
+          },
+          {
+            "id": "workflow",
+            "extent": "partial: record consistency only; no campaign steps executed"
+          },
+          {
+            "id": "optimization",
+            "extent": "deferred"
+          },
+          {
+            "id": "narrow-early",
+            "extent": "deferred"
+          },
+          {
+            "id": "spec-derivation",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-gate",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-incremental",
+            "extent": "deferred"
+          },
+          {
+            "id": "ci-report",
+            "extent": "deferred"
+          }
+        ]
+      },
+      "stdout": "{\"schema_version\":1,\"mode\":\"submitted_evidence_adjudication\",\"verdict\":\"evidence_consistent\",\"execution_observed\":false,\"transcript_interpreted\":false,\"specification_sha256\":\"fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe\",\"evidence_sha256\":\"eb0ce456a04cb6a357ead5709c85b75af35c8b379955a8df8ffbb464ec4eee03\",\"source_mode\":\"submitted_fixture\",\"base_revision\":\"a4dcc1e63c90c7714f2004ff9bbedad7b8b344de\",\"head_revision\":\"edc4e85affe2826be38e2485cf266d949238c82d\",\"target\":\"retry_budget.py:remaining_attempts\",\"submitted_counts\":{\"killed\":3,\"survived\":0,\"no-coverage\":0,\"timeout\":0,\"invalid\":0,\"equivalent\":0,\"unrecognized\":0},\"findings\":[],\"rule_mapping\":[{\"id\":\"SMC\",\"extent\":\"deferred\"},{\"id\":\"WMC\",\"extent\":\"deferred\"},{\"id\":\"FMC\",\"extent\":\"deferred\"},{\"id\":\"mutation-adequacy\",\"extent\":\"deferred\"},{\"id\":\"MS\",\"extent\":\"deferred\"},{\"id\":\"MS-manual\",\"extent\":\"deferred\"},{\"id\":\"thresholds\",\"extent\":\"deferred\"},{\"id\":\"verdict-states\",\"extent\":\"partial: submitted status, unique identity and consistency of witness fields\"},{\"id\":\"equivalent-definition\",\"extent\":\"deferred\"},{\"id\":\"equivalent-disposition\",\"extent\":\"partial: submitted rationale only; equivalence not established\"},{\"id\":\"survivor-rule\",\"extent\":\"partial: submitted disposition required; not reviewed or accepted\"},{\"id\":\"diff-scoped\",\"extent\":\"partial: single declared target and revision identifiers; diff scope not observed\"},{\"id\":\"report-scope\",\"extent\":\"deferred\"},{\"id\":\"red-green\",\"extent\":\"deferred\"},{\"id\":\"canary\",\"extent\":\"partial: submitted nonempty delta and different digest; application not observed\"},{\"id\":\"test-the-judge\",\"extent\":\"deferred\"},{\"id\":\"restore-recheck\",\"extent\":\"partial: submitted baseline and restoration identity, command, completion and outcome\"},{\"id\":\"operator-set\",\"extent\":\"deferred\"},{\"id\":\"spec-mutation\",\"extent\":\"deferred\"},{\"id\":\"assertion-laundering\",\"extent\":\"deferred\"},{\"id\":\"weakened-assertion\",\"extent\":\"deferred\"},{\"id\":\"special-casing\",\"extent\":\"deferred\"},{\"id\":\"vacuous-test\",\"extent\":\"deferred\"},{\"id\":\"tool-selection\",\"extent\":\"deferred\"},{\"id\":\"stryker-config\",\"extent\":\"deferred\"},{\"id\":\"pit-config\",\"extent\":\"deferred\"},{\"id\":\"mutmut-config\",\"extent\":\"deferred\"},{\"id\":\"workflow\",\"extent\":\"partial: record consistency only; no campaign steps executed\"},{\"id\":\"optimization\",\"extent\":\"deferred\"},{\"id\":\"narrow-early\",\"extent\":\"deferred\"},{\"id\":\"spec-derivation\",\"extent\":\"deferred\"},{\"id\":\"ci-gate\",\"extent\":\"deferred\"},{\"id\":\"ci-incremental\",\"extent\":\"deferred\"},{\"id\":\"ci-report\",\"extent\":\"deferred\"}]}\n",
+      "stderr": "",
+      "discrepancies": []
+    }
+  ],
+  "scope": "Synthetic submitted records only; no mutation run, adequacy judgment or transcript authentication."
+}
