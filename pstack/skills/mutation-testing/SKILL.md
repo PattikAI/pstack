@@ -30,3 +30,15 @@ Use the report's `verdict`, `findings`, `rule_mapping` and explicit
 `execution_observed` / `transcript_interpreted` fields. A zero exit status
 means only that the submitted record is consistent within this slice's limited
 contract. It is not permission to merge or a substitute for executing tests.
+
+
+For a caller-authorized, trusted two-file Python fixture, the independent
+execution engine is documented in the source checkout at
+`api/execution-engine/README.md`. It applies one exact full-line mutation
+in a copied workspace, captures separate compile/test phases and reruns the
+baseline after restoring source bytes. Read its report, phase artifacts and
+restoration result. Never treat a timeout, compilation error, runtime error,
+uncovered line, skipped suite or failed restoration as a behavioral detection.
+The runner is not a security sandbox. Its local observed-execution report is
+distinct from the submitted-evidence checker; do not invent Git provenance
+or turn a local outcome into repository-wide approval.

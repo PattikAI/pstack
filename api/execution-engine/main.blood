@@ -1,0 +1,148 @@
+namespace skill_execution
+
+priv fn complain(reason: str, code: u8) -> u8 needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(reason)
+    code
+}
+
+priv fn run_mutant(mut report: Report, m: Manifest, edit: Edit, inputs: Inputs, paths: Paths, ids: Vec<str>) -> str needs { std.sys.Fs, std.sys.Process } fails { std.sys.IoError } {
+    let target = "${paths.work}/${m.target}"
+    let test_path = "${paths.work}/${m.test_file}"
+    guard_paths(paths)?
+    write_text(target, edit.changed)?
+    let observed = file_text(target, SOURCE_LIMIT)?
+    if observed != edit.changed || !unchanged(test_path, inputs.tests) { return "unresolved" }
+    report.mutant_sha256 = fingerprint(observed)
+    write_text("${paths.output}/mutant.py", observed)?
+    write_text("${paths.output}/mutation.diff", edit.delta)?
+    let compile = compile_phase("mutant_compile", m, paths)?
+    let compiled = exited_zero(compile)
+    let timed = compile.status == "timeout"
+    record(mut report, move compile)
+    if !compiled { return if timed { "timeout" } else { "invalid" } }
+    if !unchanged(target, edit.changed) || !unchanged(test_path, inputs.tests) { return "unresolved" }
+    let mutant = test_phase("mutant_test", m, edit.line, paths)?
+    let outcome = classify_mutant(mutant, ids)
+    record(mut report, move mutant)
+    if !unchanged(target, edit.changed) || !unchanged(test_path, inputs.tests) { return "unresolved" }
+    move outcome
+}
+
+priv fn run_campaign(m: Manifest, edit: Edit, inputs: Inputs, mut paths: Paths) -> Report needs { std.sys.Fs, std.sys.Process } fails { std.sys.IoError } {
+    std.sys.Fs.create_dir_mode(paths.output, 448)?
+    std.sys.Fs.create_dir_mode(paths.work, 448)?
+    paths.output_id = std.sys.Fs.lstat(paths.output)?.file_id()
+    paths.work_id = std.sys.Fs.lstat(paths.work)?.file_id()
+    if paths.output_id.is_none() || paths.work_id.is_none() { fail std.sys.io(.Invalid, paths.work) }
+    guard_paths(paths)?
+    let target = "${paths.work}/${m.target}"
+    let test_path = "${paths.work}/${m.test_file}"
+    let original_adapter = paths.adapter.clone()
+    paths.adapter = "${paths.output}/test_adapter.py"
+    write_text(paths.adapter, inputs.adapter)?
+    write_text(target, inputs.original)?
+    write_text(test_path, inputs.tests)?
+    write_text("${paths.output}/before.py", inputs.original)?
+    let report = Report {
+        target: m.target.clone(), test_file: m.test_file.clone(), target_line: edit.line,
+        before_sha256: fingerprint(inputs.original), test_sha256: fingerprint(inputs.tests),
+        adapter_sha256: fingerprint(inputs.adapter), manifest_sha256: fingerprint(inputs.manifest), python_program: paths.binary.clone(),
+    }
+    let initial_compile = compile_phase("baseline_compile", m, paths)?
+    let compiled = exited_zero(initial_compile)
+    record(mut report, move initial_compile)
+    if !compiled || !unchanged(target, inputs.original) || !unchanged(test_path, inputs.tests) {
+        report.outcome = "baseline_failed"
+        report.detail = "Baseline could not establish a compatible compile."
+        return report
+    }
+    let baseline = test_phase("baseline_test", m, edit.line, paths)?
+    let passed = successful_tests(baseline)
+    let ids = test_ids(baseline)
+    record(mut report, move baseline)
+    if !passed || !unchanged(target, inputs.original) || !unchanged(test_path, inputs.tests) {
+        report.outcome = "baseline_failed"
+        report.detail = "Baseline must execute a nonempty successful suite, with source and test bytes unchanged."
+        // Original fixture is untouched; restore any local source changes before returning.
+        guard_paths(paths)?
+        write_text(target, inputs.original)?
+        return report
+    }
+    // Keep the same copied workspace so state contamination remains observable.
+    let outcome = run_mutant(mut report, m, edit, inputs, paths, ids) catch {
+        e => {
+            // Do not knowingly leave the copied source mutated after an I/O failure.
+            guard_paths(paths)?
+            write_text(target, inputs.original)?
+            fail e
+        },
+    }
+    guard_paths(paths)?
+    write_text(target, inputs.original)?
+    let restored = file_text(target, SOURCE_LIMIT)?
+    report.restored_sha256 = fingerprint(restored)
+    write_text("${paths.output}/restored.py", restored)?
+    if restored != inputs.original || !unchanged(test_path, inputs.tests) {
+        report.outcome = "restoration_failed"
+        report.detail = "Source or test bytes differ during restoration."
+        return report
+    }
+    let restore_compile = compile_phase("restored_compile", m, paths)?
+    let restore_compiled = exited_zero(restore_compile)
+    record(mut report, move restore_compile)
+    if !restore_compiled || !unchanged(target, inputs.original) || !unchanged(test_path, inputs.tests) {
+        report.outcome = "restoration_failed"
+        report.detail = "Restored compile or file integrity was not established."
+        return report
+    }
+    let final_test = test_phase("restored_test", m, edit.line, paths)?
+    let final_passed = successful_tests(final_test) && test_ids(final_test) == ids
+    record(mut report, move final_test)
+    report.restoration_verified = final_passed && unchanged(target, inputs.original) && unchanged(test_path, inputs.tests) &&
+        unchanged("${paths.fixture}/${m.target}", inputs.original) && unchanged("${paths.fixture}/${m.test_file}", inputs.tests) && unchanged(original_adapter, inputs.adapter) && unchanged(paths.adapter, inputs.adapter)
+    if report.restoration_verified {
+        report.outcome = move outcome
+        report.detail = "Classification limited to one explicit mutation, its observed test outcomes and target-line trace."
+    } else {
+        report.outcome = "restoration_failed"
+        report.detail = "Restored suite or source/test integrity differs from the initial baseline."
+    }
+    report
+}
+
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Process } {
+    let args = std.os.args()
+    if args.len() != 5 {
+        return complain("usage: skill_execution FIXTURE_DIR MANIFEST_JSON NEW_OUTPUT_DIR ABSOLUTE_PYTHON ABSOLUTE_TEST_ADAPTER", 2)
+    }
+    for a in args {
+        if !absolute_path(a) { return complain("All arguments must be absolute, bounded paths.", 2) }
+    }
+    let fixture_input = args[0]
+    let manifest_path = args[1]
+    let out_input = args[2]
+    let binary = args[3]
+    let adapter = args[4]
+    let fixture_stat = std.sys.Fs.lstat(fixture_input) catch { std.sys.IoError { .. } => return complain("Fixture directory is unavailable.", 2) }
+    if !(fixture_stat.kind is .Dir) { return complain("Fixture must be a regular directory (not a symlink).", 2) }
+    let fixture = std.sys.Fs.resolve(fixture_input) catch { std.sys.IoError { .. } => return complain("Cannot resolve fixture.", 2) }
+    let out = std.sys.Fs.resolve(out_input) catch { std.sys.IoError { .. } => return complain("Cannot resolve output path.", 2) }
+    if fixture == "/" || out == fixture || out.starts_with("$fixture/") {
+        return complain("Output must be outside original fixture.", 2)
+    }
+    let raw_manifest = file_text(manifest_path, MANIFEST_LIMIT) catch { std.sys.IoError { .. } => return complain("Cannot read bounded manifest.", 2) }
+    let m = parse_manifest(raw_manifest) catch { InputError.Invalid | InputError.Preimage => return complain("Invalid manifest.", 2) }
+    let target = "$fixture/${m.target}"
+    let test_file = "$fixture/${m.test_file}"
+    let original = file_text(target, SOURCE_LIMIT) catch { std.sys.IoError { .. } => return complain("Cannot read bounded regular target.", 2) }
+    let tests = file_text(test_file, SOURCE_LIMIT) catch { std.sys.IoError { .. } => return complain("Cannot read bounded regular test file.", 2) }
+    if !lf_text(tests) { return complain("Test source must be UTF-8 LF.", 2) }
+    let edit = prepare_edit(original, m) catch { InputError.Invalid | InputError.Preimage => return complain("Invalid source or nonunique exact mutation preimage.", 2) }
+    if edit.changed.len() > SOURCE_LIMIT { return complain("Mutated source exceeds bound.", 2) }
+    let adapter_bytes = file_text(adapter, SOURCE_LIMIT) catch { std.sys.IoError { .. } => return complain("Cannot read bounded trusted test adapter.", 2) }
+    let inputs = Inputs { original: move original, tests: move tests, adapter: move adapter_bytes, manifest: move raw_manifest }
+    let paths = Paths { fixture: fixture.clone(), output: out.clone(), work: "$out/workspace", binary: binary.clone(), adapter: adapter.clone() }
+    let report = run_campaign(m, edit, inputs, mut paths) catch { std.sys.IoError { .. } => return complain("Campaign I/O error; no complete report established.", 3) }
+    write_text("$out/report.json", std.json.encode(report)) catch { std.sys.IoError { .. } => return complain("Cannot persist execution report.", 3) }
+    0
+}

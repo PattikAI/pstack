@@ -1,0 +1,33 @@
+namespace skill_execution
+
+priv fn sample(before: str, after: str) -> Manifest {
+    Manifest { schema_version: 1, target: "source.py", test_file: "test_source.py", before: before.clone(), after: after.clone(), timeout_ms: 2000 }
+}
+
+test "exact line replacement preserves other bytes and multibyte text" {
+    let m = sample("    return 1", "    return 2")
+    let e = prepare_edit("# café\ndef f():\n    return 1\n", m)?
+    assert e.line == 3
+    assert e.changed == "# café\ndef f():\n    return 2\n"
+}
+
+test "exact preimage must be unique and a whole line" {
+    let m = sample("x = 1", "x = 2")
+    assert (try prepare_edit("x = 1\nx = 1\n", m)) is .Err(.Preimage)
+    assert (try prepare_edit("# x = 1\n", m)) is .Err(.Preimage)
+}
+
+test "nonterminated source stays nonterminated" {
+    let m = sample("x = 1", "x = 2")
+    let e = prepare_edit("x = 1", m)?
+    assert e.changed == "x = 2"
+    assert e.delta.contains("\\ No newline at end of file")
+}
+
+test "manifest refuses unknown duplicate and escaping fields" {
+    let raw = "{\"schema_version\":1,\"target\":\"x.py\",\"test_file\":\"test_x.py\",\"before\":\"x=1\",\"after\":\"x=2\",\"timeout_ms\":2000}"
+    let m = parse_manifest(raw)?
+    assert m.target == "x.py"
+    assert (try parse_manifest("{\"schema_version\":1,\"target\":\"../x.py\",\"test_file\":\"test_x.py\",\"before\":\"x=1\",\"after\":\"x=2\",\"timeout_ms\":2000}")) is .Err(.Invalid)
+    assert (try parse_manifest("{\"schema_version\":1,\"schema_version\":1,\"target\":\"x.py\",\"test_file\":\"test_x.py\",\"before\":\"x=1\",\"after\":\"x=2\",\"timeout_ms\":2000}")) is .Err(.Invalid)
+}

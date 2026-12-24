@@ -1,0 +1,7 @@
+Package {
+    name: "skill_execution"
+    version: "0.1.0"
+    entry: "skill_execution.main"
+    toolchain: "0.0.22"
+    caps: [.Fs, .Env, .Stdio, .Process]
+}
