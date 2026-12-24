@@ -148,5 +148,6 @@ python3 tests/eval/run_eval.py "$PWD/skill_execution" \
   --python "$(command -v python3)" --output /path/to/new-observations.json
 ```
 
+See [the first observed evaluation and limitations](tests/eval/observations/README.md).
 Previously revealed cases are regressions, not new holdouts. Request a fresh
 independent evaluation before expanding the next capability.
