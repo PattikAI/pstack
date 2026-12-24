@@ -1,0 +1,94 @@
+namespace skill_verification
+
+pub const EVIDENCE_LIMIT: u64 = 1048576
+pub const MAX_MUTANTS: u64 = 100
+
+@derive(std.Json)
+pub struct Observation {
+    pub source_sha256: str,
+    pub command: str,
+    pub test_id: str,
+    pub outcome: str,
+    pub tests_completed: u64,
+    pub exit_code: Option<u64>,
+    pub output: str,
+}
+@derive(std.Json)
+pub struct Mutant {
+    pub id: str,
+    pub target: str,
+    pub status: str,
+    pub diff: str,
+    pub build_exit_code: Option<u64>,
+    pub test_run: Observation,
+    pub disposition: str,
+}
+@derive(std.Json)
+pub struct Evidence {
+    pub schema_version: u64,
+    pub skill_id: str,
+    pub skill_version: str,
+    pub specification_sha256: str,
+    pub source_mode: str,
+    pub base_revision: str,
+    pub head_revision: str,
+    pub target: str,
+    pub baseline: Observation,
+    pub restoration: Observation,
+    pub mutants: Vec<Mutant>,
+}
+
+@derive(Copy, std.Eq)
+pub enum EvidenceError { InvalidJson, InvalidShape, UnsupportedContract, TooLarge }
+
+/// Exact field agreement. Rejects duplicate and unknown keys (including
+/// alternate escaped spellings) before the typed JSON decoder sees them.
+priv fn fields(c: std.json.Cursor, expected: Vec<str>) fails { EvidenceError, std.json.Bad } {
+    let cursor = c
+    let seen: Set<str> = Set.new()
+    loop {
+        let .Some(field) = cursor.next_field()? else { break }
+        let key = std.text.from_utf8_slice(field.key_raw) catch { std.Malformed { .. } => fail .InvalidShape }
+        if !expected.contains(key) || seen.contains(key) { fail .InvalidShape }
+        let _ = seen.insert(move key)
+    }
+    if seen.len() != expected.len() { fail .InvalidShape }
+}
+
+priv fn observation_shape(c: std.json.Cursor) fails { EvidenceError, std.json.Bad } {
+    fields(c, ["source_sha256", "command", "test_id", "outcome", "tests_completed", "exit_code", "output"])?
+}
+
+priv fn check_shape(bytes: [u8]) fails { EvidenceError, std.json.Bad } {
+    let root = std.json.Cursor.new(bytes)
+    fields(root, ["schema_version", "skill_id", "skill_version", "specification_sha256", "source_mode", "base_revision", "head_revision", "target", "baseline", "restoration", "mutants"])?
+    observation_shape(root.field("baseline")?)?
+    observation_shape(root.field("restoration")?)?
+    let mutants = root.field("mutants")?
+    let count: u64 = 0
+    loop {
+        let .Some(m) = mutants.next_elem()? else { break }
+        count += 1
+        if count > MAX_MUTANTS { fail .TooLarge }
+        fields(m, ["id", "target", "status", "diff", "build_exit_code", "test_run", "disposition"])?
+        observation_shape(m.field("test_run")?)?
+    }
+}
+
+/// No field can assert first-hand observation by the verifier.
+pub fn parse_evidence(bytes: [u8]) -> Evidence fails { EvidenceError } {
+    if bytes.len() == 0 || bytes.len() > EVIDENCE_LIMIT { fail .TooLarge }
+    check_shape(bytes) catch {
+        EvidenceError.InvalidShape => fail .InvalidShape,
+        EvidenceError.TooLarge => fail .TooLarge,
+        std.json.Bad { .. } => fail .InvalidJson,
+        e => fail e,
+    }
+    let e = std.json.decode_bytes<Evidence>(bytes) catch { std.json.Bad { .. } => fail .InvalidJson }
+    if e.schema_version != 1 || e.skill_id != SKILL_ID || e.skill_version != SKILL_VERSION ||
+        e.specification_sha256 != SPEC_SHA256 ||
+        (e.source_mode != "submitted_fixture" && e.source_mode != "external_report") {
+        fail .UnsupportedContract
+    }
+    e
+}

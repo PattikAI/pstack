@@ -1,0 +1,507 @@
+<!--
+  Skill: Mutation Testing Verification Gate
+  Last Update: 26-12-24
+  Purpose: Gate for agents writing tests — proves tests can fail, not just pass.
+  Load: Inject into agent system prompt or skill registry.
+-->
+<skill id="mutation-testing-verification-gate" version="1.0.0" last_updated="26-12-24">
+  <metadata>
+    <title>Mutation Testing</title>
+    <description>
+      Formal specification for verifying that agent-written test suites are
+      mutation-adequate. Prevents the failure mode where an agent reports
+      "N tests passing" while the tests cannot discriminate correct from
+      incorrect behavior.
+    </description>
+    <sources>
+      <ref id="S1">mutating.tech — Mutation Testing Digest, Aug 2026</ref>
+      <ref id="S2">zylos.ai — Mutation Testing as a Verification Gate for AI-Generated Test Suites, Aug 2026</ref>
+      <ref id="S3">arxiv.org/html/2612.16085 — SpecMut: Rethinking Mutation Testing When the NL Specification Is the Program</ref>
+      <ref id="S4">homes.cs.washington.edu — Equivalent Mutants in the Wild (ISSTA 2024)</ref>
+      <ref id="S5">IEEE Xplore — Practical Mutation Testing at Scale: A View from Google</ref>
+      <ref id="S6">Wikipedia — Mutation Testing (updated 2026-12-19)</ref>
+      <ref id="S7">qaskills.sh — Mutation Testing with Stryker: Complete Guide 2026</ref>
+      <ref id="S8">testchimp.io — Mutation Testing Guide, Dec 2026</ref>
+      <ref id="S9">astaqc.com — Mutation Testing 2026: Find Gaps Code Coverage Misses</ref>
+      <ref id="S10">circleci.com — What is Mutation Testing, Jun 2026</ref>
+      <ref id="S11">specstory.com — Equivalent Mutants / Surviving Mutants, Sep 2026</ref>
+      <ref id="S12">khimananda.com — Mutation Testing: Beyond Code Coverage, Sep 2026</ref>
+      <ref id="S13">agentscamp.com — Mutation Test Runner skill, Jun 2026</ref>
+    </sources>
+  </metadata>
+  <section id="coverage-criteria" title="Formal Coverage Criteria">
+    <criterion id="SMC" name="Strong Mutation Coverage" cite="S6,S11">
+      <definition>
+        For each mutant m ∈ M, the test suite TR contains a test t such that
+        output(t, P) ≠ output(t, m).
+      </definition>
+      <conditions>
+        <condition id="reach">The test execution reaches the mutated statement.</condition>
+        <condition id="infect">The mutated statement produces a different internal state.</condition>
+        <condition id="propagate">The different state propagates to the observable output.</condition>
+      </conditions>
+      <note>
+        All three RIP conditions must hold. A mutant that is reached and infected
+        but whose delta is swallowed before output is NOT killed under SMC.
+      </note>
+    </criterion>
+    <criterion id="WMC" name="Weak Mutation Coverage" cite="S6,S4">
+      <definition>
+        For each mutant m ∈ M, TR contains a test t such that the program state
+        immediately after the mutated location l differs between P and m.
+      </definition>
+      <conditions>
+        <condition id="reach">Reachability holds.</condition>
+        <condition id="infect">Infection holds.</condition>
+      </conditions>
+      <note>
+        Propagation is NOT required. WMC ⊇ SMC (every SMC-adequate suite is
+        WMC-adequate, but not vice versa).
+      </note>
+    </criterion>
+    <criterion id="FMC" name="Firm Mutation Coverage" cite="S6">
+      <definition>
+        A mutant is killed if the test fails OR the mutant causes a runtime
+        exception or infinite loop (timeout) that the original program does not.
+      </definition>
+      <note>
+        Most tools (PIT, Stryker, mutmut) count timeouts as kills by default.
+        [S10]
+      </note>
+    </criterion>
+    <criterion id="mutation-adequacy" name="Mutation Adequacy Criterion" cite="S3,S6">
+      <definition>
+        ∀m ∈ M, ∃t ∈ TS : d(t, P_o, m) = 1
+        where P_o is the original program, M the set of all mutants, and d is
+        the distinguishing function (1 = killed, 0 = survived).
+      </definition>
+    </criterion>
+  </section>
+  <section id="scoring" title="Scoring &amp; Metrics">
+    <rule id="MS" name="Mutation Score Formula" cite="S6,S12">
+      <formula>MS = 100 × D / (N − E)</formula>
+      <variables>
+        <var name="D">Number of killed (dead) mutants</var>
+        <var name="N">Total number of generated mutants</var>
+        <var name="E">Number of confirmed equivalent mutants</var>
+      </variables>
+      <note>
+        Equivalent mutants are excluded from the denominator. [S6]
+        A score of 100% does NOT guarantee correctness — it only means all
+        generated mutants were killed. The oracle may still be wrong. [S1]
+      </note>
+    </rule>
+    <rule id="MS-manual" name="Manual / Agent-Reported Score" cite="S2">
+      <formula>MS_manual = relevant_kills / (relevant_kills + valid_survivors)</formula>
+      <constraints>
+        <constraint>Exclusions (equivalent, invalid, timeout-unresolved) shown separately.</constraint>
+        <constraint>Timeouts are NOT automatically counted as kills without investigation.</constraint>
+        <constraint>Unresolved outcomes are reported, not silently dropped.</constraint>
+      </constraints>
+    </rule>
+    <rule id="thresholds" name="Threshold Calibration" cite="S9,S12,S7">
+      <table>
+        <row><module>Authentication, billing, data integrity</module><target>85–90%</target></row>
+        <row><module>Critical business logic</module><target>≥80%</target></row>
+        <row><module>Pure utility functions</module><target>≥90%</target></row>
+        <row><module>Infrastructure / orchestration</module><target>≥60%</target></row>
+        <row><module>Non-critical paths</module><target>≥50% (CI gate)</target></row>
+      </table>
+      <note>
+        Calibrate per module risk. Do NOT set a single org-wide target. [S9]
+        Treat the score as a review aid first and a gate second. [S13]
+      </note>
+    </rule>
+  </section>
+  <section id="verdicts" title="Verdict Classification">
+    <rule id="verdict-states" name="Mutually Exclusive Verdict States" cite="S1,S2,S10">
+      <states>
+        <state id="killed">
+          A relevant assertion or observable behavior failure attributable to
+          the mutation. [S2]
+        </state>
+        <state id="survived">
+          A valid completed run with no detection. The mutant was executed
+          (covered) but no test distinguished it. [S2]
+        </state>
+        <state id="no-coverage">
+          No test execution reached the mutated code. Distinct from "survived."
+        </state>
+        <state id="timeout">
+          The mutant caused the test suite to hang. Requires investigation;
+          not automatically a kill. [S2,S10]
+        </state>
+        <state id="invalid">
+          The mutant fails to compile, throws a non-behavioral runtime error,
+          or the test fails for an unrelated reason. [S2]
+        </state>
+        <state id="equivalent">
+          The mutant is semantically identical to the original for all inputs.
+          Must be justified (see equivalent-mutant-disposition). [S6,S4]
+        </state>
+      </states>
+      <invariant>
+        Every mutant must end in exactly one state. States must not be conflated.
+        In particular: no-coverage ≠ survived, timeout ≠ killed (without evidence).
+      </invariant>
+    </rule>
+  </section>
+  <section id="equivalent-mutants" title="Equivalent Mutant Handling">
+    <rule id="equivalent-definition" name="Definition" cite="S6,S4,S11">
+      <definition>
+        A mutant m is equivalent to P iff ∀t ∈ input_domain: P(t) = m(t).
+        No test can distinguish the two.
+      </definition>
+      <note>
+        Automatic detection of ALL equivalent mutants is undecidable (program
+        equivalence). [S6] However, known classes can be detected:
+        - Redundant guards (e.g., i &lt; n → i != n in a unit-increment loop) [S11]
+        - Specification-implied invariants (e.g., collection.size() == 0 → &lt;= 0) [S5]
+        - Memoization removal [S5]
+      </note>
+    </rule>
+    <rule id="equivalent-disposition" name="Agent Disposition Requirement" cite="S1,S2">
+      <requirement>
+        The agent MUST record a one-line argument proving equivalence for every
+        mutant declared equivalent. Examples of valid arguments:
+        - "Identity operation: x | 0 ≡ x for integers"
+        - "Redundant guard: loop counter only reaches bound via +1 increment"
+        - "Spec-implied: Collection.size() is always ≥ 0, so == 0 ≡ &lt;= 0"
+      </requirement>
+      <rejection>
+        Unjustified "equivalent" claims are REJECTED. The default assumption is
+        NOT equivalent. [S5]
+      </rejection>
+    </rule>
+  </section>
+  <section id="survivor-disposition" title="Survivor Disposition">
+    <rule id="survivor-rule" name="No Silent Survivors" cite="S1,S2">
+      <requirement>
+        Each surviving mutant must end as exactly one of:
+        (a) Killed by a new test added in the same cycle.
+        (b) Declared equivalent with the one-line argument (see §4).
+        (c) Explicitly deferred with a named judgment call and rationale.
+      </requirement>
+      <prohibition>
+        No silent survivors. A report that lists survivors without disposition
+        is incomplete and must be rejected.
+      </prohibition>
+    </rule>
+  </section>
+  <section id="scope" title="Scope &amp; Targeting">
+
+    <rule id="diff-scoped" name="Diff-Scoped Mutation" cite="S2,S13">
+      <requirement>
+        Mutation runs target only the functions/lines changed between base and
+        head. Record the explicit merge base. Coverage-based selection alone
+        does not identify changed lines. [S2]
+      </requirement>
+      <tooling>
+        <tool name="StrykerJS">--since main or --mutate "src/changed/**/*.ts" [S7,S8]</tool>
+        <tool name="PIT">targetClasses set to the changed package; withHistory for incremental [S8]</tool>
+        <tool name="mutmut">Re-tests only mutants in functions whose source changed [S8]</tool>
+      </tooling>
+    </rule>
+    <rule id="report-scope" name="Report Completeness" cite="S2">
+      <requirement>
+        The report lists killed, survived, no-coverage, timeout, invalid, and
+        equivalent mutants per function. Unmutated functions are never reported
+        as covered.
+      </requirement>
+    </rule>
+  </section>
+  <section id="process-gates" title="Process Gates">
+    <rule id="red-green" name="Red-Green Gate" cite="S2">
+      <requirement>
+        Before the agent may implement a fix, the test must be observed
+        FAILING against the unfixed (or stubbed-wrong) code.
+      </requirement>
+      <procedure>
+        <step n="1">Stub the target function to return a deliberately wrong value.</step>
+        <step n="2">Run the new test. Confirm it goes RED.</step>
+        <step n="3">Only then allow the agent to implement the fix.</step>
+        <step n="4">Confirm the test goes GREEN after the fix.</step>
+      </procedure>
+      <rationale>
+        A test written in the same pass as its implementation never had a
+        chance to fail and has no evidentiary value. [S2]
+      </rationale>
+    </rule>
+    <rule id="canary" name="Canary / Mutation-Proof" cite="S1">
+      <requirement>
+        A non-empty diff or canary token MUST be recorded to prove the mutation
+        was actually applied. A patch that never applied masquerades as a
+        survivor.
+      </requirement>
+      <implementation>
+        Record the exact byte-level delta (unified diff) of the mutation.
+        Verify the mutant compiles/builds before running tests. [S2]
+      </implementation>
+    </rule>
+    <rule id="test-the-judge" name="Test-the-Judge (Meta-Check)" cite="S1">
+      <requirement>
+        Seed known-bad and known-good cases into the evaluator/runner itself.
+        If the runner cannot distinguish a deliberately broken mutant from a
+        correct one, the runner is faulty and ALL verdicts are suspect.
+      </requirement>
+    </rule>
+    <rule id="restore-recheck" name="Restore &amp; Recheck" cite="S2">
+      <procedure>
+        <step n="1">After mutation run, restore the original code.</step>
+        <step n="2">Rerun the same baseline command.</step>
+        <step n="3">Preserve the failing test output for each kill.</step>
+        <step n="4">If restoration does not return green, the claimed
+          discrimination remains UNRESOLVED.</step>
+      </procedure>
+    </rule>
+  </section>
+  <section id="operators" title="Mutation Operators">
+
+    <rule id="operator-set" name="Effective Operator Set" cite="S1,S8">
+      <requirement>
+        Operators must mimic typical programmer mistakes. The set should be
+        effective: if tests killing operators O₁…Oₙ also kill all remaining
+        operators with high probability, O₁…Oₙ is the minimal effective set.
+      </requirement>
+      <standard-operators>
+        <operator>Comparison flip: &lt; → &gt;, == → !=, &lt;= → &gt;=</operator>
+        <operator>Arithmetic swap: + → −, * → /</operator>
+        <operator>Return-value substitution: return x → return 0 / return null</operator>
+        <operator>Guard deletion: remove if-check or early return</operator>
+        <operator>Logic negation: &amp;&amp; → ||, !x → x</operator>
+        <operator>Boundary shift: i &lt; n → i &lt;= n (off-by-one)</operator>
+        <operator>Statement deletion: remove a side-effecting call</operator>
+      </standard-operators>
+    </rule>
+    <rule id="spec-mutation" name="Specification Mutation (NL-Spec)" cite="S3">
+      <definition>
+        When the specification is natural language, mutate the spec clauses
+        (weakened constraints, negated conditions, perturbed bounds,
+        inconsistencies) and regenerate tests from the mutated spec.
+      </definition>
+      <metrics>
+        <metric name="SC (Specification Coverage)">
+          Fraction of clauses with at least one killed mutant.
+        </metric>
+        <metric name="GR (Grounding Ratio)">
+          Fraction of tests whose outcome changes under at least one mutation.
+        </metric>
+      </metrics>
+      <note>
+        In NL-spec mutation, the aggregate kill ratio cannot distinguish weak
+        tests from generator insensitivity. Use SC and GR instead. [S3]
+      </note>
+    </rule>
+  </section>
+  <section id="anti-patterns" title="Anti-Patterns &amp; Detection">
+    <rule id="assertion-laundering" name="Assertion-Laundering Detection" cite="S2">
+      <definition>
+        A test that computes its expected value using the same helper or logic
+        as the code under test.
+      </definition>
+      <detection>
+        Expected values must be independently specified: literal, oracle, or
+        separate derivation. If the test calls the same function it tests to
+        compute the expected value, flag it.
+      </detection>
+    </rule>
+    <rule id="weakened-assertion" name="Weakened-Assertion Grep" cite="S1">
+      <detection>
+        On review, scan the test diff for:
+        <pattern>skip / xit / .only / @pytest.mark.skip</pattern>
+        <pattern>assertTrue(true) / toBeDefined() / toBeTruthy()</pattern>
+        <pattern>assertNull replacing throws / expects-exception</pattern>
+        <pattern>equals(literal) → isNotNone() / notNull()</pattern>
+        <pattern>Empty assertion blocks</pattern>
+      </detection>
+      <action>Any hit is a rejection signal. The agent must justify or fix.</action>
+    </rule>
+    <rule id="special-casing" name="Special-Casing Detection">
+      <definition>
+        Production code modified to pass a specific test input
+        (e.g., if input == 'test-cart': return 49.5).
+      </definition>
+      <detection>
+        Grep for test-specific literals in non-test code.
+      </detection>
+    </rule>
+    <rule id="vacuous-test" name="Vacuous Test Detection">
+      <definition>
+        A test that passes on both the original and ALL mutants (including
+        non-equivalent ones). It provides zero discriminative power.
+      </definition>
+      <detection>
+        If mutation score for a function is 0% with 100% line coverage,
+        the tests are vacuous.
+      </detection>
+    </rule>
+  </section>
+  <section id="tooling" title="Tooling &amp; Configuration">
+    <rule id="tool-selection" name="Tool Selection by Language" cite="S8,S13">
+      <table>
+        <row><lang>JavaScript / TypeScript</lang><tool>StrykerJS</tool><config>stryker.conf.json / .mjs</config></row>
+        <row><lang>C#</lang><tool>Stryker.NET</tool><config>stryker-config.json</config></row>
+        <row><lang>Java / JVM</lang><tool>PIT (pitest)</tool><config>Maven/Gradle plugin</config></row>
+        <row><lang>Python</lang><tool>mutmut / cosmic-ray</tool><config>setup.cfg / pyproject.toml</config></row>
+        <row><lang>Go</lang><tool>go-mutesting / mutgo</tool><config>CLI flags</config></row>
+      </table>
+    </rule>
+    <rule id="stryker-config" name="StrykerJS Reference Config" cite="S7,S8">
+      <config language="json">
+        {
+          "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+          "testRunner": "vitest",
+          "mutate": [
+            "src/**/*.ts",
+            "!src/**/*.test.ts",
+            "!src/**/*.spec.ts",
+            "!src/**/*.d.ts",
+            "!src/generated/**"
+          ],
+          "coverageAnalysis": "perTest",
+          "reporters": ["html", "clear-text", "progress", "json"],
+          "thresholds": { "high": 85, "low": 70, "break": 60 },
+          "incremental": true,
+          "incrementalFile": ".stryker-tmp/incremental.json",
+          "timeoutMS": 10000,
+          "concurrency": 4
+        }
+      </config>
+      <notes>
+        <note>coverageAnalysis: "perTest" is the single biggest performance lever —
+          only runs tests that cover each mutant. [S7]</note>
+        <note>thresholds.break is the CI gate: score below → exit code 1. [S7]</note>
+        <note>incremental reuses prior results; cache the file in CI. [S8]</note>
+      </notes>
+    </rule>
+    <rule id="pit-config" name="PIT (Java) Key Settings" cite="S8">
+      <settings>
+        <setting>targetClasses: limit to changed packages</setting>
+        <setting>targetTests: limit to relevant test classes</setting>
+        <setting>withHistory: skip re-analysis of previously-killed mutants in unchanged code</setting>
+      </settings>
+    </rule>
+    <rule id="mutmut-config" name="mutmut (Python) Usage" cite="S8">
+      <commands>
+        <cmd>mutmut run "my_module*"</cmd>
+        <cmd>mutmut results</cmd>
+        <cmd>mutmut show &lt;mutant_id&gt;</cmd>
+        <cmd>mutmut browse</cmd>
+      </commands>
+      <note>mutmut re-tests only mutants in functions whose source changed. [S8]</note>
+    </rule>
+  </section>
+  <section id="agent-workflow" title="Agent Workflow (Mandatory)">
+    <rule id="workflow" name="Step-by-Step Agent Procedure" cite="S2,S13">
+      <steps>
+        <step n="1" id="baseline">
+          <title>Establish the contract and green baseline.</title>
+          <detail>
+            Identify the boundary worth protecting. Record the revision, tool
+            versions, command, environment assumptions, and passing baseline.
+            If the baseline fails or is unstable, repair it BEFORE interpreting
+            mutation results.
+          </detail>
+        </step>
+        <step n="2" id="scope">
+          <title>Compute changed-line scope.</title>
+          <detail>
+            Compute against an explicit merge base. Document any broader
+            dependency scope. State chosen paths up front for reproducibility.
+          </detail>
+        </step>
+        <step n="3" id="red-confirm">
+          <title>Confirm red (test-the-judge).</title>
+          <detail>
+            Apply one valid mutation in isolation. Save the exact delta.
+            Check the mutant builds. Run tests. Confirm the expected test
+            FAILS. This proves the runner works.
+          </detail>
+        </step>
+        <step n="4" id="full-run">
+          <title>Run full mutation campaign.</title>
+          <detail>
+            Execute the tool over the scoped diff. Collect the detailed report
+            (not just the summary number). [S13]
+          </detail>
+        </step>
+        <step n="5" id="classify">
+          <title>Classify every mutant with evidence.</title>
+          <detail>
+            Assign each mutant to exactly one verdict state (see §3).
+            Preserve failing test output for kills. Record timeout details.
+          </detail>
+        </step>
+        <step n="6" id="disposition">
+          <title>Adjudicate survivors against the contract.</title>
+          <detail>
+            For each survivor: add a test, document equivalence, or accept
+            with a named reason. No silent survivors. [S2]
+          </detail>
+        </step>
+        <step n="7" id="restore">
+          <title>Restore and recheck.</title>
+          <detail>
+            Restore original code. Rerun baseline. Must be green.
+            If not, the run is invalid. [S2]
+          </detail>
+        </step>
+        <step n="8" id="report">
+          <title>Emit the report.</title>
+          <detail>
+            Report: base/head revisions, operators, scope, counts per verdict
+            state, disposition of every survivor, and the final score with
+            exclusions shown separately.
+          </detail>
+        </step>
+      </steps>
+    </rule>
+  </section>
+  <section id="philosophy" title="Optimization Target &amp; Philosophy">
+    <rule id="optimization" name="What to Optimize" cite="S1">
+      <statement>
+        The goal is FEWER UNEXAMINED CLAIMS, not a 100% score.
+      </statement>
+      <warning>
+        A team can reach 100% while:
+        - Sharing the wrong oracle (all tests and code agree on the wrong behavior)
+        - Filtering away hard mutants (excluding the functions that matter)
+        - Measuring code that never changed (scope too broad or too narrow)
+      </warning>
+    </rule>
+    <rule id="narrow-early" name="Run Narrow Checks Early" cite="S1">
+      <statement>
+        Changed-code and high-risk scopes belong in review (per-PR).
+        Broader campaigns can run nightly or weekly.
+      </statement>
+    </rule>
+    <rule id="spec-derivation" name="Spec-Derived Expected Values" cite="S1,S3">
+      <statement>
+        Derive expected values from the spec, not the implementation.
+        Then use mutation testing to check those tests are sensitive enough.
+        Use both: spec-derivation for correctness, mutation for sensitivity.
+      </statement>
+    </rule>
+  </section>
+  <section id="ci-integration" title="CI Integration">
+    <rule id="ci-gate" name="CI Gate Behavior" cite="S7,S8">
+      <requirement>
+        thresholds.break (or equivalent) causes a non-zero exit code when the
+        mutation score drops below the configured floor. This fails the build.
+      </requirement>
+    </rule>
+    <rule id="ci-incremental" name="Incremental Caching in CI" cite="S8">
+      <requirement>
+        Cache the incremental file (stryker-incremental.json, PIT history,
+        mutmut results) between runs. Run a full pass periodically to catch
+        stale state (dependency changes, env changes).
+      </requirement>
+    </rule>
+    <rule id="ci-report" name="Report Artifacts" cite="S13">
+      <requirement>
+        Upload the mutation report (HTML/JSON) as a CI artifact.
+        Surface the survivor list in the PR review comment.
+      </requirement>
+    </rule>
+  </section>
+</skill>   

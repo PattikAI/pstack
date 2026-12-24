@@ -1,0 +1,229 @@
+namespace skill_verification
+
+@derive(std.Json, Copy)
+pub struct Counts {
+    pub killed: u64 = 0,
+    pub survived: u64 = 0,
+    @std.Json(rename: "no-coverage")
+    pub no_coverage: u64 = 0,
+    pub timeout: u64 = 0,
+    pub invalid: u64 = 0,
+    pub equivalent: u64 = 0,
+    pub unrecognized: u64 = 0,
+}
+@derive(std.Json)
+pub struct Finding {
+    pub rule_id: str,
+    pub mutant_id: str,
+    pub severity: str,
+    pub reason: str,
+}
+@derive(std.Json)
+pub struct RuleMapping {
+    pub id: str,
+    pub extent: str,
+}
+@derive(std.Json)
+pub struct Report {
+    pub schema_version: u64,
+    pub mode: str,
+    pub verdict: str,
+    pub execution_observed: bool,
+    pub transcript_interpreted: bool,
+    pub specification_sha256: str,
+    pub evidence_sha256: str,
+    pub source_mode: str,
+    pub base_revision: str,
+    pub head_revision: str,
+    pub target: str,
+    pub submitted_counts: Counts,
+    pub findings: Vec<Finding>,
+    pub rule_mapping: Vec<RuleMapping>,
+}
+
+priv fn check_mapping(id: str) -> str {
+    match id {
+        "verdict-states" => "partial: submitted status, unique identity and consistency of witness fields",
+        "canary" => "partial: submitted nonempty delta and different digest; application not observed",
+        "equivalent-disposition" => "partial: submitted rationale only; equivalence not established",
+        "survivor-rule" => "partial: submitted disposition required; not reviewed or accepted",
+        "restore-recheck" => "partial: submitted baseline and restoration identity, command, completion and outcome",
+        "diff-scoped" => "partial: single declared target and revision identifiers; diff scope not observed",
+        "workflow" => "partial: record consistency only; no campaign steps executed",
+        _ => "deferred",
+    }
+}
+
+priv fn nonempty(s: str) -> bool {
+    let visible = false
+    let bytes: [u8] = s
+    for c in bytes {
+        if c == 0 { return false }
+        if (c >= 33 && c <= 126) || c > 127 { visible = true }
+    }
+    visible
+}
+
+priv fn portable_exit(code: Option<u64>) -> bool {
+    match code {
+        .None => true,
+        .Some(n) => n <= 255,
+    }
+}
+
+priv fn lowercase_hex(s: str, n: u64) -> bool {
+    if s.len() != n { return false }
+    let bytes: [u8] = s
+    for c in bytes {
+        if !(c >= 48 && c <= 57 || c >= 97 && c <= 102) { return false }
+    }
+    true
+}
+
+priv fn revision(s: str) -> bool { lowercase_hex(s, 40) || lowercase_hex(s, 64) }
+
+priv fn same_test(a: Observation, b: Observation) -> bool {
+    a.command == b.command && a.test_id == b.test_id
+}
+
+priv fn complete(a: Observation) -> bool {
+    a.tests_completed > 0 && nonempty(a.command) && nonempty(a.test_id) && nonempty(a.output) &&
+        lowercase_hex(a.source_sha256, 64)
+}
+
+priv fn passed(a: Observation) -> bool {
+    complete(a) && a.outcome == "completed_pass" && a.exit_code is .Some(0)
+}
+
+priv fn asserted_failure(a: Observation) -> bool {
+    complete(a) && a.outcome == "assertion_failure" &&
+        a.exit_code is .Some(code) && code > 0
+}
+
+@derive(Copy)
+priv enum Severity { Rejected, Unresolved }
+
+priv fn add_finding(mut list: Vec<Finding>, rule: str, mutant: str, severity: Severity, reason: str) {
+    list.push(Finding {
+        rule_id: rule.clone(), mutant_id: mutant.clone(), severity: if severity is .Rejected { "rejected" } else { "unresolved" }, reason: reason.clone(),
+    })
+}
+
+pub fn adjudicate(spec: Specification, e: Evidence, evidence_sha256: str) -> Report {
+    let findings: Vec<Finding> = []
+    let counts = Counts {}
+    let ids: Set<str> = Set.new()
+    let digests: Set<str> = Set.new()
+    if !revision(e.base_revision) || !revision(e.head_revision) ||
+        e.base_revision == e.head_revision || !nonempty(e.target) {
+        add_finding(mut findings, "diff-scoped", "", .Rejected, "Distinct explicit base/head revisions and one target required.")
+    }
+    if !portable_exit(e.baseline.exit_code) || !portable_exit(e.restoration.exit_code) {
+        add_finding(mut findings, "restore-recheck", "", .Rejected, "Submitted exit codes must be portable numeric codes (0–255) or null.")
+    }
+    if !passed(e.baseline) || !passed(e.restoration) ||
+        !same_test(e.baseline, e.restoration) || e.baseline.tests_completed != e.restoration.tests_completed ||
+        e.baseline.source_sha256 != e.restoration.source_sha256 {
+        add_finding(mut findings, "restore-recheck", "", .Unresolved, "Submitted baseline/restoration must both complete, observe tests, use the same command, test and completed-test count, and identify the same original source.")
+    }
+    if e.mutants.len() == 0 {
+        add_finding(mut findings, "workflow", "", .Unresolved, "No individual mutants were submitted.")
+    }
+    for m in e.mutants {
+        if !nonempty(m.id) || ids.contains(m.id) {
+            add_finding(mut findings, "verdict-states", m.id, .Rejected, "Empty or duplicate mutant ID.")
+        }
+        let _ = ids.insert(m.id.clone())
+        if digests.contains(m.test_run.source_sha256) {
+            add_finding(mut findings, "verdict-states", m.id, .Rejected, "Duplicate submitted mutant source digest; distinct source variants not established.")
+        }
+        let _ = digests.insert(m.test_run.source_sha256.clone())
+        if m.target != e.target {
+            add_finding(mut findings, "diff-scoped", m.id, .Rejected, "Mutant outside the single declared target.")
+        }
+        if !nonempty(m.diff) || !lowercase_hex(m.test_run.source_sha256, 64) || m.test_run.source_sha256 == e.baseline.source_sha256 {
+            add_finding(mut findings, "canary", m.id, .Rejected, "A nonempty submitted delta and a distinct mutant source digest are required.")
+        }
+        if !portable_exit(m.build_exit_code) || !portable_exit(m.test_run.exit_code) {
+            add_finding(mut findings, "verdict-states", m.id, .Rejected, "Submitted exit codes must be portable numeric codes (0–255) or null.")
+        }
+        if m.test_run.tests_completed > e.baseline.tests_completed ||
+            ((m.status == "survived" || m.status == "no-coverage" || m.status == "equivalent") &&
+                m.test_run.tests_completed != e.baseline.tests_completed) {
+            add_finding(mut findings, "verdict-states", m.id, .Rejected, "Submitted test completion count conflicts with the declared baseline.")
+        }
+        let built = m.build_exit_code is .Some(0)
+        let same = same_test(e.baseline, m.test_run)
+        match m.status {
+            "killed" => {
+                counts.killed += 1
+                if !built || !same || !asserted_failure(m.test_run) || !m.disposition.is_empty() {
+                    add_finding(mut findings, "verdict-states", m.id, .Rejected, "Claimed kill lacks a successful build and matching declared assertion-failure record without a disposition; the transcript is not interpreted.")
+                }
+            },
+            "survived" => {
+                counts.survived += 1
+                if !built || !same || !passed(m.test_run) || !nonempty(m.disposition) {
+                    add_finding(mut findings, "survivor-rule", m.id, .Rejected, "Claimed survival requires a completed undistinguished test and explicit disposition.")
+                } else {
+                    add_finding(mut findings, "survivor-rule", m.id, .Unresolved, "Disposition submitted; acceptance and threshold not established.")
+                }
+            },
+            "no-coverage" => {
+                counts.no_coverage += 1
+                if !built || !same || !complete(m.test_run) || m.test_run.outcome != "no_coverage" || !(m.test_run.exit_code is .Some(0)) {
+                    add_finding(mut findings, "verdict-states", m.id, .Rejected, "No-coverage status conflicts with the submitted test record.")
+                } else {
+                    add_finding(mut findings, "verdict-states", m.id, .Unresolved, "Target reachability is not established.")
+                }
+            },
+            "timeout" => {
+                counts.timeout += 1
+                if !built || !same || m.test_run.outcome != "timeout" || !(m.test_run.exit_code is .None) || !nonempty(m.test_run.output) {
+                    add_finding(mut findings, "verdict-states", m.id, .Rejected, "Timeout status conflicts with the submitted test record.")
+                } else {
+                    add_finding(mut findings, "verdict-states", m.id, .Unresolved, "A timeout does not establish a behavioral failure.")
+                }
+            },
+            "invalid" => {
+                counts.invalid += 1
+                if !(m.build_exit_code is .Some(code) && code > 0 && m.test_run.outcome == "not_executed" && m.test_run.tests_completed == 0 && m.test_run.exit_code is .None) &&
+                    !(built && same && m.test_run.outcome == "unrelated_failure" && m.test_run.exit_code is .Some(code) && code > 0 && nonempty(m.test_run.output)) {
+                    add_finding(mut findings, "verdict-states", m.id, .Rejected, "Invalid status lacks a compatible build or unrelated-failure record.")
+                } else {
+                    add_finding(mut findings, "verdict-states", m.id, .Unresolved, "Invalid mutants are not behavioral detections.")
+                }
+            },
+            "equivalent" => {
+                counts.equivalent += 1
+                if !nonempty(m.disposition) || !built || !same || !passed(m.test_run) {
+                    add_finding(mut findings, "equivalent-disposition", m.id, .Rejected, "Equivalent claim requires a rationale and a compatible completed test record.")
+                } else {
+                    add_finding(mut findings, "equivalent-disposition", m.id, .Unresolved, "A submitted rationale is not a proof of semantic equivalence.")
+                }
+            },
+            _ => {
+                counts.unrecognized += 1
+                add_finding(mut findings, "verdict-states", m.id, .Rejected, "Unrecognized mutant status.")
+            },
+        }
+    }
+    let verdict: str = "evidence_consistent"
+    for f in findings {
+        if f.severity == "rejected" {
+            verdict = "evidence_rejected"
+            break
+        }
+        verdict = "evidence_unresolved"
+    }
+    let rule_mapping: Vec<RuleMapping> = []
+    for id in spec.rule_ids {
+        rule_mapping.push(RuleMapping { id: id.clone(), extent: check_mapping(id) })
+    }
+    Report {
+        schema_version: 1, mode: "submitted_evidence_adjudication", verdict: move verdict,
+        execution_observed: false, transcript_interpreted: false, specification_sha256: spec.digest.clone(), evidence_sha256: evidence_sha256.clone(), source_mode: e.source_mode.clone(),
+        base_revision: e.base_revision.clone(), head_revision: e.head_revision.clone(), target: e.target.clone(),
+        submitted_counts: move counts, findings: move findings, rule_mapping: move rule_mapping,
+    }
+}

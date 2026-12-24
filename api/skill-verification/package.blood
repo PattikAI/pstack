@@ -1,0 +1,8 @@
+Package {
+    name: "skill_verification"
+    version: "0.1.0"
+    entry: "skill_verification.main"
+    toolchain: "0.0.22"
+    caps: [.Fs, .Env, .Stdio]
+    deps: [Dep { name: "xml", source: .Blood }]
+}

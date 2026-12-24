@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "skill_id": "mutation-testing-verification-gate",
+  "skill_version": "1.0.0",
+  "specification_sha256": "fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe",
+  "source_mode": "submitted_fixture",
+  "base_revision": "009aa4650e86b4e5e74bc1770fbb988105a64bf1",
+  "head_revision": "bd04b507df5509cbfc9445a9269e9fe74eceeba0",
+  "target": "example.py:minimum_eligible",
+  "baseline": {
+    "source_sha256": "9bc5034c4059e0b9b74e32e6f36eebc37dca60d8110a3713b040e0e2113d9380",
+    "command": "python3 -m unittest example_test.MinimumAgeTest.test_boundary",
+    "test_id": "example_test.MinimumAgeTest.test_boundary",
+    "outcome": "completed_pass",
+    "tests_completed": 1,
+    "exit_code": 0,
+    "output": "Synthetic submitted record: one boundary assertion completed successfully."
+  },
+  "restoration": {
+    "source_sha256": "9bc5034c4059e0b9b74e32e6f36eebc37dca60d8110a3713b040e0e2113d9380",
+    "command": "python3 -m unittest example_test.MinimumAgeTest.test_boundary",
+    "test_id": "example_test.MinimumAgeTest.test_boundary",
+    "outcome": "completed_pass",
+    "tests_completed": 1,
+    "exit_code": 0,
+    "output": "Synthetic submitted record: one boundary assertion completed successfully."
+  },
+  "mutants": [
+    {
+      "id": "boundary-1",
+      "target": "example.py:minimum_eligible",
+      "status": "killed",
+      "diff": "--- a/example.py\n+++ b/example.py\n@@ -1,2 +1,2 @@\n def minimum_eligible(age):\n-    return age >= 18\n+    return age > 18\n",
+      "build_exit_code": 0,
+      "test_run": {
+        "source_sha256": "ec24f639564e14a49d492507cc652da47a51e08cb6e215de72ea4c7b3aca7b58",
+        "command": "python3 -m unittest example_test.MinimumAgeTest.test_boundary",
+        "test_id": "example_test.MinimumAgeTest.test_boundary",
+        "outcome": "assertion_failure",
+        "tests_completed": 1,
+        "exit_code": 1,
+        "output": "Synthetic submitted record: age 18 allowed by contract; False != True."
+      },
+      "disposition": ""
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+namespace skill_verification
+
+@derive(std.Json)
+pub struct InputError {
+    pub schema_version: u64,
+    pub mode: str,
+    pub verdict: str,
+    pub execution_observed: bool,
+    pub transcript_interpreted: bool,
+    pub reason: str,
+}
+
+priv fn input_error(reason: str) -> u8 needs { std.sys.Stdio } {
+    let report = InputError { schema_version: 1, mode: "submitted_evidence_adjudication", verdict: "input_error", execution_observed: false, transcript_interpreted: false, reason: reason.clone() }
+    try {
+        std.sys.Stdio.write_out(std.json.encode(report))?
+        std.sys.Stdio.write_out("\n")?
+        3
+    } catch { std.sys.IoError { .. } => 4 }
+}
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } {
+    let args = std.os.args()
+    if args.len() != 2 {
+        return input_error("usage: skill_verification SPECIFICATION.xml EVIDENCE.json")
+    }
+    let spec_bytes = std.sys.Fs.read_regular_bounded_nofollow(args[0], SPEC_LIMIT) catch { std.sys.IoError { .. } => return input_error("Cannot read bounded specification file.") }
+    let spec = parse_spec(spec_bytes.view_of()) catch {
+        SpecError.Malformed => return input_error("Malformed or unsupported XML structure."),
+        SpecError.UnexpectedIdentity => return input_error("Unsupported skill identity or version."),
+        SpecError.UnsupportedRevision => return input_error("XML bytes do not match the reviewed specification revision."),
+    }
+    let evidence_bytes = std.sys.Fs.read_regular_bounded_nofollow(args[1], EVIDENCE_LIMIT) catch { std.sys.IoError { .. } => return input_error("Cannot read bounded evidence file.") }
+    let evidence = parse_evidence(evidence_bytes.view_of()) catch {
+        EvidenceError.InvalidJson => return input_error("Invalid JSON or field types."),
+        EvidenceError.InvalidShape => return input_error("Duplicate, missing or unknown field."),
+        EvidenceError.UnsupportedContract => return input_error("Unsupported evidence schema, skill revision or source mode."),
+        EvidenceError.TooLarge => return input_error("Evidence exceeds size or mutant count limits or is empty."),
+    }
+    let report = adjudicate(spec, evidence, std.enc.hex_32(std.crypto.sha256(evidence_bytes.view_of())))
+    try {
+        std.sys.Stdio.write_out(std.json.encode(report))?
+        std.sys.Stdio.write_out("\n")?
+        if report.verdict == "evidence_consistent" { 0 } else if report.verdict == "evidence_rejected" { 1 } else { 2 }
+    } catch { std.sys.IoError { .. } => 4 }
+}

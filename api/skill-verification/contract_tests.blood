@@ -1,0 +1,16 @@
+namespace skill_verification
+
+test "malformed XML is rejected" {
+    let outcome = try parse_spec("<skill id=\"mutation-testing-verification-gate\" version=\"1.0.0\"><rule></skill>")
+    assert outcome is .Err(.Malformed)
+}
+
+test "unreviewed specification revision is rejected" {
+    let outcome = try parse_spec("<skill id=\"mutation-testing-verification-gate\" version=\"1.0.0\"></skill>")
+    assert outcome is .Err(.UnsupportedRevision)
+}
+
+test "missing required evidence fields are rejected" {
+    let outcome = try parse_evidence("{\"schema_version\":1}")
+    assert outcome is .Err(.InvalidShape)
+}

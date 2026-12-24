@@ -1,0 +1,85 @@
+namespace skill_verification
+
+pub const SKILL_ID: str = "mutation-testing-verification-gate"
+pub const SKILL_VERSION: str = "1.0.0"
+pub const SPEC_SHA256: str = "fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe"
+pub const SPEC_LIMIT: u64 = 131072
+
+@derive(Copy, std.Eq)
+pub enum SpecError { Malformed, UnexpectedIdentity, UnsupportedRevision }
+
+pub struct Specification {
+    pub digest: str,
+    pub rule_ids: Vec<str>,
+}
+
+priv fn attribute(t: xml.Token, buf: [u8], key: str) -> str fails { SpecError } {
+    let .Some(a) = t.attr_qualified(buf, key) else { fail .Malformed }
+    let value = a.value(buf)
+    if value.trim().is_empty() { fail .Malformed }
+    value
+}
+
+/// Only the reviewed, byte-pinned XML revision has a rule mapping.
+pub fn parse_spec(bytes: [u8]) -> Specification fails { SpecError } {
+    if bytes.len() == 0 || bytes.len() > SPEC_LIMIT { fail .Malformed }
+    let s = xml.Scanner.with_options(xml.Options {
+        max_token_bytes: SPEC_LIMIT,
+        max_buffer_bytes: SPEC_LIMIT,
+        max_attributes: 64,
+    })
+    s.try_push(bytes) catch { e => fail SpecError.Malformed }
+    s.finish()
+    let stack: Vec<str> = []
+    let rule_ids: Vec<str> = []
+    let seen: Set<str> = Set.new()
+    let roots: u64 = 0
+    loop {
+        let step = s.next() catch { e => fail SpecError.Malformed }
+        match step {
+            .Token { token } => {
+                let buf = s.buffer()
+                match token.kind {
+                    .StartTag | .EmptyTag => {
+                        let name = std.text.from_utf8_slice(token.qualified(buf)) catch { std.Malformed { .. } => fail .Malformed }
+                        if stack.len() == 0 {
+                            roots += 1
+                            if roots != 1 || name != "skill" { fail .Malformed }
+                            if attribute(token, buf, "id")? != SKILL_ID ||
+                                attribute(token, buf, "version")? != SKILL_VERSION {
+                                fail .UnexpectedIdentity
+                            }
+                        } else if name == "rule" || name == "criterion" {
+                            let id = attribute(token, buf, "id")?
+                            if seen.contains(id) { fail .Malformed }
+                            let _ = seen.insert(id.clone())
+                            rule_ids.push(move id)
+                        }
+                        if token.kind is .StartTag { stack.push(move name) }
+                    },
+                    .EndTag => {
+                        let name = std.text.from_utf8_slice(token.qualified(buf)) catch { std.Malformed { .. } => fail .Malformed }
+                        if stack.len() == 0 { fail .Malformed }
+                        let opening = stack.pop() catch { NotFound { .. } => fail .Malformed }
+                        if opening != name { fail .Malformed }
+                    },
+                    .Text => {
+                        if stack.len() == 0 {
+                            let body = std.text.from_utf8_slice(token.content(buf)) catch { std.Malformed { .. } => fail .Malformed }
+                            if !body.trim().is_empty() { fail .Malformed }
+                        }
+                    },
+                    .Comment => (),
+                    .Cdata => { if stack.len() == 0 { fail .Malformed } },
+                    .Declaration | .Pi => fail .Malformed,
+                }
+            },
+            .Eof => break,
+            .NeedMore => fail .Malformed,
+        }
+    }
+    if roots != 1 || stack.len() != 0 { fail .Malformed }
+    let digest = std.enc.hex_32(std.crypto.sha256(bytes))
+    if digest != SPEC_SHA256 { fail .UnsupportedRevision }
+    Specification { digest, rule_ids: move rule_ids }
+}

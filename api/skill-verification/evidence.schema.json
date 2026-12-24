@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pstack submitted mutation evidence v1",
+  "description": "Portable submitted-record shape; cross-field and XML policy checks occur in the adjudicator.",
+  "$defs": {
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "command": {
+          "type": "string"
+        },
+        "test_id": {
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "completed_pass",
+            "assertion_failure",
+            "no_coverage",
+            "timeout",
+            "not_executed",
+            "unrelated_failure"
+          ]
+        },
+        "tests_completed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "exit_code": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_sha256",
+        "command",
+        "test_id",
+        "outcome",
+        "tests_completed",
+        "exit_code",
+        "output"
+      ]
+    },
+    "mutant": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "killed",
+            "survived",
+            "no-coverage",
+            "timeout",
+            "invalid",
+            "equivalent"
+          ]
+        },
+        "diff": {
+          "type": "string"
+        },
+        "build_exit_code": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "test_run": {
+          "$ref": "#/$defs/observation"
+        },
+        "disposition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "target",
+        "status",
+        "diff",
+        "build_exit_code",
+        "test_run",
+        "disposition"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "skill_id": {
+      "const": "mutation-testing-verification-gate"
+    },
+    "skill_version": {
+      "const": "1.0.0"
+    },
+    "specification_sha256": {
+      "const": "fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe"
+    },
+    "source_mode": {
+      "enum": [
+        "submitted_fixture",
+        "external_report"
+      ]
+    },
+    "base_revision": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "head_revision": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "target": {
+      "type": "string"
+    },
+    "baseline": {
+      "$ref": "#/$defs/observation"
+    },
+    "restoration": {
+      "$ref": "#/$defs/observation"
+    },
+    "mutants": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/mutant"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "skill_id",
+    "skill_version",
+    "specification_sha256",
+    "source_mode",
+    "base_revision",
+    "head_revision",
+    "target",
+    "baseline",
+    "restoration",
+    "mutants"
+  ]
+}
