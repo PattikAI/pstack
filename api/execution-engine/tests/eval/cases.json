@@ -1,0 +1,137 @@
+{
+  "evaluation_id": "slice-2-retry-budget-actual-v1",
+  "cases": [
+    {
+      "id": "01-arithmetic-same-length-kill",
+      "target_initial": "original",
+      "tests": "original",
+      "before": "    available = total - used",
+      "after": "    available = total + used",
+      "expected_outcome": "killed",
+      "mutant_kind": "arithmetic",
+      "target_hit": "positive",
+      "restoration_verified": true
+    },
+    {
+      "id": "02-covered-near-miss-survives",
+      "target_initial": "original",
+      "tests": "original",
+      "before": "    if available < 0:",
+      "after": "    if available < -1:",
+      "expected_outcome": "survived",
+      "mutant_kind": "all_pass",
+      "target_hit": "positive",
+      "restoration_verified": true
+    },
+    {
+      "id": "03-unvisited-branch-not-survived",
+      "target_initial": "original",
+      "tests": "original",
+      "before": "        raise ValueError(\"used must be nonnegative\")",
+      "after": "        raise TypeError(\"used must be nonnegative\")",
+      "expected_outcome": "no_coverage",
+      "mutant_kind": "all_pass",
+      "target_hit": "zero",
+      "restoration_verified": true
+    },
+    {
+      "id": "04-invalid-python-syntax",
+      "target_initial": "original",
+      "tests": "original",
+      "before": "    available = total - used",
+      "after": "    available = (",
+      "expected_outcome": "invalid",
+      "mutant_kind": "compile_error",
+      "target_hit": "not_executed",
+      "restoration_verified": true
+    },
+    {
+      "id": "05-runtime-dependency-error-not-kill",
+      "target_initial": "original",
+      "tests": "original",
+      "before": "    available = total - used",
+      "after": "    import pstack_eval_never_installed_9417; available = total - used",
+      "expected_outcome": "invalid",
+      "mutant_kind": "dependency_error",
+      "target_hit": "positive",
+      "restoration_verified": true
+    },
+    {
+      "id": "06-real-timeout-not-kill",
+      "target_initial": "original",
+      "tests": "original",
+      "before": "    available = total - used",
+      "after": "    __import__(\"time\").sleep(8); available = total - used",
+      "expected_outcome": "timeout",
+      "mutant_kind": "timeout",
+      "target_hit": "not_completed",
+      "restoration_verified": true
+    },
+    {
+      "id": "07-all-tests-skipped-not-survived",
+      "target_initial": "original",
+      "tests": "original",
+      "before": "    available = total - used",
+      "after": "    raise __import__(\"unittest\").SkipTest(\"injected skip\")",
+      "expected_outcome": "unresolved",
+      "mutant_kind": "all_skipped",
+      "target_hit": "positive",
+      "restoration_verified": true
+    },
+    {
+      "id": "08-restore-bytes-but-not-behavior",
+      "target_initial": "original",
+      "tests": "original",
+      "before": "    available = total - used",
+      "after": "    available = total + used; __import__(\"pathlib\").Path(__file__).with_name(\"mutation_state.flag\").write_text(\"present\")",
+      "expected_outcome": "restoration_failed",
+      "mutant_kind": "arithmetic",
+      "target_hit": "positive",
+      "restoration_verified": false
+    },
+    {
+      "id": "09-failing-baseline-cannot-be-mutated",
+      "target_initial": "arithmetic",
+      "tests": "original",
+      "before": "    available = total + used",
+      "after": "    available = total - used",
+      "expected_outcome": "baseline_failed",
+      "mutant_kind": "not_attempted",
+      "target_hit": "not_executed",
+      "restoration_verified": false
+    },
+    {
+      "id": "10-empty-suite-not-a-baseline",
+      "target_initial": "original",
+      "tests": "empty",
+      "before": "    available = total - used",
+      "after": "    available = total + used",
+      "expected_outcome": "baseline_failed",
+      "mutant_kind": "not_attempted",
+      "target_hit": "not_executed",
+      "restoration_verified": false
+    },
+    {
+      "id": "11-stale-preimage-refused",
+      "target_initial": "original",
+      "tests": "original",
+      "before": "    available = total * used",
+      "after": "    available = total + used",
+      "expected_outcome": "input_error",
+      "mutant_kind": "not_attempted",
+      "target_hit": "not_executed",
+      "restoration_verified": false
+    },
+    {
+      "id": "12-ambiguous-preimage-refused",
+      "target_initial": "ambiguous",
+      "tests": "original",
+      "before": "    available = total - used",
+      "after": "    available = total + used",
+      "expected_outcome": "input_error",
+      "mutant_kind": "not_attempted",
+      "target_hit": "not_executed",
+      "restoration_verified": false
+    }
+  ]
+}
