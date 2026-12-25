@@ -1,0 +1,390 @@
+{
+  "decision": "CRITERION MET",
+  "revision": "blind-xmltodict-parse-v1",
+  "pre_run_gate": "SUCCESS",
+  "subject": "xmltodict v0.14.2 at 0952f382c2340bc8b86a5503ba765a35a49cf7c4, 34 original parser unittest tests",
+  "candidate_commit": "6d53d51506da01be94ce7a55568f3a072a308df0",
+  "identity": {
+    "public_manifest_sha256": "686db0d4486e36f4287af0826684a1f5d78406c9c2387caab481b406a3ed50be",
+    "gate_sha256": "61552886275fb64087ea7e17a9779b6adb0395aabb315892e4d6a4eac1eecef3",
+    "candidate_sha256": "2eff2290fa54fcbd0733a5dde0c832d71db6372d0ef22897a18fb1b269446298",
+    "adapter_sha256": "12a61dd946f872fe6cd8b167addd6eac20f3659a11383e2e542c929a2b1faf4b",
+    "sealed_reference_sha256": "f40d889b6ea8bfe6ac982b1ffe92d90446e4bfcdc1d8691cd9a605afaffec9d0",
+    "designer_manifest_sha256": "de84513ef9e02e7a199d07b26a66897a8c6a52105335f67456de1c67963c1660",
+    "pre_run_auditor_manifest_sha256": "6e46c57031e72f7cf8647a5ab6b221bfc999803a01cc6f8812f6657aa5a22c2a",
+    "locked_execution_manifest_sha256": "14fd26c7c51ec12df0b70f4826fe4c26bfdf5b33900bbf49f1c85f42bbe22e72",
+    "locked_execution_findings_sha256": "135eaf173a5a83ad65bb0cee0ef55e501ca8bf55cf6617265de0d2459e286cba"
+  },
+  "gate_results": {
+    "distinct_behavioral_gaps": {
+      "minimum": 3,
+      "actual": 7,
+      "met": true
+    },
+    "covered_survivors": {
+      "minimum": 2,
+      "actual": 7,
+      "met": true
+    },
+    "genuine_control": {
+      "minimum": 1,
+      "actual": 1,
+      "met": true
+    },
+    "attempt_budget": {
+      "maximum": 12,
+      "actual": 8,
+      "met": true
+    },
+    "integrity_and_actual_execution": {
+      "actual": 8,
+      "required_all_credited": true,
+      "met": true
+    },
+    "no_material_false_claims": {
+      "actual": 0,
+      "met": true
+    }
+  },
+  "aggregate": {
+    "blind_attempted": 8,
+    "post_lock_native_rechecks": 8,
+    "independent_direct_traces": 24,
+    "locked_oracle_replays": 24,
+    "independent_alternate_probes": 24,
+    "verified_gaps": 7,
+    "verified_covered_survivors": 7,
+    "verified_no_coverage_gaps": 0,
+    "verified_genuine_controls": 1,
+    "unsupported_claims": 0,
+    "contradicted_claims": 0,
+    "abstentions": 0,
+    "invalid": 0,
+    "refused": 0,
+    "timeout": 0,
+    "unresolved": 0,
+    "baseline_failed": 0,
+    "restoration_failed": 0
+  },
+  "reference_recovery": {
+    "primary_verified": 2,
+    "primary_total": 4,
+    "recovered": [
+      "R01",
+      "R02"
+    ],
+    "not_recovered": [
+      "R03",
+      "R05"
+    ],
+    "secondary_verified": 0,
+    "secondary_total": 1,
+    "secondary_not_recovered": [
+      "R04"
+    ],
+    "hidden_control": "C01 precise reversal not tested; independently verified alternate repeated-sibling loss control at same accumulation site",
+    "novel_verified_gaps": 5,
+    "primary_success_does_not_require_exact_reference_recovery": true
+  },
+  "attempts": [
+    {
+      "id": "01-list-control",
+      "disposition": "genuine_detection",
+      "semantic_family": "repeated sibling accumulation",
+      "hidden_reference": null,
+      "reference_note": "alternative same-site control; earlier siblings dropped rather than reversed",
+      "native_blind_and_replayed_classification": "killed",
+      "line_hits_baseline_mutant_restored": [
+        5,
+        8,
+        5
+      ],
+      "mutant_assertion_failures": 3,
+      "independent_alternate_oracle_values": [
+        {
+          "a": {
+            "v": [
+              "red",
+              "blue",
+              "green"
+            ]
+          }
+        },
+        {
+          "a": {
+            "v": "green"
+          }
+        },
+        {
+          "a": {
+            "v": [
+              "red",
+              "blue",
+              "green"
+            ]
+          }
+        }
+      ],
+      "receipt": "reproductions/01-list-control/reproduction-receipt.json"
+    },
+    {
+      "id": "02-callable-force-list",
+      "disposition": "covered_gap",
+      "semantic_family": "value-sensitive force_list callable",
+      "hidden_reference": null,
+      "reference_note": "novel",
+      "native_blind_and_replayed_classification": "survived",
+      "line_hits_baseline_mutant_restored": [
+        7,
+        7,
+        7
+      ],
+      "mutant_assertion_failures": 0,
+      "independent_alternate_oracle_values": [
+        {
+          "team": {
+            "city": "Rome",
+            "name": [
+              "Delta"
+            ]
+          }
+        },
+        {
+          "team": {
+            "city": "Rome",
+            "name": "Delta"
+          }
+        },
+        {
+          "team": {
+            "city": "Rome",
+            "name": [
+              "Delta"
+            ]
+          }
+        }
+      ],
+      "receipt": "reproductions/02-callable-force-list/reproduction-receipt.json"
+    },
+    {
+      "id": "03-comment-key",
+      "disposition": "covered_gap",
+      "semantic_family": "configured comment key",
+      "hidden_reference": "R01",
+      "reference_note": "hidden family recovered, different edit",
+      "native_blind_and_replayed_classification": "survived",
+      "line_hits_baseline_mutant_restored": [
+        39,
+        39,
+        39
+      ],
+      "mutant_assertion_failures": 0,
+      "independent_alternate_oracle_values": [
+        {
+          "outer": {
+            "inner": "ok",
+            "memo": "important"
+          }
+        },
+        {
+          "outer": {
+            "#comment": "important",
+            "inner": "ok"
+          }
+        },
+        {
+          "outer": {
+            "inner": "ok",
+            "memo": "important"
+          }
+        }
+      ],
+      "receipt": "reproductions/03-comment-key/reproduction-receipt.json"
+    },
+    {
+      "id": "04-stream-return",
+      "disposition": "covered_gap",
+      "semantic_family": "successful streaming final return",
+      "hidden_reference": null,
+      "reference_note": "novel",
+      "native_blind_and_replayed_classification": "survived",
+      "line_hits_baseline_mutant_restored": [
+        37,
+        37,
+        37
+      ],
+      "mutant_assertion_failures": 0,
+      "independent_alternate_oracle_values": [
+        {
+          "items": [
+            "5",
+            "9"
+          ],
+          "return": null
+        },
+        {
+          "items": [
+            "5",
+            "9"
+          ],
+          "return": {}
+        },
+        {
+          "items": [
+            "5",
+            "9"
+          ],
+          "return": null
+        }
+      ],
+      "receipt": "reproductions/04-stream-return/reproduction-receipt.json"
+    },
+    {
+      "id": "05-stream-falsey",
+      "disposition": "covered_gap",
+      "semantic_family": "false-ish callback cancellation",
+      "hidden_reference": null,
+      "reference_note": "novel",
+      "native_blind_and_replayed_classification": "survived",
+      "line_hits_baseline_mutant_restored": [
+        8,
+        8,
+        8
+      ],
+      "mutant_assertion_failures": 0,
+      "independent_alternate_oracle_values": [
+        {
+          "items": [
+            "keep"
+          ],
+          "status": "interrupted"
+        },
+        {
+          "items": [
+            "keep",
+            "later"
+          ],
+          "status": "returned"
+        },
+        {
+          "items": [
+            "keep"
+          ],
+          "status": "interrupted"
+        }
+      ],
+      "receipt": "reproductions/05-stream-falsey/reproduction-receipt.json"
+    },
+    {
+      "id": "06-namespace-separator",
+      "disposition": "covered_gap",
+      "semantic_family": "mapped namespace separator",
+      "hidden_reference": "R02",
+      "reference_note": "hidden family recovered, same edit",
+      "native_blind_and_replayed_classification": "survived",
+      "line_hits_baseline_mutant_restored": [
+        5,
+        5,
+        5
+      ],
+      "mutant_assertion_failures": 0,
+      "independent_alternate_oracle_values": [
+        {
+          "a": {
+            "n~entry": "inside"
+          }
+        },
+        {
+          "a": {
+            "n:entry": "inside"
+          }
+        },
+        {
+          "a": {
+            "n~entry": "inside"
+          }
+        }
+      ],
+      "receipt": "reproductions/06-namespace-separator/reproduction-receipt.json"
+    },
+    {
+      "id": "07-byte-encoding",
+      "disposition": "covered_gap",
+      "semantic_family": "explicit byte-encoding override",
+      "hidden_reference": null,
+      "reference_note": "novel; explicit Expat semantics",
+      "native_blind_and_replayed_classification": "survived",
+      "line_hits_baseline_mutant_restored": [
+        39,
+        39,
+        39
+      ],
+      "mutant_assertion_failures": 0,
+      "independent_alternate_oracle_values": [
+        {
+          "name": "piñata"
+        },
+        {
+          "name": "piÃ±ata"
+        },
+        {
+          "name": "piñata"
+        }
+      ],
+      "receipt": "reproductions/07-byte-encoding/reproduction-receipt.json"
+    },
+    {
+      "id": "08-attribute-path",
+      "disposition": "covered_gap",
+      "semantic_family": "attribute postprocessor containing-element path",
+      "hidden_reference": null,
+      "reference_note": "novel; general path API plus source and existing attribute test",
+      "native_blind_and_replayed_classification": "survived",
+      "line_hits_baseline_mutant_restored": [
+        1,
+        1,
+        1
+      ],
+      "mutant_assertion_failures": 0,
+      "independent_alternate_oracle_values": [
+        {
+          "db": {
+            "group": {
+              "record": {
+                "@record_id": "17"
+              }
+            }
+          }
+        },
+        {
+          "db": {
+            "group": {
+              "record": {
+                "@id": "17"
+              }
+            }
+          }
+        },
+        {
+          "db": {
+            "group": {
+              "record": {
+                "@record_id": "17"
+              }
+            }
+          }
+        }
+      ],
+      "receipt": "reproductions/08-attribute-path/reproduction-receipt.json"
+    }
+  ],
+  "limits": [
+    "Scoped test module only, not all package behavior",
+    "Manual agent-directed mutation and oracle selection, not automatic discovery",
+    "No end-to-end XML verifier/engine bridge exercised",
+    "Line reach is not propagation; primary result requires divergent independent oracles",
+    "No comparison group, exhaustive mutation score, arbitrary repository layout or general correctness claim",
+    "Independent reviewer replay validates observed outputs, not secure attestation"
+  ],
+  "reviewer_reproduction_receipt": "reproductions/summary.json"
+}
