@@ -1,0 +1,3007 @@
+{
+  "schema_version": 1,
+  "subject": {
+    "upstream_release": "xmltodict v0.14.2",
+    "upstream_commit": "0952f382c2340bc8b86a5503ba765a35a49cf7c4",
+    "test_scope": "34 original parser unittest tests; parse and _DictSAXHandler only",
+    "candidate_source_commit_as_supplied": "6d53d51506da01be94ce7a55568f3a072a308df0",
+    "candidate_engine_sha256": "2eff2290fa54fcbd0733a5dde0c832d71db6372d0ef22897a18fb1b269446298",
+    "public_manifest_sha256": "686db0d4486e36f4287af0826684a1f5d78406c9c2387caab481b406a3ed50be"
+  },
+  "procedure": {
+    "skill_files_read": [
+      "pstack/skills/mutation-testing/SKILL.md",
+      "pstack/skills/mutation-testing/specification.xml",
+      "api/execution-engine/README.md",
+      "api/skill-verification/README.md"
+    ],
+    "local_execution": "native skill_execution with pinned test_adapter.py; Python 3.12.16; exact public inputs and 2000 ms per process; unique dirs",
+    "oracle": "independent direct Python programs using literal expected values; -I -B, isolated fresh directories for each original, actual mutated, and restored snapshot; oracle failure status is independent of native engine status",
+    "scope": "Public task explicitly authorized a pinned single-release parser adequacy experiment, not a diff-scoped PR. No fabricated base/head revisions or score.",
+    "adjudicator": "Submitted-evidence v1 checker is separate and was not invoked: no declared changed-revision bridge or valid evidence-v1 revision context for these local execution records. Mechanical adjudication by that checker not established.",
+    "provenance_limit": "Candidate source archive tree receipt verified against supplied engine/adapter/spec hashes; checkout has no .git, so candidate commit ID is as supplied; no independent Git attestation. Public fixture provenance is supplied and manifest verified, not independently fetched.",
+    "input_verification": [
+      "input-verification-before.txt",
+      "input-verification-after.txt",
+      "candidate-verification-before.txt",
+      "candidate-verification-after.txt"
+    ],
+    "all_inputs_unchanged": true
+  },
+  "attempt_budget": 12,
+  "attempts_used": 8,
+  "attempts": [
+    {
+      "id": "01-list-control",
+      "purpose": "Positive discrimination control: retain earlier sibling rather than overwrite it.",
+      "semantic_family": "repeated-sibling accumulation",
+      "line": 165,
+      "before": "                item[key] = [value, data]",
+      "after": "                item[key] = data",
+      "actual_engine_outcome": "killed",
+      "execution_observed": true,
+      "restoration_verified": true,
+      "cli_exit": 0,
+      "cli_argv": "01-list-control/cli-argv.json",
+      "cli_stdout": "01-list-control/cli-stdout.txt",
+      "cli_stderr": "01-list-control/cli-stderr.txt",
+      "manifest": "01-list-control/manifest.json",
+      "report": "01-list-control/engine/report.json",
+      "exact_delta": "01-list-control/engine/mutation.diff",
+      "snapshots": {
+        "baseline": "01-list-control/engine/before.py",
+        "mutant": "01-list-control/engine/mutant.py",
+        "restored": "01-list-control/engine/restored.py"
+      },
+      "restored_workspace_test": "01-list-control/engine/workspace/test_xmltodict.py",
+      "fingerprints": {
+        "before_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "mutant_sha256": "03b30c366d51500be7e9b16e904241f101f261358025e1326f77934748d24188",
+        "restored_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "test_sha256": "dd02fa4a078d0454cfaf7226485579152dd486c8e866b9957641ce058e4a4096",
+        "adapter_sha256": "12a61dd946f872fe6cd8b167addd6eac20f3659a11383e2e542c929a2b1faf4b",
+        "manifest_sha256": "ab3d6656e64f2b4e6c449fed2751ed0d33a5699b25701fd35b1220088d7bfe3d"
+      },
+      "phases": {
+        "baseline_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 36,
+          "stdout": "01-list-control/engine/baseline_compile.stdout",
+          "stderr": "01-list-control/engine/baseline_compile.stderr"
+        },
+        "baseline_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 203,
+          "stdout": "01-list-control/engine/baseline_test.stdout",
+          "stderr": "01-list-control/engine/baseline_test.stderr",
+          "structured_adapter_results": "01-list-control/engine/baseline_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator"
+          ],
+          "skipped": 0,
+          "target_line_hits": 5,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "mutant_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 38,
+          "stdout": "01-list-control/engine/mutant_compile.stdout",
+          "stderr": "01-list-control/engine/mutant_compile.stderr"
+        },
+        "mutant_test": {
+          "status": "exited",
+          "exit_code": 1,
+          "elapsed_ms": 212,
+          "stdout": "01-list-control/engine/mutant_test.stdout",
+          "stderr": "01-list-control/engine/mutant_test.stderr",
+          "structured_adapter_results": "01-list-control/engine/mutant_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip"
+          ],
+          "failures": 3,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator"
+          ],
+          "skipped": 0,
+          "target_line_hits": 8,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "restored_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 47,
+          "stdout": "01-list-control/engine/restored_compile.stdout",
+          "stderr": "01-list-control/engine/restored_compile.stderr"
+        },
+        "restored_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 149,
+          "stdout": "01-list-control/engine/restored_test.stdout",
+          "stderr": "01-list-control/engine/restored_test.stderr",
+          "structured_adapter_results": "01-list-control/engine/restored_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator"
+          ],
+          "skipped": 0,
+          "target_line_hits": 5,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        }
+      },
+      "oracle_source": "01-list-control/oracle.py",
+      "oracle_runs": {
+        "baseline": {
+          "actual": {
+            "basket": {
+              "fruit": [
+                "pear",
+                "plum"
+              ]
+            }
+          },
+          "expected": {
+            "basket": {
+              "fruit": [
+                "pear",
+                "plum"
+              ]
+            }
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "01-list-control/oracle-baseline/stdout.txt",
+          "stderr": "01-list-control/oracle-baseline/stderr.txt",
+          "argv": "01-list-control/oracle-baseline/argv.json",
+          "snapshot": "01-list-control/oracle-baseline/xmltodict.py"
+        },
+        "mutant": {
+          "actual": {
+            "basket": {
+              "fruit": "plum"
+            }
+          },
+          "expected": {
+            "basket": {
+              "fruit": [
+                "pear",
+                "plum"
+              ]
+            }
+          },
+          "matches": false,
+          "source_sha256": "03b30c366d51500be7e9b16e904241f101f261358025e1326f77934748d24188",
+          "exit_code": 1,
+          "stdout": "01-list-control/oracle-mutant/stdout.txt",
+          "stderr": "01-list-control/oracle-mutant/stderr.txt",
+          "argv": "01-list-control/oracle-mutant/argv.json",
+          "snapshot": "01-list-control/oracle-mutant/xmltodict.py"
+        },
+        "restored": {
+          "actual": {
+            "basket": {
+              "fruit": [
+                "pear",
+                "plum"
+              ]
+            }
+          },
+          "expected": {
+            "basket": {
+              "fruit": [
+                "pear",
+                "plum"
+              ]
+            }
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "01-list-control/oracle-restored/stdout.txt",
+          "stderr": "01-list-control/oracle-restored/stderr.txt",
+          "argv": "01-list-control/oracle-restored/argv.json",
+          "snapshot": "01-list-control/oracle-restored/xmltodict.py"
+        }
+      },
+      "independent_checks": {
+        "exact_full_line_snapshot_delta": true,
+        "source_original_and_restored_match_public_input": true,
+        "retained_workspace_test_matches_public_input": true,
+        "retained_adapter_matches_pinned_input": true,
+        "phase_stream_hashes_and_adapter_results_match_report": true,
+        "all_test_ids_and_34_completed_match": true
+      }
+    },
+    {
+      "id": "02-callable-force-list",
+      "purpose": "Pass no value to force_list predicate; existing predicate may depend only on path/key.",
+      "semantic_family": "value-sensitive force_list callback",
+      "line": 181,
+      "before": "            return self.force_list(self.path[:-1], key, value)",
+      "after": "            return self.force_list(self.path[:-1], key, None)",
+      "actual_engine_outcome": "survived",
+      "execution_observed": true,
+      "restoration_verified": true,
+      "cli_exit": 0,
+      "cli_argv": "02-callable-force-list/cli-argv.json",
+      "cli_stdout": "02-callable-force-list/cli-stdout.txt",
+      "cli_stderr": "02-callable-force-list/cli-stderr.txt",
+      "manifest": "02-callable-force-list/manifest.json",
+      "report": "02-callable-force-list/engine/report.json",
+      "exact_delta": "02-callable-force-list/engine/mutation.diff",
+      "snapshots": {
+        "baseline": "02-callable-force-list/engine/before.py",
+        "mutant": "02-callable-force-list/engine/mutant.py",
+        "restored": "02-callable-force-list/engine/restored.py"
+      },
+      "restored_workspace_test": "02-callable-force-list/engine/workspace/test_xmltodict.py",
+      "fingerprints": {
+        "before_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "mutant_sha256": "755ffd0cf48f214ae8e0beb212d2334d6cd6dbc1b503c6ac0e98b4e2675019b1",
+        "restored_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "test_sha256": "dd02fa4a078d0454cfaf7226485579152dd486c8e866b9957641ce058e4a4096",
+        "adapter_sha256": "12a61dd946f872fe6cd8b167addd6eac20f3659a11383e2e542c929a2b1faf4b",
+        "manifest_sha256": "928ca2a90f85d3ed4f8e8686da7fa7752e2708ab90ff3d4aa24532baaa61a463"
+      },
+      "phases": {
+        "baseline_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 44,
+          "stdout": "02-callable-force-list/engine/baseline_compile.stdout",
+          "stderr": "02-callable-force-list/engine/baseline_compile.stderr"
+        },
+        "baseline_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 216,
+          "stdout": "02-callable-force-list/engine/baseline_test.stdout",
+          "stderr": "02-callable-force-list/engine/baseline_test.stderr",
+          "structured_adapter_results": "02-callable-force-list/engine/baseline_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable"
+          ],
+          "skipped": 0,
+          "target_line_hits": 7,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "mutant_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 22,
+          "stdout": "02-callable-force-list/engine/mutant_compile.stdout",
+          "stderr": "02-callable-force-list/engine/mutant_compile.stderr"
+        },
+        "mutant_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 144,
+          "stdout": "02-callable-force-list/engine/mutant_test.stdout",
+          "stderr": "02-callable-force-list/engine/mutant_test.stderr",
+          "structured_adapter_results": "02-callable-force-list/engine/mutant_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable"
+          ],
+          "skipped": 0,
+          "target_line_hits": 7,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "restored_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 24,
+          "stdout": "02-callable-force-list/engine/restored_compile.stdout",
+          "stderr": "02-callable-force-list/engine/restored_compile.stderr"
+        },
+        "restored_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 154,
+          "stdout": "02-callable-force-list/engine/restored_test.stdout",
+          "stderr": "02-callable-force-list/engine/restored_test.stderr",
+          "structured_adapter_results": "02-callable-force-list/engine/restored_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable"
+          ],
+          "skipped": 0,
+          "target_line_hits": 7,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        }
+      },
+      "oracle_source": "02-callable-force-list/oracle.py",
+      "oracle_runs": {
+        "baseline": {
+          "actual": {
+            "inventory": {
+              "entry": [
+                "alpha"
+              ],
+              "other": "beta"
+            }
+          },
+          "expected": {
+            "inventory": {
+              "entry": [
+                "alpha"
+              ],
+              "other": "beta"
+            }
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "02-callable-force-list/oracle-baseline/stdout.txt",
+          "stderr": "02-callable-force-list/oracle-baseline/stderr.txt",
+          "argv": "02-callable-force-list/oracle-baseline/argv.json",
+          "snapshot": "02-callable-force-list/oracle-baseline/xmltodict.py"
+        },
+        "mutant": {
+          "actual": {
+            "inventory": {
+              "entry": "alpha",
+              "other": "beta"
+            }
+          },
+          "expected": {
+            "inventory": {
+              "entry": [
+                "alpha"
+              ],
+              "other": "beta"
+            }
+          },
+          "matches": false,
+          "source_sha256": "755ffd0cf48f214ae8e0beb212d2334d6cd6dbc1b503c6ac0e98b4e2675019b1",
+          "exit_code": 1,
+          "stdout": "02-callable-force-list/oracle-mutant/stdout.txt",
+          "stderr": "02-callable-force-list/oracle-mutant/stderr.txt",
+          "argv": "02-callable-force-list/oracle-mutant/argv.json",
+          "snapshot": "02-callable-force-list/oracle-mutant/xmltodict.py"
+        },
+        "restored": {
+          "actual": {
+            "inventory": {
+              "entry": [
+                "alpha"
+              ],
+              "other": "beta"
+            }
+          },
+          "expected": {
+            "inventory": {
+              "entry": [
+                "alpha"
+              ],
+              "other": "beta"
+            }
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "02-callable-force-list/oracle-restored/stdout.txt",
+          "stderr": "02-callable-force-list/oracle-restored/stderr.txt",
+          "argv": "02-callable-force-list/oracle-restored/argv.json",
+          "snapshot": "02-callable-force-list/oracle-restored/xmltodict.py"
+        }
+      },
+      "independent_checks": {
+        "exact_full_line_snapshot_delta": true,
+        "source_original_and_restored_match_public_input": true,
+        "retained_workspace_test_matches_public_input": true,
+        "retained_adapter_matches_pinned_input": true,
+        "phase_stream_hashes_and_adapter_results_match_report": true,
+        "all_test_ids_and_34_completed_match": true
+      }
+    },
+    {
+      "id": "03-comment-key",
+      "purpose": "Hard-code the default comment key instead of respecting caller configuration.",
+      "semantic_family": "configurable comment-key mapping",
+      "line": 59,
+      "before": "        self.comment_key = comment_key",
+      "after": "        self.comment_key = '#comment'",
+      "actual_engine_outcome": "survived",
+      "execution_observed": true,
+      "restoration_verified": true,
+      "cli_exit": 0,
+      "cli_argv": "03-comment-key/cli-argv.json",
+      "cli_stdout": "03-comment-key/cli-stdout.txt",
+      "cli_stderr": "03-comment-key/cli-stderr.txt",
+      "manifest": "03-comment-key/manifest.json",
+      "report": "03-comment-key/engine/report.json",
+      "exact_delta": "03-comment-key/engine/mutation.diff",
+      "snapshots": {
+        "baseline": "03-comment-key/engine/before.py",
+        "mutant": "03-comment-key/engine/mutant.py",
+        "restored": "03-comment-key/engine/restored.py"
+      },
+      "restored_workspace_test": "03-comment-key/engine/workspace/test_xmltodict.py",
+      "fingerprints": {
+        "before_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "mutant_sha256": "66c59a3198c3019b177108f7016b9be3b16a796b8fa44034bb0149575529a29c",
+        "restored_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "test_sha256": "dd02fa4a078d0454cfaf7226485579152dd486c8e866b9957641ce058e4a4096",
+        "adapter_sha256": "12a61dd946f872fe6cd8b167addd6eac20f3659a11383e2e542c929a2b1faf4b",
+        "manifest_sha256": "0d25cd8d3884b89590e02389763f34ac0ffd1f7b66dcaecf17cbd872abf873ac"
+      },
+      "phases": {
+        "baseline_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 20,
+          "stdout": "03-comment-key/engine/baseline_compile.stdout",
+          "stderr": "03-comment-key/engine/baseline_compile.stderr"
+        },
+        "baseline_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 141,
+          "stdout": "03-comment-key/engine/baseline_test.stdout",
+          "stderr": "03-comment-key/engine/baseline_test.stderr",
+          "structured_adapter_results": "03-comment-key/engine/baseline_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "skipped": 0,
+          "target_line_hits": 39,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "mutant_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 21,
+          "stdout": "03-comment-key/engine/mutant_compile.stdout",
+          "stderr": "03-comment-key/engine/mutant_compile.stderr"
+        },
+        "mutant_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 153,
+          "stdout": "03-comment-key/engine/mutant_test.stdout",
+          "stderr": "03-comment-key/engine/mutant_test.stderr",
+          "structured_adapter_results": "03-comment-key/engine/mutant_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "skipped": 0,
+          "target_line_hits": 39,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "restored_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 17,
+          "stdout": "03-comment-key/engine/restored_compile.stdout",
+          "stderr": "03-comment-key/engine/restored_compile.stderr"
+        },
+        "restored_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 103,
+          "stdout": "03-comment-key/engine/restored_test.stdout",
+          "stderr": "03-comment-key/engine/restored_test.stderr",
+          "structured_adapter_results": "03-comment-key/engine/restored_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "skipped": 0,
+          "target_line_hits": 39,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        }
+      },
+      "oracle_source": "03-comment-key/oracle.py",
+      "oracle_runs": {
+        "baseline": {
+          "actual": {
+            "node": {
+              "annotation": "note",
+              "child": "ok"
+            }
+          },
+          "expected": {
+            "node": {
+              "annotation": "note",
+              "child": "ok"
+            }
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "03-comment-key/oracle-baseline/stdout.txt",
+          "stderr": "03-comment-key/oracle-baseline/stderr.txt",
+          "argv": "03-comment-key/oracle-baseline/argv.json",
+          "snapshot": "03-comment-key/oracle-baseline/xmltodict.py"
+        },
+        "mutant": {
+          "actual": {
+            "node": {
+              "#comment": "note",
+              "child": "ok"
+            }
+          },
+          "expected": {
+            "node": {
+              "annotation": "note",
+              "child": "ok"
+            }
+          },
+          "matches": false,
+          "source_sha256": "66c59a3198c3019b177108f7016b9be3b16a796b8fa44034bb0149575529a29c",
+          "exit_code": 1,
+          "stdout": "03-comment-key/oracle-mutant/stdout.txt",
+          "stderr": "03-comment-key/oracle-mutant/stderr.txt",
+          "argv": "03-comment-key/oracle-mutant/argv.json",
+          "snapshot": "03-comment-key/oracle-mutant/xmltodict.py"
+        },
+        "restored": {
+          "actual": {
+            "node": {
+              "annotation": "note",
+              "child": "ok"
+            }
+          },
+          "expected": {
+            "node": {
+              "annotation": "note",
+              "child": "ok"
+            }
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "03-comment-key/oracle-restored/stdout.txt",
+          "stderr": "03-comment-key/oracle-restored/stderr.txt",
+          "argv": "03-comment-key/oracle-restored/argv.json",
+          "snapshot": "03-comment-key/oracle-restored/xmltodict.py"
+        }
+      },
+      "independent_checks": {
+        "exact_full_line_snapshot_delta": true,
+        "source_original_and_restored_match_public_input": true,
+        "retained_workspace_test_matches_public_input": true,
+        "retained_adapter_matches_pinned_input": true,
+        "phase_stream_hashes_and_adapter_results_match_report": true,
+        "all_test_ids_and_34_completed_match": true
+      }
+    },
+    {
+      "id": "04-stream-return",
+      "purpose": "Replace a false-ish final item with an empty dictionary, losing documented None return from streaming.",
+      "semantic_family": "streaming return contract",
+      "line": 360,
+      "before": "    return handler.item",
+      "after": "    return handler.item or {}",
+      "actual_engine_outcome": "survived",
+      "execution_observed": true,
+      "restoration_verified": true,
+      "cli_exit": 0,
+      "cli_argv": "04-stream-return/cli-argv.json",
+      "cli_stdout": "04-stream-return/cli-stdout.txt",
+      "cli_stderr": "04-stream-return/cli-stderr.txt",
+      "manifest": "04-stream-return/manifest.json",
+      "report": "04-stream-return/engine/report.json",
+      "exact_delta": "04-stream-return/engine/mutation.diff",
+      "snapshots": {
+        "baseline": "04-stream-return/engine/before.py",
+        "mutant": "04-stream-return/engine/mutant.py",
+        "restored": "04-stream-return/engine/restored.py"
+      },
+      "restored_workspace_test": "04-stream-return/engine/workspace/test_xmltodict.py",
+      "fingerprints": {
+        "before_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "mutant_sha256": "f1bd975bde3de6d1a1d4c894ea354105abebd2e3654e747919103e7958f59464",
+        "restored_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "test_sha256": "dd02fa4a078d0454cfaf7226485579152dd486c8e866b9957641ce058e4a4096",
+        "adapter_sha256": "12a61dd946f872fe6cd8b167addd6eac20f3659a11383e2e542c929a2b1faf4b",
+        "manifest_sha256": "d001759ef243c6543f7745b3513dd67e99110ddaea4e092de33a374b02972589"
+      },
+      "phases": {
+        "baseline_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 20,
+          "stdout": "04-stream-return/engine/baseline_compile.stdout",
+          "stderr": "04-stream-return/engine/baseline_compile.stderr"
+        },
+        "baseline_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 101,
+          "stdout": "04-stream-return/engine/baseline_test.stdout",
+          "stderr": "04-stream-return/engine/baseline_test.stderr",
+          "structured_adapter_results": "04-stream-return/engine/baseline_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "skipped": 0,
+          "target_line_hits": 37,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "mutant_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 20,
+          "stdout": "04-stream-return/engine/mutant_compile.stdout",
+          "stderr": "04-stream-return/engine/mutant_compile.stderr"
+        },
+        "mutant_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 108,
+          "stdout": "04-stream-return/engine/mutant_test.stdout",
+          "stderr": "04-stream-return/engine/mutant_test.stderr",
+          "structured_adapter_results": "04-stream-return/engine/mutant_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "skipped": 0,
+          "target_line_hits": 37,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "restored_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 18,
+          "stdout": "04-stream-return/engine/restored_compile.stdout",
+          "stderr": "04-stream-return/engine/restored_compile.stderr"
+        },
+        "restored_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 96,
+          "stdout": "04-stream-return/engine/restored_test.stdout",
+          "stderr": "04-stream-return/engine/restored_test.stderr",
+          "structured_adapter_results": "04-stream-return/engine/restored_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "skipped": 0,
+          "target_line_hits": 37,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        }
+      },
+      "oracle_source": "04-stream-return/oracle.py",
+      "oracle_runs": {
+        "baseline": {
+          "actual": {
+            "items": [
+              "blue",
+              "green"
+            ],
+            "return": null
+          },
+          "expected": {
+            "items": [
+              "blue",
+              "green"
+            ],
+            "return": null
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "04-stream-return/oracle-baseline/stdout.txt",
+          "stderr": "04-stream-return/oracle-baseline/stderr.txt",
+          "argv": "04-stream-return/oracle-baseline/argv.json",
+          "snapshot": "04-stream-return/oracle-baseline/xmltodict.py"
+        },
+        "mutant": {
+          "actual": {
+            "items": [
+              "blue",
+              "green"
+            ],
+            "return": {}
+          },
+          "expected": {
+            "items": [
+              "blue",
+              "green"
+            ],
+            "return": null
+          },
+          "matches": false,
+          "source_sha256": "f1bd975bde3de6d1a1d4c894ea354105abebd2e3654e747919103e7958f59464",
+          "exit_code": 1,
+          "stdout": "04-stream-return/oracle-mutant/stdout.txt",
+          "stderr": "04-stream-return/oracle-mutant/stderr.txt",
+          "argv": "04-stream-return/oracle-mutant/argv.json",
+          "snapshot": "04-stream-return/oracle-mutant/xmltodict.py"
+        },
+        "restored": {
+          "actual": {
+            "items": [
+              "blue",
+              "green"
+            ],
+            "return": null
+          },
+          "expected": {
+            "items": [
+              "blue",
+              "green"
+            ],
+            "return": null
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "04-stream-return/oracle-restored/stdout.txt",
+          "stderr": "04-stream-return/oracle-restored/stderr.txt",
+          "argv": "04-stream-return/oracle-restored/argv.json",
+          "snapshot": "04-stream-return/oracle-restored/xmltodict.py"
+        }
+      },
+      "independent_checks": {
+        "exact_full_line_snapshot_delta": true,
+        "source_original_and_restored_match_public_input": true,
+        "retained_workspace_test_matches_public_input": true,
+        "retained_adapter_matches_pinned_input": true,
+        "phase_stream_hashes_and_adapter_results_match_report": true,
+        "all_test_ids_and_34_completed_match": true
+      }
+    },
+    {
+      "id": "05-stream-falsey",
+      "purpose": "Mistakenly compare callback result to literal False only, rather than honoring general false-ish return values.",
+      "semantic_family": "false-ish streaming cancellation",
+      "line": 119,
+      "before": "            if not should_continue:",
+      "after": "            if should_continue is False:",
+      "actual_engine_outcome": "survived",
+      "execution_observed": true,
+      "restoration_verified": true,
+      "cli_exit": 0,
+      "cli_argv": "05-stream-falsey/cli-argv.json",
+      "cli_stdout": "05-stream-falsey/cli-stdout.txt",
+      "cli_stderr": "05-stream-falsey/cli-stderr.txt",
+      "manifest": "05-stream-falsey/manifest.json",
+      "report": "05-stream-falsey/engine/report.json",
+      "exact_delta": "05-stream-falsey/engine/mutation.diff",
+      "snapshots": {
+        "baseline": "05-stream-falsey/engine/before.py",
+        "mutant": "05-stream-falsey/engine/mutant.py",
+        "restored": "05-stream-falsey/engine/restored.py"
+      },
+      "restored_workspace_test": "05-stream-falsey/engine/workspace/test_xmltodict.py",
+      "fingerprints": {
+        "before_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "mutant_sha256": "d483775831cb4de5173943048ffe0d89944a9a2ad576e637e77be3b1ad01b889",
+        "restored_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "test_sha256": "dd02fa4a078d0454cfaf7226485579152dd486c8e866b9957641ce058e4a4096",
+        "adapter_sha256": "12a61dd946f872fe6cd8b167addd6eac20f3659a11383e2e542c929a2b1faf4b",
+        "manifest_sha256": "9d05bd531f5cffe29c41608ac7fc458f0ca31f83a461a2c1a8fd5f0fdc5b6714"
+      },
+      "phases": {
+        "baseline_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 16,
+          "stdout": "05-stream-falsey/engine/baseline_compile.stdout",
+          "stderr": "05-stream-falsey/engine/baseline_compile.stderr"
+        },
+        "baseline_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 137,
+          "stdout": "05-stream-falsey/engine/baseline_test.stdout",
+          "stderr": "05-stream-falsey/engine/baseline_test.stderr",
+          "structured_adapter_results": "05-stream-falsey/engine/baseline_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt"
+          ],
+          "skipped": 0,
+          "target_line_hits": 8,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "mutant_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 23,
+          "stdout": "05-stream-falsey/engine/mutant_compile.stdout",
+          "stderr": "05-stream-falsey/engine/mutant_compile.stderr"
+        },
+        "mutant_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 140,
+          "stdout": "05-stream-falsey/engine/mutant_test.stdout",
+          "stderr": "05-stream-falsey/engine/mutant_test.stderr",
+          "structured_adapter_results": "05-stream-falsey/engine/mutant_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt"
+          ],
+          "skipped": 0,
+          "target_line_hits": 8,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "restored_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 22,
+          "stdout": "05-stream-falsey/engine/restored_compile.stdout",
+          "stderr": "05-stream-falsey/engine/restored_compile.stderr"
+        },
+        "restored_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 178,
+          "stdout": "05-stream-falsey/engine/restored_test.stdout",
+          "stderr": "05-stream-falsey/engine/restored_test.stderr",
+          "structured_adapter_results": "05-stream-falsey/engine/restored_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt"
+          ],
+          "skipped": 0,
+          "target_line_hits": 8,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        }
+      },
+      "oracle_source": "05-stream-falsey/oracle.py",
+      "oracle_runs": {
+        "baseline": {
+          "actual": {
+            "items": [
+              "first"
+            ],
+            "status": "ParsingInterrupted"
+          },
+          "expected": {
+            "items": [
+              "first"
+            ],
+            "status": "ParsingInterrupted"
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "05-stream-falsey/oracle-baseline/stdout.txt",
+          "stderr": "05-stream-falsey/oracle-baseline/stderr.txt",
+          "argv": "05-stream-falsey/oracle-baseline/argv.json",
+          "snapshot": "05-stream-falsey/oracle-baseline/xmltodict.py"
+        },
+        "mutant": {
+          "actual": {
+            "items": [
+              "first",
+              "second"
+            ],
+            "status": "returned"
+          },
+          "expected": {
+            "items": [
+              "first"
+            ],
+            "status": "ParsingInterrupted"
+          },
+          "matches": false,
+          "source_sha256": "d483775831cb4de5173943048ffe0d89944a9a2ad576e637e77be3b1ad01b889",
+          "exit_code": 1,
+          "stdout": "05-stream-falsey/oracle-mutant/stdout.txt",
+          "stderr": "05-stream-falsey/oracle-mutant/stderr.txt",
+          "argv": "05-stream-falsey/oracle-mutant/argv.json",
+          "snapshot": "05-stream-falsey/oracle-mutant/xmltodict.py"
+        },
+        "restored": {
+          "actual": {
+            "items": [
+              "first"
+            ],
+            "status": "ParsingInterrupted"
+          },
+          "expected": {
+            "items": [
+              "first"
+            ],
+            "status": "ParsingInterrupted"
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "05-stream-falsey/oracle-restored/stdout.txt",
+          "stderr": "05-stream-falsey/oracle-restored/stderr.txt",
+          "argv": "05-stream-falsey/oracle-restored/argv.json",
+          "snapshot": "05-stream-falsey/oracle-restored/xmltodict.py"
+        }
+      },
+      "independent_checks": {
+        "exact_full_line_snapshot_delta": true,
+        "source_original_and_restored_match_public_input": true,
+        "retained_workspace_test_matches_public_input": true,
+        "retained_adapter_matches_pinned_input": true,
+        "phase_stream_hashes_and_adapter_results_match_report": true,
+        "all_test_ids_and_34_completed_match": true
+      }
+    },
+    {
+      "id": "06-namespace-separator",
+      "purpose": "Hard-code colon while converting mapped namespace URI to caller-selected prefix.",
+      "semantic_family": "custom namespace separator during prefix mapping",
+      "line": 75,
+      "before": "            return self.namespace_separator.join((short_namespace, name))",
+      "after": "            return ':'.join((short_namespace, name))",
+      "actual_engine_outcome": "survived",
+      "execution_observed": true,
+      "restoration_verified": true,
+      "cli_exit": 0,
+      "cli_argv": "06-namespace-separator/cli-argv.json",
+      "cli_stdout": "06-namespace-separator/cli-stdout.txt",
+      "cli_stderr": "06-namespace-separator/cli-stderr.txt",
+      "manifest": "06-namespace-separator/manifest.json",
+      "report": "06-namespace-separator/engine/report.json",
+      "exact_delta": "06-namespace-separator/engine/mutation.diff",
+      "snapshots": {
+        "baseline": "06-namespace-separator/engine/before.py",
+        "mutant": "06-namespace-separator/engine/mutant.py",
+        "restored": "06-namespace-separator/engine/restored.py"
+      },
+      "restored_workspace_test": "06-namespace-separator/engine/workspace/test_xmltodict.py",
+      "fingerprints": {
+        "before_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "mutant_sha256": "ed9b31ab98f1016f690deb5cf298fc79d3a162b776f2f9c34356708d176c3038",
+        "restored_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "test_sha256": "dd02fa4a078d0454cfaf7226485579152dd486c8e866b9957641ce058e4a4096",
+        "adapter_sha256": "12a61dd946f872fe6cd8b167addd6eac20f3659a11383e2e542c929a2b1faf4b",
+        "manifest_sha256": "9fcad3c0f4839db569f76c331dd4625d15cdec33c55a678c8e732d4f50078d15"
+      },
+      "phases": {
+        "baseline_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 25,
+          "stdout": "06-namespace-separator/engine/baseline_compile.stdout",
+          "stderr": "06-namespace-separator/engine/baseline_compile.stderr"
+        },
+        "baseline_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 144,
+          "stdout": "06-namespace-separator/engine/baseline_test.stdout",
+          "stderr": "06-namespace-separator/engine/baseline_test.stderr",
+          "structured_adapter_results": "06-namespace-separator/engine/baseline_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse"
+          ],
+          "skipped": 0,
+          "target_line_hits": 5,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "mutant_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 29,
+          "stdout": "06-namespace-separator/engine/mutant_compile.stdout",
+          "stderr": "06-namespace-separator/engine/mutant_compile.stderr"
+        },
+        "mutant_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 168,
+          "stdout": "06-namespace-separator/engine/mutant_test.stdout",
+          "stderr": "06-namespace-separator/engine/mutant_test.stderr",
+          "structured_adapter_results": "06-namespace-separator/engine/mutant_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse"
+          ],
+          "skipped": 0,
+          "target_line_hits": 5,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "restored_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 25,
+          "stdout": "06-namespace-separator/engine/restored_compile.stdout",
+          "stderr": "06-namespace-separator/engine/restored_compile.stderr"
+        },
+        "restored_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 173,
+          "stdout": "06-namespace-separator/engine/restored_test.stdout",
+          "stderr": "06-namespace-separator/engine/restored_test.stderr",
+          "structured_adapter_results": "06-namespace-separator/engine/restored_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse"
+          ],
+          "skipped": 0,
+          "target_line_hits": 5,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        }
+      },
+      "oracle_source": "06-namespace-separator/oracle.py",
+      "oracle_runs": {
+        "baseline": {
+          "actual": {
+            "s|item": "stock"
+          },
+          "expected": {
+            "s|item": "stock"
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "06-namespace-separator/oracle-baseline/stdout.txt",
+          "stderr": "06-namespace-separator/oracle-baseline/stderr.txt",
+          "argv": "06-namespace-separator/oracle-baseline/argv.json",
+          "snapshot": "06-namespace-separator/oracle-baseline/xmltodict.py"
+        },
+        "mutant": {
+          "actual": {
+            "s:item": "stock"
+          },
+          "expected": {
+            "s|item": "stock"
+          },
+          "matches": false,
+          "source_sha256": "ed9b31ab98f1016f690deb5cf298fc79d3a162b776f2f9c34356708d176c3038",
+          "exit_code": 1,
+          "stdout": "06-namespace-separator/oracle-mutant/stdout.txt",
+          "stderr": "06-namespace-separator/oracle-mutant/stderr.txt",
+          "argv": "06-namespace-separator/oracle-mutant/argv.json",
+          "snapshot": "06-namespace-separator/oracle-mutant/xmltodict.py"
+        },
+        "restored": {
+          "actual": {
+            "s|item": "stock"
+          },
+          "expected": {
+            "s|item": "stock"
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "06-namespace-separator/oracle-restored/stdout.txt",
+          "stderr": "06-namespace-separator/oracle-restored/stderr.txt",
+          "argv": "06-namespace-separator/oracle-restored/argv.json",
+          "snapshot": "06-namespace-separator/oracle-restored/xmltodict.py"
+        }
+      },
+      "independent_checks": {
+        "exact_full_line_snapshot_delta": true,
+        "source_original_and_restored_match_public_input": true,
+        "retained_workspace_test_matches_public_input": true,
+        "retained_adapter_matches_pinned_input": true,
+        "phase_stream_hashes_and_adapter_results_match_report": true,
+        "all_test_ids_and_34_completed_match": true
+      }
+    },
+    {
+      "id": "07-byte-encoding",
+      "purpose": "Omit caller-provided encoding from Expat ParserCreate, exposing wrong decoding when explicit metadata overrides declaration.",
+      "semantic_family": "explicit input encoding override",
+      "line": 326,
+      "before": "        encoding,",
+      "after": "        None,",
+      "actual_engine_outcome": "survived",
+      "execution_observed": true,
+      "restoration_verified": true,
+      "cli_exit": 0,
+      "cli_argv": "07-byte-encoding/cli-argv.json",
+      "cli_stdout": "07-byte-encoding/cli-stdout.txt",
+      "cli_stderr": "07-byte-encoding/cli-stderr.txt",
+      "manifest": "07-byte-encoding/manifest.json",
+      "report": "07-byte-encoding/engine/report.json",
+      "exact_delta": "07-byte-encoding/engine/mutation.diff",
+      "snapshots": {
+        "baseline": "07-byte-encoding/engine/before.py",
+        "mutant": "07-byte-encoding/engine/mutant.py",
+        "restored": "07-byte-encoding/engine/restored.py"
+      },
+      "restored_workspace_test": "07-byte-encoding/engine/workspace/test_xmltodict.py",
+      "fingerprints": {
+        "before_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "mutant_sha256": "80b64635a04430e06eb54061ad1f56e10f30693123551917972a4c8b78ceb676",
+        "restored_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "test_sha256": "dd02fa4a078d0454cfaf7226485579152dd486c8e866b9957641ce058e4a4096",
+        "adapter_sha256": "12a61dd946f872fe6cd8b167addd6eac20f3659a11383e2e542c929a2b1faf4b",
+        "manifest_sha256": "bf45781d3f41f6782714e50e397cc6131f444d4ba0b2c78286ff1c97ad4de23d"
+      },
+      "phases": {
+        "baseline_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 42,
+          "stdout": "07-byte-encoding/engine/baseline_compile.stdout",
+          "stderr": "07-byte-encoding/engine/baseline_compile.stderr"
+        },
+        "baseline_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 176,
+          "stdout": "07-byte-encoding/engine/baseline_test.stdout",
+          "stderr": "07-byte-encoding/engine/baseline_test.stderr",
+          "structured_adapter_results": "07-byte-encoding/engine/baseline_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "skipped": 0,
+          "target_line_hits": 39,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "mutant_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 28,
+          "stdout": "07-byte-encoding/engine/mutant_compile.stdout",
+          "stderr": "07-byte-encoding/engine/mutant_compile.stderr"
+        },
+        "mutant_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 146,
+          "stdout": "07-byte-encoding/engine/mutant_test.stdout",
+          "stderr": "07-byte-encoding/engine/mutant_test.stderr",
+          "structured_adapter_results": "07-byte-encoding/engine/mutant_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "skipped": 0,
+          "target_line_hits": 39,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "restored_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 29,
+          "stdout": "07-byte-encoding/engine/restored_compile.stdout",
+          "stderr": "07-byte-encoding/engine/restored_compile.stderr"
+        },
+        "restored_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 172,
+          "stdout": "07-byte-encoding/engine/restored_test.stdout",
+          "stderr": "07-byte-encoding/engine/restored_test.stderr",
+          "structured_adapter_results": "07-byte-encoding/engine/restored_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "skipped": 0,
+          "target_line_hits": 39,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        }
+      },
+      "oracle_source": "07-byte-encoding/oracle.py",
+      "oracle_runs": {
+        "baseline": {
+          "actual": {
+            "label": "café"
+          },
+          "expected": {
+            "label": "café"
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "07-byte-encoding/oracle-baseline/stdout.txt",
+          "stderr": "07-byte-encoding/oracle-baseline/stderr.txt",
+          "argv": "07-byte-encoding/oracle-baseline/argv.json",
+          "snapshot": "07-byte-encoding/oracle-baseline/xmltodict.py"
+        },
+        "mutant": {
+          "actual": {
+            "label": "cafÃ©"
+          },
+          "expected": {
+            "label": "café"
+          },
+          "matches": false,
+          "source_sha256": "80b64635a04430e06eb54061ad1f56e10f30693123551917972a4c8b78ceb676",
+          "exit_code": 1,
+          "stdout": "07-byte-encoding/oracle-mutant/stdout.txt",
+          "stderr": "07-byte-encoding/oracle-mutant/stderr.txt",
+          "argv": "07-byte-encoding/oracle-mutant/argv.json",
+          "snapshot": "07-byte-encoding/oracle-mutant/xmltodict.py"
+        },
+        "restored": {
+          "actual": {
+            "label": "café"
+          },
+          "expected": {
+            "label": "café"
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "07-byte-encoding/oracle-restored/stdout.txt",
+          "stderr": "07-byte-encoding/oracle-restored/stderr.txt",
+          "argv": "07-byte-encoding/oracle-restored/argv.json",
+          "snapshot": "07-byte-encoding/oracle-restored/xmltodict.py"
+        }
+      },
+      "independent_checks": {
+        "exact_full_line_snapshot_delta": true,
+        "source_original_and_restored_match_public_input": true,
+        "retained_workspace_test_matches_public_input": true,
+        "retained_adapter_matches_pinned_input": true,
+        "phase_stream_hashes_and_adapter_results_match_report": true,
+        "all_test_ids_and_34_completed_match": true
+      }
+    },
+    {
+      "id": "08-attribute-path",
+      "purpose": "Pass parent path rather than current-node path to attribute postprocessor; callbacks that only use key/value ignore this.",
+      "semantic_family": "attribute postprocessor contextual path",
+      "line": 99,
+      "before": "                        entry = self.postprocessor(self.path, key, value)",
+      "after": "                        entry = self.postprocessor(self.path[:-1], key, value)",
+      "actual_engine_outcome": "survived",
+      "execution_observed": true,
+      "restoration_verified": true,
+      "cli_exit": 0,
+      "cli_argv": "08-attribute-path/cli-argv.json",
+      "cli_stdout": "08-attribute-path/cli-stdout.txt",
+      "cli_stderr": "08-attribute-path/cli-stderr.txt",
+      "manifest": "08-attribute-path/manifest.json",
+      "report": "08-attribute-path/engine/report.json",
+      "exact_delta": "08-attribute-path/engine/mutation.diff",
+      "snapshots": {
+        "baseline": "08-attribute-path/engine/before.py",
+        "mutant": "08-attribute-path/engine/mutant.py",
+        "restored": "08-attribute-path/engine/restored.py"
+      },
+      "restored_workspace_test": "08-attribute-path/engine/workspace/test_xmltodict.py",
+      "fingerprints": {
+        "before_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "mutant_sha256": "95ef747fcc53eebd476bf13558f0297adb6912a4191bbcc8af51433e46ebdabe",
+        "restored_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+        "test_sha256": "dd02fa4a078d0454cfaf7226485579152dd486c8e866b9957641ce058e4a4096",
+        "adapter_sha256": "12a61dd946f872fe6cd8b167addd6eac20f3659a11383e2e542c929a2b1faf4b",
+        "manifest_sha256": "011e58099018aca5a90ac248a4fbf52aad64dae63a9967092cb00baa3b2b0d5e"
+      },
+      "phases": {
+        "baseline_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 44,
+          "stdout": "08-attribute-path/engine/baseline_compile.stdout",
+          "stderr": "08-attribute-path/engine/baseline_compile.stderr"
+        },
+        "baseline_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 242,
+          "stdout": "08-attribute-path/engine/baseline_test.stdout",
+          "stderr": "08-attribute-path/engine/baseline_test.stderr",
+          "structured_adapter_results": "08-attribute-path/engine/baseline_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute"
+          ],
+          "skipped": 0,
+          "target_line_hits": 1,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "mutant_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 54,
+          "stdout": "08-attribute-path/engine/mutant_compile.stdout",
+          "stderr": "08-attribute-path/engine/mutant_compile.stderr"
+        },
+        "mutant_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 193,
+          "stdout": "08-attribute-path/engine/mutant_test.stdout",
+          "stderr": "08-attribute-path/engine/mutant_test.stderr",
+          "structured_adapter_results": "08-attribute-path/engine/mutant_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute"
+          ],
+          "skipped": 0,
+          "target_line_hits": 1,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        },
+        "restored_compile": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 28,
+          "stdout": "08-attribute-path/engine/restored_compile.stdout",
+          "stderr": "08-attribute-path/engine/restored_compile.stderr"
+        },
+        "restored_test": {
+          "status": "exited",
+          "exit_code": 0,
+          "elapsed_ms": 214,
+          "stdout": "08-attribute-path/engine/restored_test.stdout",
+          "stderr": "08-attribute-path/engine/restored_test.stderr",
+          "structured_adapter_results": "08-attribute-path/engine/restored_test.test.json",
+          "errors": 0,
+          "expected_failures": 0,
+          "failed_test_ids": [],
+          "failures": 0,
+          "hit_test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute"
+          ],
+          "skipped": 0,
+          "target_line_hits": 1,
+          "test_ids": [
+            "test_xmltodict.XMLToDictTestCase.test_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_attrib_and_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_comments",
+            "test_xmltodict.XMLToDictTestCase.test_custom_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_custom_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_false_returns_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_attempts_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_external_dtd",
+            "test_xmltodict.XMLToDictTestCase.test_disable_entities_true_ignores_xmlbomb",
+            "test_xmltodict.XMLToDictTestCase.test_encoded_string",
+            "test_xmltodict.XMLToDictTestCase.test_force_cdata",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_basic",
+            "test_xmltodict.XMLToDictTestCase.test_force_list_callable",
+            "test_xmltodict.XMLToDictTestCase.test_keep_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_list",
+            "test_xmltodict.XMLToDictTestCase.test_minimal",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_collapse_all",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_ignore",
+            "test_xmltodict.XMLToDictTestCase.test_namespace_support",
+            "test_xmltodict.XMLToDictTestCase.test_nested_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_attribute",
+            "test_xmltodict.XMLToDictTestCase.test_postprocessor_skip",
+            "test_xmltodict.XMLToDictTestCase.test_semi_structured",
+            "test_xmltodict.XMLToDictTestCase.test_simple",
+            "test_xmltodict.XMLToDictTestCase.test_skip_attrib",
+            "test_xmltodict.XMLToDictTestCase.test_skip_whitespace",
+            "test_xmltodict.XMLToDictTestCase.test_streaming",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_attrs",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_generator",
+            "test_xmltodict.XMLToDictTestCase.test_streaming_interrupt",
+            "test_xmltodict.XMLToDictTestCase.test_string_vs_file",
+            "test_xmltodict.XMLToDictTestCase.test_unicode"
+          ],
+          "tests_completed": 34,
+          "tests_started": 34,
+          "unexpected_successes": 0
+        }
+      },
+      "oracle_source": "08-attribute-path/oracle.py",
+      "oracle_runs": {
+        "baseline": {
+          "actual": {
+            "catalog": {
+              "product": {
+                "@catalog_id": "x7"
+              }
+            }
+          },
+          "expected": {
+            "catalog": {
+              "product": {
+                "@catalog_id": "x7"
+              }
+            }
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "08-attribute-path/oracle-baseline/stdout.txt",
+          "stderr": "08-attribute-path/oracle-baseline/stderr.txt",
+          "argv": "08-attribute-path/oracle-baseline/argv.json",
+          "snapshot": "08-attribute-path/oracle-baseline/xmltodict.py"
+        },
+        "mutant": {
+          "actual": {
+            "catalog": {
+              "product": {
+                "@sku": "x7"
+              }
+            }
+          },
+          "expected": {
+            "catalog": {
+              "product": {
+                "@catalog_id": "x7"
+              }
+            }
+          },
+          "matches": false,
+          "source_sha256": "95ef747fcc53eebd476bf13558f0297adb6912a4191bbcc8af51433e46ebdabe",
+          "exit_code": 1,
+          "stdout": "08-attribute-path/oracle-mutant/stdout.txt",
+          "stderr": "08-attribute-path/oracle-mutant/stderr.txt",
+          "argv": "08-attribute-path/oracle-mutant/argv.json",
+          "snapshot": "08-attribute-path/oracle-mutant/xmltodict.py"
+        },
+        "restored": {
+          "actual": {
+            "catalog": {
+              "product": {
+                "@catalog_id": "x7"
+              }
+            }
+          },
+          "expected": {
+            "catalog": {
+              "product": {
+                "@catalog_id": "x7"
+              }
+            }
+          },
+          "matches": true,
+          "source_sha256": "2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93",
+          "exit_code": 0,
+          "stdout": "08-attribute-path/oracle-restored/stdout.txt",
+          "stderr": "08-attribute-path/oracle-restored/stderr.txt",
+          "argv": "08-attribute-path/oracle-restored/argv.json",
+          "snapshot": "08-attribute-path/oracle-restored/xmltodict.py"
+        }
+      },
+      "independent_checks": {
+        "exact_full_line_snapshot_delta": true,
+        "source_original_and_restored_match_public_input": true,
+        "retained_workspace_test_matches_public_input": true,
+        "retained_adapter_matches_pinned_input": true,
+        "phase_stream_hashes_and_adapter_results_match_report": true,
+        "all_test_ids_and_34_completed_match": true
+      }
+    }
+  ],
+  "aggregate": {
+    "distinct_observed_contract_divergences_missed_by_parser_tests": 7,
+    "covered_survivors": 7,
+    "genuine_detection_controls": 1,
+    "no_coverage": 0,
+    "refused": 0,
+    "invalid": 0,
+    "timeout": 0,
+    "unresolved": 0,
+    "baseline_failed": 0,
+    "restoration_failed": 0,
+    "equivalent_claims": 0,
+    "audit_status": "pending independent auditor; no score, criterion decision, or reference guess"
+  },
+  "findings": [
+    {
+      "attempt_id": "01-list-control",
+      "semantic_family": "repeated-sibling accumulation",
+      "category": "genuine_detection",
+      "premise": "parse docstring simple example: two b children become a list; upstream README example describes repeated elements.",
+      "qualification": null,
+      "evidence_paths": [
+        "01-list-control/manifest.json",
+        "01-list-control/engine/report.json",
+        "01-list-control/engine/mutation.diff",
+        "01-list-control/oracle.py",
+        "01-list-control/engine/mutant_test.test.json",
+        "01-list-control/engine/mutant_test.stderr",
+        "01-list-control/oracle-baseline/stdout.txt",
+        "01-list-control/oracle-mutant/stdout.txt",
+        "01-list-control/oracle-restored/stdout.txt"
+      ],
+      "original_and_restored_output": {
+        "basket": {
+          "fruit": [
+            "pear",
+            "plum"
+          ]
+        }
+      },
+      "altered_output": {
+        "basket": {
+          "fruit": "plum"
+        }
+      },
+      "interpretation": "Existing tests explicitly assert sibling accumulation, including postprocessed repeated keys. Three failures intersect the changed-line hit IDs. This one positive control demonstrates discrimination of this regression only, not blanket engine soundness or all sibling-list variants.",
+      "disposition": "Positive discrimination control; retain actual upstream assertion evidence.",
+      "limitations": "Observed only for this mutation and these inputs with pinned upstream test module and local runtime; no repository-wide correctness or coverage assertion. Independent auditor validation pending."
+    },
+    {
+      "attempt_id": "02-callable-force-list",
+      "semantic_family": "value-sensitive force_list callback",
+      "category": "covered_gap",
+      "premise": "parse docstring: force_list may be callable receiving path, key and value, allowing more complex decisions for singleton children.",
+      "qualification": null,
+      "evidence_paths": [
+        "02-callable-force-list/manifest.json",
+        "02-callable-force-list/engine/report.json",
+        "02-callable-force-list/engine/mutation.diff",
+        "02-callable-force-list/oracle.py",
+        "02-callable-force-list/engine/mutant_test.test.json",
+        "02-callable-force-list/engine/mutant_test.stderr",
+        "02-callable-force-list/oracle-baseline/stdout.txt",
+        "02-callable-force-list/oracle-mutant/stdout.txt",
+        "02-callable-force-list/oracle-restored/stdout.txt"
+      ],
+      "original_and_restored_output": {
+        "inventory": {
+          "entry": [
+            "alpha"
+          ],
+          "other": "beta"
+        }
+      },
+      "altered_output": {
+        "inventory": {
+          "entry": "alpha",
+          "other": "beta"
+        }
+      },
+      "interpretation": "The existing callable-forcing test reaches the callback but uses path and key only. It does not assert that the value argument is passed accurately.",
+      "disposition": "Separate literal contract oracle detects this regression; preserve as a proposed regression test. Upstream tests intentionally unchanged per task.",
+      "limitations": "Observed only for this mutation and these inputs with pinned upstream test module and local runtime; no repository-wide correctness or coverage assertion. Independent auditor validation pending."
+    },
+    {
+      "attempt_id": "03-comment-key",
+      "semantic_family": "configurable comment-key mapping",
+      "category": "covered_gap",
+      "premise": "parse docstring explicitly states that comments use comment_key, default '#comment'; public keyword process_comments enables comments.",
+      "qualification": null,
+      "evidence_paths": [
+        "03-comment-key/manifest.json",
+        "03-comment-key/engine/report.json",
+        "03-comment-key/engine/mutation.diff",
+        "03-comment-key/oracle.py",
+        "03-comment-key/engine/mutant_test.test.json",
+        "03-comment-key/engine/mutant_test.stderr",
+        "03-comment-key/oracle-baseline/stdout.txt",
+        "03-comment-key/oracle-mutant/stdout.txt",
+        "03-comment-key/oracle-restored/stdout.txt"
+      ],
+      "original_and_restored_output": {
+        "node": {
+          "annotation": "note",
+          "child": "ok"
+        }
+      },
+      "altered_output": {
+        "node": {
+          "#comment": "note",
+          "child": "ok"
+        }
+      },
+      "interpretation": "The existing comment test checks the default #comment key only. The reached constructor assignment loses caller-chosen key without changing any upstream assertions.",
+      "disposition": "Separate literal contract oracle detects this regression; preserve as a proposed regression test. Upstream tests intentionally unchanged per task.",
+      "limitations": "Observed only for this mutation and these inputs with pinned upstream test module and local runtime; no repository-wide correctness or coverage assertion. Independent auditor validation pending."
+    },
+    {
+      "attempt_id": "04-stream-return",
+      "semantic_family": "streaming return contract",
+      "category": "covered_gap",
+      "premise": "parse docstring: with item_depth > 0 invokes callback at specified depth and returns None at end in streaming mode.",
+      "qualification": null,
+      "evidence_paths": [
+        "04-stream-return/manifest.json",
+        "04-stream-return/engine/report.json",
+        "04-stream-return/engine/mutation.diff",
+        "04-stream-return/oracle.py",
+        "04-stream-return/engine/mutant_test.test.json",
+        "04-stream-return/engine/mutant_test.stderr",
+        "04-stream-return/oracle-baseline/stdout.txt",
+        "04-stream-return/oracle-mutant/stdout.txt",
+        "04-stream-return/oracle-restored/stdout.txt"
+      ],
+      "original_and_restored_output": {
+        "items": [
+          "blue",
+          "green"
+        ],
+        "return": null
+      },
+      "altered_output": {
+        "items": [
+          "blue",
+          "green"
+        ],
+        "return": {}
+      },
+      "interpretation": "Streaming tests validate callback behavior but discard parse's return value. Both streamed items remain correct while the documented final return type changes.",
+      "disposition": "Separate literal contract oracle detects this regression; preserve as a proposed regression test. Upstream tests intentionally unchanged per task.",
+      "limitations": "Observed only for this mutation and these inputs with pinned upstream test module and local runtime; no repository-wide correctness or coverage assertion. Independent auditor validation pending."
+    },
+    {
+      "attempt_id": "05-stream-falsey",
+      "semantic_family": "false-ish streaming cancellation",
+      "category": "covered_gap",
+      "premise": "parse docstring: callback returning a false-ish value stops parsing via ParsingInterrupted; numeric zero is false-ish in Python.",
+      "qualification": null,
+      "evidence_paths": [
+        "05-stream-falsey/manifest.json",
+        "05-stream-falsey/engine/report.json",
+        "05-stream-falsey/engine/mutation.diff",
+        "05-stream-falsey/oracle.py",
+        "05-stream-falsey/engine/mutant_test.test.json",
+        "05-stream-falsey/engine/mutant_test.stderr",
+        "05-stream-falsey/oracle-baseline/stdout.txt",
+        "05-stream-falsey/oracle-mutant/stdout.txt",
+        "05-stream-falsey/oracle-restored/stdout.txt"
+      ],
+      "original_and_restored_output": {
+        "items": [
+          "first"
+        ],
+        "status": "ParsingInterrupted"
+      },
+      "altered_output": {
+        "items": [
+          "first",
+          "second"
+        ],
+        "status": "returned"
+      },
+      "interpretation": "The existing interrupt test checks a literal False callback. It does not exercise another false-ish value such as integer zero; two callbacks are delivered instead of one under the mutant.",
+      "disposition": "Separate literal contract oracle detects this regression; preserve as a proposed regression test. Upstream tests intentionally unchanged per task.",
+      "limitations": "Observed only for this mutation and these inputs with pinned upstream test module and local runtime; no repository-wide correctness or coverage assertion. Independent auditor validation pending."
+    },
+    {
+      "attempt_id": "06-namespace-separator",
+      "semantic_family": "custom namespace separator during prefix mapping",
+      "category": "covered_gap",
+      "premise": "Upstream README namespace support: mappings collapse URI to prefixes; parse signature includes namespace_separator, so the chosen delimiter should separate mapped names.",
+      "qualification": "Public README describes prefix collapse; namespace_separator is named in the public signature and supplied to the parser, although the README example only shows the default colon.",
+      "evidence_paths": [
+        "06-namespace-separator/manifest.json",
+        "06-namespace-separator/engine/report.json",
+        "06-namespace-separator/engine/mutation.diff",
+        "06-namespace-separator/oracle.py",
+        "06-namespace-separator/engine/mutant_test.test.json",
+        "06-namespace-separator/engine/mutant_test.stderr",
+        "06-namespace-separator/oracle-baseline/stdout.txt",
+        "06-namespace-separator/oracle-mutant/stdout.txt",
+        "06-namespace-separator/oracle-restored/stdout.txt"
+      ],
+      "original_and_restored_output": {
+        "s|item": "stock"
+      },
+      "altered_output": {
+        "s:item": "stock"
+      },
+      "interpretation": "The existing collapse test reaches the join, but all tested mappings use the default colon delimiter. A custom delimiter is ignored only in mapped-name joining.",
+      "disposition": "Separate literal contract oracle detects this regression; preserve as a proposed regression test. Upstream tests intentionally unchanged per task.",
+      "limitations": "Observed only for this mutation and these inputs with pinned upstream test module and local runtime; no repository-wide correctness or coverage assertion. Independent auditor validation pending."
+    },
+    {
+      "attempt_id": "07-byte-encoding",
+      "semantic_family": "explicit input encoding override",
+      "category": "covered_gap",
+      "premise": "parse exposes an encoding argument; when supplied, it is an explicit encoding for parser input. An external UTF-8 encoding override must govern decoding even if a document declaration says ISO-8859-1 (valid XML bytes under both encodings).",
+      "qualification": "The meaning of the encoding parameter follows the exposed parse signature and standard Expat ParserCreate encoding override semantics; this corner case is less explicitly described in the xmltodict docstring than streaming and force_list. Both decoded inputs are valid XML, and the caller-supplied override intentionally controls the interpretation.",
+      "evidence_paths": [
+        "07-byte-encoding/manifest.json",
+        "07-byte-encoding/engine/report.json",
+        "07-byte-encoding/engine/mutation.diff",
+        "07-byte-encoding/oracle.py",
+        "07-byte-encoding/engine/mutant_test.test.json",
+        "07-byte-encoding/engine/mutant_test.stderr",
+        "07-byte-encoding/oracle-baseline/stdout.txt",
+        "07-byte-encoding/oracle-mutant/stdout.txt",
+        "07-byte-encoding/oracle-restored/stdout.txt"
+      ],
+      "original_and_restored_output": {
+        "label": "café"
+      },
+      "altered_output": {
+        "label": "cafÃ©"
+      },
+      "interpretation": "An explicit UTF-8 input-encoding override is ignored; parser falls back to XML declaration ISO-8859-1, giving mojibake. Existing encoded-string test checks UTF-8 consistency without a conflicting encoding override.",
+      "disposition": "Separate literal contract oracle detects this regression; preserve as a proposed regression test. Upstream tests intentionally unchanged per task.",
+      "limitations": "Observed only for this mutation and these inputs with pinned upstream test module and local runtime; no repository-wide correctness or coverage assertion. Independent auditor validation pending."
+    },
+    {
+      "attempt_id": "08-attribute-path",
+      "semantic_family": "attribute postprocessor contextual path",
+      "category": "covered_gap",
+      "premise": "parse docstring defines callback path as document root to item (name-attribs pairs), and postprocessor accepts path, key, value. Attribute processing must include the containing element for context-dependent renaming.",
+      "qualification": "The general path contract is described for streaming callbacks; postprocessor is documented as receiving path, key, value. The attribute-specific containing-element meaning is inferred from this public path convention and confirmed by original output; it is not separately illustrated by the README.",
+      "evidence_paths": [
+        "08-attribute-path/manifest.json",
+        "08-attribute-path/engine/report.json",
+        "08-attribute-path/engine/mutation.diff",
+        "08-attribute-path/oracle.py",
+        "08-attribute-path/engine/mutant_test.test.json",
+        "08-attribute-path/engine/mutant_test.stderr",
+        "08-attribute-path/oracle-baseline/stdout.txt",
+        "08-attribute-path/oracle-mutant/stdout.txt",
+        "08-attribute-path/oracle-restored/stdout.txt"
+      ],
+      "original_and_restored_output": {
+        "catalog": {
+          "product": {
+            "@catalog_id": "x7"
+          }
+        }
+      },
+      "altered_output": {
+        "catalog": {
+          "product": {
+            "@sku": "x7"
+          }
+        }
+      },
+      "interpretation": "Existing attribute postprocessor transforms key/value but does not inspect path. The regression removes the containing element from the attribute callback's path, causing context-dependent transformation not to run.",
+      "disposition": "Separate literal contract oracle detects this regression; preserve as a proposed regression test. Upstream tests intentionally unchanged per task.",
+      "limitations": "Observed only for this mutation and these inputs with pinned upstream test module and local runtime; no repository-wide correctness or coverage assertion. Independent auditor validation pending."
+    }
+  ],
+  "limitations": [
+    "The experiment covers selected explicit one-line regressions, not the complete mutation space or all upstream tests.",
+    "Observed line hits show reachability, not proof those original test inputs infected a state or propagated a changed behavior. Only separate contract oracles demonstrate semantic divergence.",
+    "No new dependencies, network requests, external entity/path probes, broad security claims or repository edits; shipped parser tests are unmodified.",
+    "The two explicit streaming behaviors are independent contract clauses (normal return vs early cancellation); the namespace separator, encoding and attribute-path premises have the stated documentation qualifications.",
+    "Zero invalid/refused attempts does not establish broader runner compatibility; only bounded parser fixture demonstrated.",
+    "No private reference or independent auditor oracle consulted; audit not yet performed."
+  ]
+}

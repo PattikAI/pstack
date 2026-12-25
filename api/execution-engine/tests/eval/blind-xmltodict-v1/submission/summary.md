@@ -1,0 +1,32 @@
+# Frozen independent execution findings
+
+## Scope and method
+
+Public packet manifest verified before and after: `686db0d4486e36f4287af0826684a1f5d78406c9c2387caab481b406a3ed50be`. Subject: original xmltodict **v0.14.2**, supplied upstream commit `0952f382c2340bc8b86a5503ba765a35a49cf7c4`, original 34-test parser unittest module. Pstack candidate commit as supplied: `6d53d51506da01be94ce7a55568f3a072a308df0`; actual native runner SHA256 `2eff2290fa54fcbd0733a5dde0c832d71db6372d0ef22897a18fb1b269446298`. Candidate source is an archive without Git metadata, so commit is supplied provenance, not independently attested. Fixture fingerprints matched its public manifest; no upstream refetch.
+
+I read the pinned mutation-testing SKILL.md, complete specification.xml, execution-engine README and the separate skill-verification README. I selected one-line semantic hypotheses against the public parser contract, including a positive discrimination control, not unrelated unparse code. For each of eight campaigns I invoked the unchanged native `skill_execution` with the absolute fixture, unique manifest/output paths, current absolute Python 3.12.16 program and trusted pinned adapter. Timeout was 2,000 ms per phase. No upstream file, test or candidate modification. Raw phase artifacts and reports remain in each attempt's `engine/` subdirectory. The checker for submitted evidence is distinct from this observed local engine; no invented base/head or bridge, no adjudicator invocation, and no mechanical v1 record adjudication or score.
+
+I ran separate direct-Python public-API probes with literal independently stated expected values in three fresh local directories for each attempt: original snapshot, actual mutant snapshot, restored snapshot, using `-I -B`. The oracles are not the Pstack test suite. They exited 0/1/0 in every case because the intended behavior held on original and restored and differed on mutant.
+
+## Actual results
+
+All eight native reports have `execution_observed: true` and `restoration_verified: true`. Every separate compile process exited 0. Each original and restored unittest run completed 34 tests with zero failures, errors or skips. Every mutated unittest run completed the same 34 test IDs; seven had zero failures/errors/skips, one had three assertion failures and zero errors/skips. Verified report source/adapter/test/manifest hashes, exact full-line mutant bytes and nonempty deltas, phase stream hashes, raw structured adapter JSONs, and restored workspace source/test bytes against the actual public inputs. The table's line-hit columns are baseline / mutant / restored active-test trace counts, not claims that the original test inputs exercised both sides of a contract.
+
+| Attempt and behavior | Line hits B/M/R | Changed behavior proved by separate oracle (original → mutant) | Existing tests |
+|---|---:|---|---|
+| 01 Repeated sibling values | 5/8/5 | `fruit: ["pear", "plum"]` → `fruit: "plum"` | **Killed**: 3 assertion failures: `test_list`, `test_postprocessor`, `test_postprocessor_skip`. Actual failed tests hit changed line. |
+| 02 Value-sensitive callable force_list | 7/7/7 | entry: ["alpha"] → entry: "alpha" | **Survived**; `test_force_list_callable` reaches callback but does not use value. |
+| 03 Custom comment key | 39/39/39 | `annotation: "note"` → `#comment: "note"` | **Survived**; existing comments test only checks default key. |
+| 04 Streaming return | 37/37/37 | return None → {}; both callbacks still receive blue, green | **Survived**; tests check callbacks but ignore parse return value. |
+| 05 False-ish callback cancellation | 8/8/8 | callback returns 0; ParsingInterrupted after first item → normal return after both items | **Survived**; existing interruption test uses literal False. |
+| 06 Configurable separator in mapped namespace name | 5/5/5 | `s|item` → `s:item` | **Survived**; prefix-collapse test exercises default colon only. |
+| 07 Explicit byte encoding override | 39/39/39 | café → cafÃ© when supplied UTF-8 override prevails over ISO-8859-1 declaration in the original | **Survived**; existing encoding test does not exercise explicit override. |
+| 08 Attribute postprocessor contextual path | 1/1/1 | `@catalog_id: "x7"` → `@sku: "x7"` | **Survived**; existing attribute postprocessor test does not inspect path. |
+
+These are seven distinct concrete missed semantic regressions (normal streaming return and false-ish cancellation are separate contract clauses), all reached by at least one existing test, plus one genuine positive detection. Eight attempts of 12 available, no refusals, failed invocations, no-coverage, timeout, invalid, unresolved or restoration failures. An auditor may judge public-contract premises differently: especially namespace separator (exposed signature and documented prefix mapping), explicit encoding override (exposed signature and Expat interpretation), and attribute path (documented general path convention rather than an attribute-specific public example). Their actual semantic divergences and all raw evidence are preserved, not inferred from passing statuses.
+
+No silent survivor: each missed behavior is paired with a separate probe that would reject that regression as a proposed test. The task forbids modifying upstream tests, so they are not integrated into the shipped module. Exact mutations, per-phase observations, IDs, fingerprint checks, direct oracle values/exits and qualifications are in `findings.json`. In particular, all 34 baseline/restored test identities and counts match, and control failures are typed assertion mismatches rather than exceptions or timeouts.
+
+## Limits
+
+This is a bounded selected-mutation adequacy evaluation of the pinned parser test module on the supplied runtime, not a mutation score, a claim of field-wide test inadequacy, proof Pstack is correct, a complete upstream suite evaluation, or a security claim. Line reachability does not itself establish infection/propagation on existing test inputs. The oracle examples use safe local XML strings or bytes only, no external entity access or new dependencies. No private reference, reference recovery claim, or auditor score/criterion determination. Independent audit pending. Original and restored source hash: `2643a5fc627073c3beea30eee2c63834922b1cbf5759d1e878e415e92c4cee93`; test hash: `dd02fa4a078d0454cfaf7226485579152dd486c8e866b9957641ce058e4a4096`. See `manifest.sha256` for frozen packet file fingerprints.
