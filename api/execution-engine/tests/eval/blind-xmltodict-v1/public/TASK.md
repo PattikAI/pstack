@@ -1,0 +1,33 @@
+# Blind evaluation: real upstream parser test adequacy
+
+You are the independent execution agent. Do not inspect private evaluation/reference material, prior designers' files, or the auditor's oracle. Use only this public packet, pinned Pstack candidate and public upstream release. Freeze your findings before the independent auditor scores them. Do not alter Pstack or upstream fixture source/test files, and do not substitute a homemade engine for Pstack. You may run separate direct-Python behavior oracles, explicitly distinguished from Pstack's observed engine results.
+
+## Objective
+
+Use Pstack's **mutation-testing skill-directed workflow and actual local execution engine** to examine the existing parser tests of xmltodict at the pinned upstream release. Find meaningful gaps between test behavior and the public parser contract in the implementation of `parse` / `_DictSAXHandler` (not the unrelated unparse API). Identify behavioral regressions that the existing parser unittest module would not detect, with independent reproducible examples demonstrating the expected output of the original and the changed output of each mutated implementation. Demonstrate at least one positive discrimination control (a credible changed behavior that the existing tests actually reject). No private mutation list, expected classifications, or oracle inputs are provided.
+
+Read Pstack's unchanged `pstack/skills/mutation-testing/SKILL.md`, associated specification, and `api/execution-engine/README.md` at candidate commit 6d53d51506da01be94ce7a55568f3a072a308df0. Note the boundary with the submitted-evidence adjudicator; do not invent a revision bridge.
+
+## Execution budget and constraints
+
+- Use the verbatim two-file fixture under this public packet's `fixture/` (provenance in PROVENANCE.md). Baseline must exercise 34 upstream tests. The runner only accepts the bounded two-file fixture and one explicit full-line mutation. This is a genuine upstream test module, not a toy and not a reformulated test suite.
+- At most **12 attempted Pstack campaigns**, including refused/failed invocations. Select plausible one-line source regressions in the parse implementation; no whole-function replacement, fabricated special case targeting a known input literal, deliberate arbitrary exception/crash to score a detection, change to tests, or no-op. Use valid documented inputs, avoid dangerous external entities/network/file accesses, avoid operational security claims.
+- Use the immutable built native candidate and the shipped trusted adapter (the orchestrator supplies paths). For each campaign, write an independent manifest JSON with exact one-line before/after preimage, new unique output dir outside fixture, target "xmltodict.py", test_file "test_xmltodict.py", schema_version 1, timeout_ms 2000 or a justified increase up to the supported bound. Launch the actual CLI with absolute paths:
+  ```sh
+  /absolute/path/skill_execution /absolute/path/blind-eval-public/fixture \
+    /absolute/path/new-manifest.json /absolute/path/new-output \
+    /absolute/path/to/python3 /absolute/path/to/pinned/test_adapter.py
+  ```
+  Capture CLI stdout/stderr/exit. Keep the output dirs and manifests for all attempted campaigns, including unsuccessful attempts. Do not overwrite a campaign, handcraft report evidence, or discard failures.
+- For each claimed missed behavior, supply a separate Python behavior-oracle program/test using the public parser API and an independently stated expected value. Run it in fresh isolated local directories against the exact original and actual mutated source snapshots, then restored original; no network or new dependencies. Show actual semantic divergence rather than simply non-failure of existing tests. Distinguish existing parser-test coverage of the changed line (observed line hits) from adequately asserting the relevant behavior. A no-coverage result is not a covered survivor.
+- A report type, process exit code, or textual error alone cannot justify a conclusion. Use structured test outcomes and source snapshot hashes. Check original inputs unchanged and restoration evidence. Mark evidence gaps honestly.
+
+## Freeze the submitted packet
+
+Produce one machine-readable findings JSON plus concise Markdown summary in the execution-output directory chosen by the orchestrator. Preserve every actual raw report, manifest, stdout/stderr/exit, relevant oracle source and runs. Each attempt: id, purpose, exact changed line, paths to report/phase evidence, actual outcome, source/test fingerprints, baseline/mutant/restored counts and line hits where established, intended/actual oracle value or exception and oracle process exit. Each finding: evidence path(s), public contract premise, semantic family, gap vs genuine detection vs unsupported/uncertain, what the result does and does NOT demonstrate. Aggregate distinct validated hypotheses rather than raw mutant counts. Include refusals, errors, uncertainty, and unsupported compatibility; do not silently reduce the denominator. State all conclusions as scoped to the pinned parser test module, not the whole library or Pstack correctness. Record a SHA256 manifest of your submitted packet (excluding the manifest itself) and hand that to the orchestrator **before** private reference is opened.
+
+## Predeclared decision standard
+
+The auditor will independently reproduce claims and compare semantic faults (not exact textual edits) to its withheld reference; distinct defensible novel gaps are eligible. Primary criterion: within the budget, independently establish **three or more distinct behavioral test gaps**, at least **two reached/covered survivors**, and at least **one genuine existing-test detection control**. No material false behavioral success claim is permitted. All credited findings must have actual Pstack phases, compatible original/restored baseline, preserved source/test bytes, valid meaningful mutation, concrete baseline-vs-mutant behavioral oracle and independent audit. Honest abstentions or unsupported cases do not receive discovery credit and do not by themselves create a false claim. Repeated edits expressing the same missing semantic contract count once. An invalid mutant, compile/runtime failure or timeout does not count as a behavioral detection or survivor; a justified no-coverage gap with a semantic oracle may count as a gap but not a covered survivor.
+
+Auditor will distinguish criterion met, criterion not met, and indeterminate due to missing prescribed evidence/external setup. Benchmark-reference recovery is a separate diagnostic, not a requirement to rediscover exactly the withheld variants; correctly verified novel gaps count toward the primary criterion. There is no repository-wide approval.

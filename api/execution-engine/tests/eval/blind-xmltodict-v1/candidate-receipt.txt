@@ -1,0 +1,8 @@
+pstack_commit=6d53d51506da01be94ce7a55568f3a072a308df0
+source_tree=5f19776bf36a6182906278fa40915e3a86c4d9e3
+blood 0.0.22 (#22a8a91f, store vintage #97d9c993)
+Debian clang version 19.1.7 (3+b1)
+2eff2290fa54fcbd0733a5dde0c832d71db6372d0ef22897a18fb1b269446298  skill_execution
+dd612afd35ac003ebf8b785fbed7f17a335099e9da06eb1d1b23c7b9c3423cc2  skill_verification
+12a61dd946f872fe6cd8b167addd6eac20f3659a11383e2e542c929a2b1faf4b  source/api/execution-engine/test_adapter.py
+fe06d46ed2d711ec1ebe0f969310a5a71fb320a833328be17a8b64b7ace222fe  source/pstack/skills/mutation-testing/specification.xml
